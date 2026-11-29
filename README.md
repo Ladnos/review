@@ -20,6 +20,16 @@ npm install && npm run build   # или npm run dev для разработки
 php artisan serve              # http://127.0.0.1:8000
 ```
 
+## Онлайн-версия (GitHub Pages)
+
+Сайт: https://ladnos.github.io/review/
+
+При каждом пуше в `main` GitHub Actions (`.github/workflows/pages.yml`) прогоняет тесты, выгружает вопросы
+в `questions.json` (`php artisan questions:export`) и публикует статическую сборку (`npm run build:static`).
+В онлайн-версии нет сервера, поэтому отметки «выучено» хранятся в localStorage браузера.
+
+Один раз нужно включить Pages: Settings → Pages → Source: **GitHub Actions**.
+
 ## Как добавлять вопросы
 
 Вопросы лежат в `database/data/questions/*.php`, по файлу на категорию (порядок категорий задаёт имя файла).
@@ -28,6 +38,8 @@ php artisan serve              # http://127.0.0.1:8000
 ```bash
 php artisan db:seed
 ```
+
+Для онлайн-версии достаточно закоммитить изменения в `main`: сайт пересоберётся сам.
 
 Сидер можно запускать сколько угодно раз: вопросы обновляются, отметки «выучено» сохраняются
 (ключ вопроса строится из его текста, поэтому если поменять формулировку, отметка у этого вопроса сбросится).
