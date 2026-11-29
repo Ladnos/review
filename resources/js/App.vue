@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue';
-import { api } from './api';
+import { api, isStatic } from './api';
 import QuestionCard from './components/QuestionCard.vue';
 import PracticeMode from './components/PracticeMode.vue';
 import ProgressBar from './components/ProgressBar.vue';
@@ -180,6 +180,9 @@ async function resetProgress() {
                 >
                     Сбросить прогресс
                 </button>
+                <p v-if="isStatic" class="px-3 pt-1 text-xs text-slate-400">
+                    Прогресс хранится в этом браузере.
+                </p>
             </div>
         </aside>
 

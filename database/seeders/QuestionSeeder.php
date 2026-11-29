@@ -4,8 +4,8 @@ namespace Database\Seeders;
 
 use App\Models\Category;
 use App\Models\Question;
+use App\Support\QuestionBank;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\File;
 
 /**
  * Загружает вопросы из database/data/questions/*.php.
@@ -16,16 +16,10 @@ class QuestionSeeder extends Seeder
 {
     public function run(): void
     {
-        $files = collect(File::files(database_path('data/questions')))
-            ->filter(fn ($f) => $f->getExtension() === 'php')
-            ->sortBy(fn ($f) => $f->getFilename());
-
         $keptKeys = [];
         $keptSlugs = [];
 
-        foreach ($files->values() as $catIndex => $file) {
-            $data = require $file->getPathname();
-
+        foreach (QuestionBank::load() as $catIndex => $data) {
             $category = Category::updateOrCreate(
                 ['slug' => $data['slug']],
                 ['name' => $data['name'], 'position' => $catIndex],
@@ -33,14 +27,13 @@ class QuestionSeeder extends Seeder
             $keptSlugs[] = $category->slug;
 
             foreach ($data['questions'] as $i => $item) {
-                $key = $data['slug'].':'.substr(md5($item['q']), 0, 12);
-                $keptKeys[] = $key;
+                $keptKeys[] = $item['key'];
 
-                Question::updateOrCreate(['key' => $key], [
+                Question::updateOrCreate(['key' => $item['key']], [
                     'category_id' => $category->id,
-                    'question' => trim($item['q']),
-                    'answer' => trim($item['a']),
-                    'level' => $item['level'] ?? 'middle',
+                    'question' => $item['question'],
+                    'answer' => $item['answer'],
+                    'level' => $item['level'],
                     'position' => $i,
                 ]);
             }
