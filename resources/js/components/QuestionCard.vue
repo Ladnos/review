@@ -1,7 +1,10 @@
 <script setup>
-import { computed } from 'vue';
-import { renderMarkdown } from '../markdown';
+import { computed, ref } from 'vue';
+import { TYPES, duration, promptFor, titleOf } from '../questions';
+import AnswerBody from './AnswerBody.vue';
+import CopyButton from './CopyButton.vue';
 import LevelBadge from './LevelBadge.vue';
+import TaskBody from './TaskBody.vue';
 
 const props = defineProps({
     question: Object,
@@ -11,11 +14,13 @@ const props = defineProps({
 });
 defineEmits(['toggle', 'learned']);
 
-const html = computed(() => (props.open ? renderMarkdown(props.question.answer) : ''));
+// У задания сначала показываем условие, а решение только по кнопке.
+const isTask = computed(() => props.question.type !== 'theory');
+const solutionShown = ref(false);
 
 // Разбиваем текст вопроса на части, чтобы подсветить совпадение с поиском без v-html.
 const titleParts = computed(() => {
-    const text = props.question.question;
+    const text = titleOf(props.question);
     const s = props.highlight;
     if (!s) return [{ text, hit: false }];
     const parts = [];
@@ -60,20 +65,26 @@ const titleParts = computed(() => {
                 </div>
                 <div class="mt-1.5 flex flex-wrap items-center gap-2">
                     <LevelBadge :level="question.level" />
-                    <span v-if="category" class="text-xs text-slate-400">{{ category }}</span>
+                    <span class="text-xs text-slate-500 dark:text-slate-400">
+                        {{ [category, isTask && TYPES[question.type], question.minutes && duration(question.minutes)].filter(Boolean).join(' · ') }}
+                    </span>
+                    <span v-if="question.flag" class="text-xs text-amber-700 dark:text-amber-400">ответ под вопросом</span>
                 </div>
             </button>
 
             <button
                 class="shrink-0 text-slate-400 transition-transform"
                 :class="{ 'rotate-180': open }"
-                aria-label="Показать ответ"
+                :aria-label="open ? 'Свернуть' : 'Развернуть'"
                 @click="$emit('toggle')"
             >▾</button>
         </div>
 
         <div v-if="open" class="border-t border-slate-100 px-4 pb-4 pt-3 sm:pl-12 dark:border-slate-800">
-            <div class="answer text-[15px]" v-html="html" />
+            <TaskBody v-if="isTask" :question="question" />
+            <button v-if="isTask && !solutionShown" type="button" class="btn-primary mt-4" @click="solutionShown = true">Показать решение</button>
+            <AnswerBody v-if="!isTask || solutionShown" :question="question" :class="{ 'mt-6 border-t border-slate-100 pt-4 dark:border-slate-800': isTask }" />
+            <CopyButton class="mt-4" :text="() => promptFor([question])" label="Скопировать для Claude" />
         </div>
     </article>
 </template>

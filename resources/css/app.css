@@ -7,10 +7,18 @@
     --font-mono: ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
 }
 
+@layer components {
+    .btn-primary { @apply rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500; }
+    .btn-success { @apply rounded-lg bg-emerald-700 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-600; }
+    .btn-secondary { @apply rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800; }
+    .btn-ghost { @apply rounded-lg px-3 py-2 text-sm text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800; }
+}
+
 /* Оформление ответов, отрендеренных из markdown */
 .answer { line-height: 1.65; }
 .answer > * + * { margin-top: 0.75rem; }
 .answer h1, .answer h2, .answer h3 { font-weight: 600; margin-top: 1.25rem; }
+.answer h2 { font-size: 1.2rem; margin-top: 2rem; }
 .answer strong { font-weight: 600; color: var(--color-slate-900); }
 .answer ul { list-style: disc; padding-left: 1.4rem; }
 .answer ol { list-style: decimal; padding-left: 1.4rem; }

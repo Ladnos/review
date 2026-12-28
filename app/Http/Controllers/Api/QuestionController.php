@@ -23,6 +23,7 @@ class QuestionController extends Controller
                     'minutes', 'source', 'origin', 'hints', 'rubric', 'files', 'run', 'flag',
                 ]),
                 'learned' => $q->learned_at !== null,
+                'answered' => $q->due_at !== null,
             ]);
 
         return response()->json(['categories' => $categories, 'questions' => $questions]);
