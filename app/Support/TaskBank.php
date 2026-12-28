@@ -34,13 +34,14 @@ class TaskBank
     private static function task(string $topic, string $directory): array
     {
         $task = require $directory.'/task.php';
-        [$files, $run, $solution] = self::code($directory);
+        [$files, $run, $solution, $starter] = self::code($directory);
 
         return [
             'key' => 'task:'.$topic.'/'.basename($directory),
             'type' => $task['type'] ?? 'code',
             'title' => $task['title'],
-            'question' => trim($task['q']),
+            // {{starter}} в условии показывает код заготовки: в заданиях на поиск ошибок его читают до запуска.
+            'question' => str_replace('{{starter}}', $starter, trim($task['q'])),
             'answer' => trim(trim($task['a']).$solution),
             'level' => $task['level'],
             'minutes' => $task['minutes'],
@@ -53,7 +54,7 @@ class TaskBank
         ];
     }
 
-    /** @return array{0: list<array{title: string, name: string, code: string}>, 1: ?string, 2: string} */
+    /** @return array{0: list<array{title: string, name: string, code: string}>, 1: ?string, 2: string, 3: string} */
     private static function code(string $directory): array
     {
         if (File::exists($directory.'/expected.csv')) {
@@ -63,7 +64,8 @@ class TaskBank
                     ['title' => 'Учебная база', 'name' => 'schema.sql', 'code' => File::get(dirname($directory).'/schema.sql')],
                 ],
                 'psql -f schema.sql -f solution.sql --csv',
-                self::block('sql', File::get($directory.'/solution.sql')),
+                self::solution('sql', File::get($directory.'/solution.sql')),
+                '',
             ];
         }
 
@@ -75,16 +77,22 @@ class TaskBank
                         ['title' => 'Тесты', 'name' => $tests, 'code' => File::get("{$directory}/{$tests}")],
                     ],
                     $command,
-                    self::block($language, File::get("{$directory}/solution.{$extension}")),
+                    self::solution($language, File::get("{$directory}/solution.{$extension}")),
+                    self::block($language, File::get("{$directory}/starter.{$extension}")),
                 ];
             }
         }
 
-        return [[], null, ''];
+        return [[], null, '', ''];
+    }
+
+    private static function solution(string $language, string $code): string
+    {
+        return "\n\n**Эталонное решение**\n\n".self::block($language, $code);
     }
 
     private static function block(string $language, string $code): string
     {
-        return "\n\n**Эталонное решение**\n\n```{$language}\n".trim($code)."\n```";
+        return "```{$language}\n".trim($code)."\n```";
     }
 }

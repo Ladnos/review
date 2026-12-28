@@ -26,27 +26,27 @@ return [
             'days' => [
                 [
                     'title' => 'Современный PHP', 'topics' => ['php'],
-                    'lessons' => ['php/01-modern'], 'tasks' => ['php/money', 'php/valid-brackets'],
+                    'lessons' => ['php/01-modern'], 'tasks' => ['bug-hunt/list-becomes-object', 'bug-hunt/promo-code-match', 'php/money', 'php/valid-brackets'],
                     'do' => 'Ответьте вслух на вопросы раздела PHP, отметьте неуверенные.',
                 ],
                 [
                     'title' => 'Генераторы и память', 'topics' => ['php', 'oop'],
-                    'lessons' => ['php/02-runtime'], 'tasks' => ['php/csv-generator', 'php/lazy-collection'],
+                    'lessons' => ['php/02-runtime'], 'tasks' => ['bug-hunt/last-item-twice', 'php/csv-generator', 'php/lazy-collection'],
                     'do' => 'Посчитайте, сколько воркеров FPM поместится в 4 ГБ памяти.',
                 ],
                 [
                     'title' => 'Типы, ошибки, анализ', 'topics' => ['php', 'patterns'],
-                    'lessons' => ['php/03-quality'], 'tasks' => ['php/order-state', 'php/data-get'],
+                    'lessons' => ['php/03-quality'], 'tasks' => ['bug-hunt/zero-stock', 'bug-hunt/lost-kopeck', 'php/order-state', 'php/data-get'],
                     'do' => 'Подключите PHPStan к своему старому проекту и разберите десять ошибок.',
                 ],
                 [
                     'title' => 'SOLID и паттерны', 'topics' => ['oop', 'patterns'],
-                    'lessons' => ['architecture/01-code'], 'tasks' => ['php/discount-strategy'],
+                    'lessons' => ['architecture/01-code'], 'tasks' => ['bug-hunt/moving-deadline', 'php/discount-strategy'],
                     'do' => 'Найдите в своём коде по одному примеру на каждый принцип.',
                 ],
                 [
-                    'title' => 'Фреймворк изнутри', 'topics' => ['patterns', 'php'],
-                    'lessons' => [], 'tasks' => ['php/pipeline', 'php/container'],
+                    'title' => 'Фреймворк изнутри', 'topics' => ['bug-hunt', 'patterns', 'php'],
+                    'lessons' => ['bug-hunt/01-method'], 'tasks' => ['bug-hunt/half-refactored-cache', 'php/pipeline', 'php/container'],
                     'do' => 'Проект: соедините контейнер и конвейер middleware.',
                 ],
                 [
@@ -63,34 +63,34 @@ return [
             'extra' => 'Python: уроки «Коллекции» и «Функции», задания на них. Начните раньше — третья неделя Python пройдёт легче.',
             'days' => [
                 [
-                    'title' => 'Запрос и контейнер', 'topics' => ['laravel'],
-                    'lessons' => ['laravel/01-request'], 'tasks' => ['laravel/n-plus-one-review'],
+                    'title' => 'Запрос и контейнер', 'topics' => ['bug-hunt', 'laravel'],
+                    'lessons' => ['laravel/01-request'], 'tasks' => ['bug-hunt/cached-failure', 'laravel/n-plus-one-review'],
                     'do' => 'Найдите в исходниках Laravel, где вызываются register и boot.',
                 ],
                 [
                     'title' => 'Eloquent', 'topics' => ['laravel', 'db'],
-                    'lessons' => ['laravel/02-eloquent'], 'tasks' => ['laravel/courier-backend-audit'],
+                    'lessons' => ['laravel/02-eloquent'], 'tasks' => ['bug-hunt/foreign-invoices', 'bug-hunt/skipped-rows', 'laravel/courier-backend-audit'],
                     'do' => 'Запишите свой аудит на диктофон и уложитесь в 10 минут.',
                 ],
                 [
-                    'title' => 'Очереди и тесты', 'topics' => ['laravel'],
-                    'lessons' => ['laravel/03-queues-tests'], 'tasks' => ['laravel/courier-backend-fix', 'laravel/review-queue-job'],
+                    'title' => 'Очереди и тесты', 'topics' => ['bug-hunt', 'laravel'],
+                    'lessons' => ['laravel/03-queues-tests'], 'tasks' => ['bug-hunt/swallowed-rollback', 'laravel/courier-backend-fix', 'laravel/review-queue-job'],
                     'do' => 'Проверьте решение тестами, в том числе со сломанным сервисом.',
                 ],
                 [
                     'title' => 'API и права', 'topics' => ['laravel', 'security'],
-                    'lessons' => ['laravel/04-api'], 'tasks' => ['laravel/project-booking'],
+                    'lessons' => ['laravel/04-api'], 'tasks' => ['bug-hunt/pool-exception', 'laravel/project-booking'],
                     'do' => 'Проект: слоты, запись, политики. Тест на чужую запись обязателен.',
                 ],
                 [
                     'title' => 'Скорость', 'topics' => ['laravel', 'php'],
-                    'lessons' => ['laravel/05-performance'], 'tasks' => ['laravel/slow-report'],
+                    'lessons' => ['laravel/05-performance'], 'tasks' => ['bug-hunt/null-revenue', 'bug-hunt/worker-memory', 'laravel/slow-report'],
                     'do' => 'Проект: включите shouldBeStrict и уберите всё, что он найдёт.',
                 ],
                 [
-                    'title' => 'Рубеж: Laravel', 'topics' => ['laravel'],
-                    'lessons' => [], 'tasks' => [],
-                    'do' => 'Проект: защита от гонки за последнее место. Мок-собеседование по Laravel на 45 минут.',
+                    'title' => 'Рубеж: Laravel', 'topics' => ['bug-hunt', 'laravel'],
+                    'lessons' => [], 'tasks' => ['bug-hunt/case-wallet'],
+                    'do' => 'Проект: защита от гонки за последнее место. Кейс «Кошелёк» проходите с агентом-интервьюером и таймером: сценарий bug_hunt.',
                 ],
             ],
         ],
@@ -134,7 +134,7 @@ return [
                     'title' => 'Продуктовая аналитика', 'topics' => ['db', 'php'],
                     'lessons' => [], 'tasks' => ['db/longest-streak', 'db/retention', 'db/funnel'],
                     'do' => 'Объясните вслух приём gaps and islands.',
-                    'php' => ['lessons' => [], 'tasks' => [], 'do' => 'Проект «Запись»: README, CI, PHPStan. Выложите на GitHub.'],
+                    'php' => ['lessons' => [], 'tasks' => ['bug-hunt/case-catalog-filters'], 'do' => 'Проект «Запись»: README, CI, PHPStan. Выложите на GitHub.'],
                 ],
             ],
         ],
@@ -196,7 +196,7 @@ return [
                 ],
                 [
                     'title' => 'Коллекции', 'topics' => ['python', 'laravel'],
-                    'lessons' => ['python/02-collections'], 'tasks' => ['python/first-unique'],
+                    'lessons' => ['python/02-collections'], 'tasks' => ['bug-hunt/shared-buckets', 'python/first-unique'],
                     'do' => 'Решите «две суммы» по памяти. Сравните время поиска в list и set на миллионе элементов.',
                     'php' => ['lessons' => [], 'tasks' => ['symfony/exception-listener'], 'do' => 'Единый формат ошибок на событиях ядра.'],
                 ],
@@ -208,7 +208,7 @@ return [
                 ],
                 [
                     'title' => 'Функции и замыкания', 'topics' => ['python', 'oop'],
-                    'lessons' => ['python/03-functions'], 'tasks' => ['python/flatten'],
+                    'lessons' => ['python/03-functions'], 'tasks' => ['bug-hunt/late-binding', 'python/flatten'],
                     'do' => 'Напишите по памяти декоратор, который измеряет время.',
                     'php' => ['lessons' => [], 'tasks' => [], 'do' => 'API на Symfony: DTO, проверка данных, создание и список.'],
                 ],
@@ -310,7 +310,7 @@ return [
                     'title' => 'Рубеж: Python', 'topics' => ['python', 'python-web'],
                     'lessons' => [], 'tasks' => [],
                     'do' => 'Мок-собеседование с Claude по Python и вебу, 45 минут. Выпишите три слабых места.',
-                    'php' => ['lessons' => [], 'tasks' => [], 'do' => 'Расскажите вслух: Laravel, Symfony или Yii2, что и когда вы возьмёте.'],
+                    'php' => ['lessons' => [], 'tasks' => ['bug-hunt/case-product-import'], 'do' => 'Расскажите вслух: Laravel, Symfony или Yii2, что и когда вы возьмёте.'],
                 ],
             ],
         ],
@@ -328,7 +328,7 @@ return [
                 ],
                 [
                     'title' => 'Срезы, map, строки', 'topics' => ['go', 'yii'],
-                    'lessons' => ['go/02-slices-maps'], 'tasks' => ['go/reverse-words'],
+                    'lessons' => ['go/02-slices-maps'], 'tasks' => ['bug-hunt/append-overwrites', 'go/reverse-words'],
                     'do' => 'Нарисуйте на бумаге, что происходит с массивом при append.',
                     'php' => ['lessons' => [], 'tasks' => [], 'do' => 'Прочитайте в исходниках Laravel класс Pipeline и расскажите, как он работает.'],
                 ],
@@ -346,7 +346,7 @@ return [
                 ],
                 [
                     'title' => 'Ошибки и тесты', 'topics' => ['go', 'python'],
-                    'lessons' => ['go/04-errors-tests'], 'tasks' => [],
+                    'lessons' => ['go/04-errors-tests'], 'tasks' => ['bug-hunt/nil-is-not-nil'],
                     'do' => 'Проект: табличные тесты и обёрнутые ошибки.',
                     'php' => ['lessons' => [], 'tasks' => [], 'do' => 'Проект «Запись»: запустите мутационные тесты Infection и усильте слабые места.'],
                 ],
@@ -365,10 +365,10 @@ return [
             'extra' => 'Go: напишите второй раз по памяти worker pool, errgroup и семафор, прогоните с -race.',
             'days' => [
                 [
-                    'title' => 'Горутины и каналы', 'topics' => ['go', 'laravel'],
+                    'title' => 'Горутины и каналы', 'topics' => ['bug-hunt', 'go', 'laravel'],
                     'lessons' => ['go/05-goroutines'], 'tasks' => ['go/merge-channels'],
                     'do' => 'Запустите примеры урока и сломайте их: уберите close, буфер, Wait.',
-                    'php' => ['lessons' => [], 'tasks' => [], 'do' => 'Проект «Запись»: параллельные запросы к двум сервисам через Http::pool.'],
+                    'php' => ['lessons' => [], 'tasks' => ['bug-hunt/case-seat-booking'], 'do' => 'После кейса закройте такую же гонку в проекте «Запись» и напишите тест.'],
                 ],
                 [
                     'title' => 'Мьютексы и context', 'topics' => ['go', 'db'],
@@ -486,7 +486,7 @@ return [
                     'title' => 'Итог недели', 'topics' => ['rabbitmq', 'websockets'],
                     'lessons' => [], 'tasks' => [],
                     'do' => 'Проект: проверьте повторную доставку и падение каждой части по очереди.',
-                    'php' => ['lessons' => [], 'tasks' => [], 'do' => 'Тесты Laravel-части: повтор запроса, сбой брокера.'],
+                    'php' => ['lessons' => [], 'tasks' => ['bug-hunt/case-support-chat'], 'do' => 'Тесты Laravel-части: повтор запроса, сбой брокера.'],
                 ],
             ],
         ],
@@ -498,13 +498,13 @@ return [
             'days' => [
                 [
                     'title' => 'JavaScript', 'topics' => ['vue-js', 'laravel'],
-                    'lessons' => ['vue-js/01-javascript'], 'tasks' => ['vue-js/event-emitter', 'vue-js/debounce'],
+                    'lessons' => ['vue-js/01-javascript'], 'tasks' => ['bug-hunt/sort-spoils-list', 'bug-hunt/foreach-async', 'vue-js/event-emitter', 'vue-js/debounce'],
                     'do' => 'Предскажите вывод пяти примеров на event loop, потом запустите.',
                     'php' => ['lessons' => [], 'tasks' => [], 'do' => 'Устная тренировка по PHP: 10 вопросов без подготовки.'],
                 ],
                 [
                     'title' => 'Асинхронность', 'topics' => ['vue-js', 'http'],
-                    'lessons' => [], 'tasks' => ['vue-js/promise-all', 'vue-js/latest-request'],
+                    'lessons' => [], 'tasks' => ['bug-hunt/spinner-stops-early', 'vue-js/promise-all', 'vue-js/latest-request'],
                     'do' => 'Объясните вслух, почему старый ответ может прийти позже нового.',
                     'php' => ['lessons' => [], 'tasks' => [], 'do' => 'Проект «Запись»: ошибки API в одном формате, фронтенд показывает их у полей.'],
                 ],
@@ -547,7 +547,7 @@ return [
                     'php' => ['lessons' => [], 'tasks' => [], 'do' => 'Подготовьте ответ «Как организовать большое приложение на Laravel».'],
                 ],
                 [
-                    'title' => 'Сбои и деградация', 'topics' => ['architecture', 'rabbitmq'],
+                    'title' => 'Сбои и деградация', 'topics' => ['bug-hunt', 'architecture', 'rabbitmq'],
                     'lessons' => [], 'tasks' => ['architecture/courier-slow-api'],
                     'do' => 'Проект: добавьте таймауты и поведение при сбое каждой части.',
                     'php' => ['lessons' => [], 'tasks' => [], 'do' => 'Проект «Запись»: что увидит пользователь, если упали Redis, почта и очередь?'],

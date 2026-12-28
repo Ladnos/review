@@ -39,4 +39,13 @@ class QuestionBankTest extends TestCase
             $this->assertEmpty(array_diff(array_column($task['rubric'], 'level'), ['critical', 'middle', 'plus']), $task['key']);
         }
     }
+
+    public function test_bug_hunt_task_shows_the_broken_code_in_the_question(): void
+    {
+        $task = collect(QuestionBank::load())->flatMap(fn (array $cat): array => $cat['questions'])->firstWhere('key', 'task:bug-hunt/last-item-twice');
+
+        $this->assertStringContainsString('foreach ($items as &$item)', $task['question']);
+        $this->assertStringNotContainsString('{{starter}}', $task['question']);
+        $this->assertStringNotContainsString('Эталонное решение', $task['question']);
+    }
 }

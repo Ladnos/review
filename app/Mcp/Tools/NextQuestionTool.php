@@ -46,8 +46,8 @@ class NextQuestionTool extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'topic' => $schema->string()->description('Тема: php, oop, patterns, laravel, symfony, yii, db, python, python-web, go, go-web, rabbitmq, websockets, vue-js, react-node, http, security, architecture, devops, ai-agents.'),
-            'type' => $schema->string()->enum(Question::TYPES)->description('theory — теория, code — задача на код, review — код-ревью, design — проектирование.'),
+            'topic' => $schema->string()->description('Тема: bug-hunt, php, oop, patterns, laravel, symfony, yii, db, python, python-web, go, go-web, rabbitmq, websockets, vue-js, react-node, http, security, architecture, devops, ai-agents.'),
+            'type' => $schema->string()->enum(Question::TYPES)->description('theory — теория, code — задача на код, review — поиск ошибок в коде, design — проектирование.'),
             'level' => $schema->string()->enum(Question::LEVELS),
             'except_ids' => $schema->array()->items($schema->integer())->description('Вопросы, которые пользователь пропустил в этом занятии.'),
         ];

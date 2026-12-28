@@ -2,7 +2,7 @@
 export const TYPES = {
     theory: 'Теория',
     code: 'Задачи на код',
-    review: 'Код-ревью',
+    review: 'Поиск ошибок',
     design: 'Проектирование',
 };
 
