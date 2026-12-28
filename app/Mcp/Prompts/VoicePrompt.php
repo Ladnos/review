@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Mcp\Prompts;
+
+use Laravel\Mcp\Request;
+use Laravel\Mcp\Response;
+use Laravel\Mcp\Server\Attributes\Description;
+use Laravel\Mcp\Server\Attributes\Name;
+use Laravel\Mcp\Server\Attributes\Title;
+use Laravel\Mcp\Server\Prompt;
+use Laravel\Mcp\Server\Prompts\Argument;
+
+#[Name('voice')]
+#[Title('Устная тренировка')]
+#[Description('Вопросы голосом: короткие реплики, без кода и таблиц.')]
+class VoicePrompt extends Prompt
+{
+    public function handle(Request $request): Response
+    {
+        $topic = $request->get('topic');
+        $focus = $topic ? " по теме «{$topic}»" : '';
+
+        return Response::text("Устная тренировка{$focus}. Бери через next_question только теорию (type: theory). Говори коротко, как живой собеседник: без кода, списков и разметки. Один вопрос за раз. Я отвечаю вслух, распознавание может ошибаться в терминах: догадывайся по смыслу, а при сомнении переспроси. После ответа в двух-трёх фразах скажи, что верно и что я упустил, сохрани через record_answer с mode voice и задай следующий вопрос.");
+    }
+
+    /**
+     * @return array<int, Argument>
+     */
+    public function arguments(): array
+    {
+        return [
+            new Argument(name: 'topic', description: 'Тема: python, go, db, php, laravel, rabbitmq, websockets и другие.'),
+        ];
+    }
+}

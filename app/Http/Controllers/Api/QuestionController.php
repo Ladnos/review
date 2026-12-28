@@ -16,13 +16,12 @@ class QuestionController extends Controller
         $categories = Category::orderBy('position')->get(['id', 'slug', 'name']);
 
         $questions = Question::orderBy('category_id')->orderBy('position')
-            ->get(['id', 'category_id', 'question', 'answer', 'level', 'learned_at'])
+            ->get()
             ->map(fn (Question $q) => [
-                'id' => $q->id,
-                'category_id' => $q->category_id,
-                'question' => $q->question,
-                'answer' => $q->answer,
-                'level' => $q->level,
+                ...$q->only([
+                    'id', 'key', 'category_id', 'type', 'title', 'question', 'answer', 'level',
+                    'minutes', 'source', 'origin', 'hints', 'rubric', 'files', 'run', 'flag',
+                ]),
                 'learned' => $q->learned_at !== null,
             ]);
 
@@ -33,14 +32,15 @@ class QuestionController extends Controller
     {
         $data = $request->validate(['learned' => ['required', 'boolean']]);
 
-        $question->update(['learned_at' => $data['learned'] ? now() : null]);
+        // Снятая отметка возвращает вопрос в новые: тренажёр задаст его снова.
+        $question->update($data['learned'] ? ['learned_at' => now()] : ['learned_at' => null, 'box' => 0, 'due_at' => null]);
 
         return response()->json(['id' => $question->id, 'learned' => $question->learned_at !== null]);
     }
 
     public function resetLearned(): JsonResponse
     {
-        Question::query()->update(['learned_at' => null]);
+        Question::query()->update(['learned_at' => null, 'box' => 0, 'due_at' => null]);
 
         return response()->json(['ok' => true]);
     }
