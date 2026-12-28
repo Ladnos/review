@@ -84,7 +84,7 @@ const titleParts = computed(() => {
             <TaskBody v-if="isTask" :question="question" />
             <button v-if="isTask && !solutionShown" type="button" class="btn-primary mt-4" @click="solutionShown = true">Показать решение</button>
             <AnswerBody v-if="!isTask || solutionShown" :question="question" :class="{ 'mt-6 border-t border-slate-100 pt-4 dark:border-slate-800': isTask }" />
-            <CopyButton class="mt-4" :text="() => promptFor([question])" label="Скопировать для Claude" />
+            <CopyButton class="mt-4" :text="() => promptFor([question])" label="Скопировать для AI-чата" />
         </div>
     </article>
 </template>

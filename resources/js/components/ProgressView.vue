@@ -8,7 +8,7 @@ const MODES = { text: 'письменно', voice: 'устно', code: 'код' 
 
 const props = defineProps({ progress: Object, categories: Array, questions: Array, completed: Number, totalDays: Number });
 
-// На сервере темы приходят с оценками Claude, в статической версии считаем только отметки «выучено».
+// На сервере темы приходят с оценками агента, в статической версии считаем только отметки «выучено».
 const topics = computed(() => props.categories.map((c) => {
     const own = props.questions.filter((q) => q.category_id === c.id);
     return {
@@ -56,9 +56,9 @@ const formatDate = (iso) => new Date(iso).toLocaleString('ru-RU', { day: 'numeri
 
         <section class="mt-8">
             <h2 class="text-lg font-semibold">Последние ответы</h2>
-            <p v-if="!progress" class="mt-2 text-slate-600 dark:text-slate-300">Ответы и комментарии Claude хранятся на вашем компьютере, в локальной версии тренажёра.</p>
+            <p v-if="!progress" class="mt-2 text-slate-600 dark:text-slate-300">Ответы и комментарии агента хранятся на вашем компьютере, в локальной версии тренажёра.</p>
             <p v-else-if="!progress.attempts.length" class="mt-2 text-slate-600 dark:text-slate-300">
-                Пока пусто. Начните занятие с Claude: запрос для него есть на странице <a href="#/today" class="text-indigo-600 underline dark:text-indigo-400">«Сегодня»</a>.
+                Пока пусто. Начните занятие с агентом: запрос для него есть на странице <a href="#/today" class="text-indigo-600 underline dark:text-indigo-400">«Сегодня»</a>.
             </p>
             <div v-else class="mt-3 space-y-2">
                 <details v-for="a in progress.attempts" :key="a.id" class="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">

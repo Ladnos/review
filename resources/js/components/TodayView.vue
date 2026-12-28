@@ -39,11 +39,12 @@ const prompt = () => (isStatic ? promptFor(newQuestions.value) : TRAINER_PROMPT)
                 <DayBody :day="day" :lessons="lessons" :questions="questions" />
                 <div class="mt-5 flex flex-wrap gap-2">
                     <button type="button" class="btn-primary" @click="emit('mark', day, true)">День пройден</button>
-                    <CopyButton v-if="!isStatic || newQuestions.length" :text="prompt" :label="isStatic ? 'Скопировать вопросы дня для Claude' : 'Скопировать запрос для Claude'" />
+                    <CopyButton v-if="!isStatic || newQuestions.length" :text="prompt" :label="isStatic ? 'Скопировать вопросы дня для AI-чата' : 'Скопировать запрос для агента'" />
                 </div>
                 <p class="mt-3 text-sm text-slate-500 dark:text-slate-400">
-                    <template v-if="isStatic">Вставьте текст в чат с Claude: он спросит вас и проверит. Оценки сохраняются только в занятиях на компьютере.</template>
-                    <template v-else>Вставьте его в Claude на этом компьютере. {{ due ? `На повторение сегодня: ${due}.` : 'Повторять сегодня нечего.' }}</template>
+                    <template v-if="isStatic">Вставьте текст в ChatGPT, Claude или другой чат: он спросит вас и проверит. Оценки сохраняются только в занятиях на компьютере.</template>
+                    <template v-else>Вставьте его в агента на этом компьютере. {{ due ? `На повторение сегодня: ${due}.` : 'Повторять сегодня нечего.' }}</template>
+                    <a href="#/connect" class="ml-1 text-indigo-600 underline dark:text-indigo-400">Как подключить агента</a>
                 </p>
             </section>
 
@@ -64,6 +65,7 @@ const prompt = () => (isStatic ? promptFor(newQuestions.value) : TRAINER_PROMPT)
                         <dd><span class="font-medium">{{ block.title }}.</span> {{ block.text }}</dd>
                     </div>
                 </dl>
+                <p class="mt-4"><span class="font-medium">Если есть ещё время.</span> {{ week.extra }}</p>
             </section>
         </template>
 

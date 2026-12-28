@@ -14,7 +14,9 @@ use App\Mcp\Tools\GetTodayTool;
 use App\Mcp\Tools\NextQuestionTool;
 use App\Mcp\Tools\RecordAnswerTool;
 use App\Mcp\Tools\StartPracticeTool;
+use App\Models\CompletedDay;
 use App\Models\Question;
+use App\Support\StudyPlan;
 use Database\Seeders\QuestionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
@@ -97,9 +99,17 @@ class TrainerServerTest extends TestCase
     public function test_today_lists_lessons_and_tasks_of_the_current_day(): void
     {
         $this->seed(QuestionSeeder::class);
-        $task = Question::firstWhere('key', 'task:python/clock-angle');
+        $task = Question::firstWhere('key', 'task:php/money');
 
-        TrainerServer::tool(GetTodayTool::class)->assertOk()->assertSee(['01-start', '"question_id":'.$task->id]);
+        TrainerServer::tool(GetTodayTool::class)->assertOk()->assertSee(['01-modern', '"question_id":'.$task->id, 'how_to_run']);
+    }
+
+    public function test_today_includes_the_php_hour_outside_the_php_weeks(): void
+    {
+        $this->seed(QuestionSeeder::class);
+        collect(StudyPlan::days())->where('week', '<', 5)->each(fn (array $day) => CompletedDay::create(['week' => $day['week'], 'day' => $day['day']]));
+
+        TrainerServer::tool(GetTodayTool::class)->assertOk()->assertSee(['01-start', '01-basics']);
     }
 
     public function test_lesson_is_returned_by_slug_and_unknown_slug_is_an_error(): void

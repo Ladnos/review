@@ -14,7 +14,7 @@ const totalDays = computed(() => props.plan.weeks.reduce((sum, week) => sum + we
 <template>
     <div class="mx-auto max-w-3xl px-4 py-6 sm:px-6">
         <h1 class="text-2xl font-semibold">План на {{ plan.weeks.length }} недель</h1>
-        <p class="mt-2 text-slate-600 dark:text-slate-300">Шесть дней в неделю по 5 часов. Пропустили день — продолжайте с того же места: план не привязан к датам.</p>
+        <p class="mt-2 text-slate-600 dark:text-slate-300">Шесть дней в неделю по 5 часов. Главный язык — PHP: две первые недели целиком, потом час каждый день. Чтобы дойти до middle и в Go, и в Python, добавляйте блок «Сверх плана», 2–4 часа в день. Пропустили день — продолжайте с того же места: план не привязан к датам.</p>
         <div class="mt-4 flex items-center gap-3 text-sm">
             <ProgressBar class="flex-1" :value="completed.length" :max="totalDays" />
             <span class="tabular-nums text-slate-500 dark:text-slate-400">{{ completed.length }} из {{ totalDays }} дней</span>
@@ -35,6 +35,7 @@ const totalDays = computed(() => props.plan.weeks.reduce((sum, week) => sum + we
                 <div class="border-t border-slate-100 px-4 py-4 dark:border-slate-800">
                     <p><span class="font-medium">Цель.</span> {{ week.goal }}</p>
                     <p class="mt-1.5"><span class="font-medium">Проект.</span> {{ week.project }}</p>
+                    <p class="mt-1.5"><span class="font-medium">Сверх плана.</span> {{ week.extra }}</p>
                     <ol class="mt-4 divide-y divide-slate-100 dark:divide-slate-800">
                         <li v-for="day in week.days" :key="day.day" class="flex gap-3 py-4">
                             <input

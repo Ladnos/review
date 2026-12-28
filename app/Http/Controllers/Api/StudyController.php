@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 
 class StudyController extends Controller
 {
-    /** План, уроки и прогресс одним ответом. */
+    /** План, уроки и прогресс одним ответом. Путь к проекту нужен для готовых настроек агента. */
     public function index(Trainer $trainer): JsonResponse
     {
         return response()->json([
@@ -18,6 +18,7 @@ class StudyController extends Controller
             'lessons' => StudyPlan::lessons(),
             'completed_days' => $trainer->completedDays(),
             'progress' => $trainer->progress(),
+            'project_path' => base_path(),
         ]);
     }
 

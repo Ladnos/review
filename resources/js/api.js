@@ -1,7 +1,7 @@
 // Два режима работы:
 // - обычный (Laravel): вопросы и отметки «выучено» хранятся в БД через JSON API;
 // - статический (GitHub Pages, VITE_STATIC=true): вопросы берутся из questions.json,
-//   а отметки хранятся в localStorage этого браузера. Оценок Claude там нет: MCP-сервер работает
+//   а отметки хранятся в localStorage этого браузера. Оценок агента там нет: MCP-сервер работает
 //   только на компьютере.
 const STATIC = import.meta.env.VITE_STATIC === 'true';
 const LEARNED_KEY = 'prep:learned';

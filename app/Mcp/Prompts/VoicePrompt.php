@@ -29,7 +29,7 @@ class VoicePrompt extends Prompt
     public function arguments(): array
     {
         return [
-            new Argument(name: 'topic', description: 'Тема: python, go, db, php, laravel, rabbitmq, websockets и другие.'),
+            new Argument(name: 'topic', description: 'Тема: php, oop, patterns, laravel, symfony, yii, db, python, python-web, go, go-web, rabbitmq, websockets, vue-js, react-node, http, security, architecture, devops, ai-agents.'),
         ];
     }
 }

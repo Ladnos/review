@@ -4,7 +4,7 @@ namespace App\Mcp;
 
 use App\Models\Question;
 
-/** Готовит вопрос для Claude так, чтобы ответ не попал в разговор раньше времени. */
+/** Готовит вопрос для агента так, чтобы ответ не попал в разговор раньше времени. */
 class QuestionPresenter
 {
     /** @return array<string, mixed> */

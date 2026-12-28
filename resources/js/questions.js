@@ -27,7 +27,7 @@ function withKey(question) {
     ].filter(Boolean).join('\n\n');
 }
 
-/** Текст для обычного чата с Claude: работает и без тренажёра на компьютере, например с телефона. */
+/** Текст для обычного AI-чата (ChatGPT, Claude, Gemini): работает и без тренажёра на компьютере, например с телефона. */
 export function promptFor(questions) {
     const intro = questions.length > 1 ? `${EXAMINER}\n\nЗадавай вопросы по одному и жди ответа.` : EXAMINER;
     return [intro, ...questions.map(withKey)].join('\n\n---\n\n');

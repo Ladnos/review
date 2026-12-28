@@ -9,7 +9,11 @@ use App\Models\Question;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 
-/** Логика тренажёра: что спросить дальше, когда повторить и какой общий прогресс. */
+/**
+ * Логика тренажёра: что спросить дальше, когда повторить и какой общий прогресс.
+ *
+ * @phpstan-import-type Day from StudyPlan
+ */
 class Trainer
 {
     /** Оценка, с которой ответ считается уровнем middle. */
@@ -85,7 +89,7 @@ class Trainer
         });
     }
 
-    /** @return array{week: int, day: int, title: string, lessons: list<string>, tasks: list<string>, topics: list<string>, do: string}|null Первый непройденный день плана. */
+    /** @return Day|null Первый непройденный день плана. */
     public function currentDay(): ?array
     {
         $completed = $this->completedDays();

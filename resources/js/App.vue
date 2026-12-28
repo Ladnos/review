@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { api } from './api';
+import ConnectView from './components/ConnectView.vue';
 import LessonsView from './components/LessonsView.vue';
 import PlanView from './components/PlanView.vue';
 import ProgressView from './components/ProgressView.vue';
@@ -101,6 +102,11 @@ async function markDay(day, completed) {
                     :aria-current="activeTab === tab.id ? 'page' : undefined"
                 >{{ tab.label }}</a>
             </nav>
+            <a
+                href="#/connect"
+                class="ml-auto text-sm text-slate-600 hover:underline dark:text-slate-300"
+                :aria-current="activeTab === 'connect' ? 'page' : undefined"
+            >Подключить агента</a>
         </header>
 
         <div
@@ -152,6 +158,7 @@ async function markDay(day, completed) {
                     :completed="data.completed_days.length"
                     :total-days="allDays.length"
                 />
+                <ConnectView v-else-if="route.view === 'connect'" :project-path="data.project_path" />
                 <TodayView
                     v-else
                     :plan="data.plan"

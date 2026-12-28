@@ -1,0 +1,9 @@
+{
+    "mcpServers": {
+        "trainer": {
+            "type": "stdio",
+            "command": "php",
+            "args": ["${workspaceFolder}/artisan", "mcp:start", "trainer"]
+        }
+    }
+}
