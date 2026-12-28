@@ -1,0 +1,8 @@
+{
+    "mcpServers": {
+        "trainer": {
+            "command": "php",
+            "args": ["artisan", "mcp:start", "trainer"]
+        }
+    }
+}

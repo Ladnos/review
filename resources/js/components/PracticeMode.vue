@@ -1,7 +1,9 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
-import { renderMarkdown } from '../markdown';
+import { titleOf } from '../questions';
+import AnswerBody from './AnswerBody.vue';
 import LevelBadge from './LevelBadge.vue';
+import TaskBody from './TaskBody.vue';
 
 // filterKey меняется только при смене фильтров: отметка «выучено» не должна перемешивать круг заново,
 // даже если вопрос из-за неё выпадает из отфильтрованного списка.
@@ -35,7 +37,6 @@ watch(() => props.filterKey, restart, { immediate: true });
 
 const current = computed(() => queue.value[index.value] ?? null);
 const done = computed(() => queue.value.length > 0 && index.value >= queue.value.length);
-const html = computed(() => (current.value && revealed.value ? renderMarkdown(current.value.answer) : ''));
 
 function next() {
     index.value++;
@@ -80,14 +81,15 @@ function answer(known) {
                     <span class="text-xs text-slate-400">{{ categoryName[current.category_id] }}</span>
                     <span v-if="current.learned" class="text-xs text-emerald-600">✓ выучен</span>
                 </div>
-                <h2 class="text-xl font-semibold leading-snug">{{ current.question }}</h2>
+                <h2 class="text-xl font-semibold leading-snug">{{ titleOf(current) }}</h2>
+                <TaskBody v-if="current.type !== 'theory'" :key="current.id" class="mt-4" :question="current" />
                 <p v-if="!revealed" class="mt-3 text-sm text-slate-500 dark:text-slate-400">
                     Сначала ответьте вслух или про себя, потом откройте ответ.
                 </p>
             </div>
 
             <div v-if="revealed" class="border-t border-slate-100 px-6 py-5 dark:border-slate-800">
-                <div class="answer text-[15px]" v-html="html" />
+                <AnswerBody :question="current" />
             </div>
 
             <div class="flex flex-wrap gap-2 border-t border-slate-100 px-6 py-4 dark:border-slate-800">
@@ -101,12 +103,3 @@ function answer(known) {
         </div>
     </div>
 </template>
-
-<style scoped>
-@reference '../../css/app.css';
-
-.btn-primary { @apply rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500; }
-.btn-success { @apply rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500; }
-.btn-secondary { @apply rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800; }
-.btn-ghost { @apply rounded-lg px-3 py-2 text-sm text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800; }
-</style>

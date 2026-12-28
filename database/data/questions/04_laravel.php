@@ -7,6 +7,7 @@ return [
         [
             'level' => 'middle',
             'q' => 'Опишите жизненный цикл запроса в Laravel.',
+            'source' => 'https://laravel.com/docs/13.x/lifecycle',
             'a' => <<<'MD'
 1. Веб-сервер направляет запрос в `public/index.php`.
 2. Подключается автозагрузка Composer, создаётся приложение из `bootstrap/app.php` (контейнер).
@@ -21,6 +22,7 @@ MD,
         [
             'level' => 'middle',
             'q' => 'Что такое Service Container? Чем bind отличается от singleton и scoped?',
+            'source' => 'https://laravel.com/docs/13.x/container',
             'a' => <<<'MD'
 Service Container — IoC-контейнер Laravel: хранит правила создания объектов и автоматически внедряет зависимости (autowiring через Reflection по type hints).
 
@@ -41,6 +43,7 @@ MD,
         [
             'level' => 'middle',
             'q' => 'Что такое Service Provider? Чем register() отличается от boot()?',
+            'source' => 'https://laravel.com/docs/13.x/providers',
             'a' => <<<'MD'
 Service Provider — центральное место настройки приложения: регистрация привязок в контейнере, событий, маршрутов, макросов, политик и т.д. Список провайдеров — в `bootstrap/providers.php`.
 
@@ -53,6 +56,7 @@ MD,
         [
             'level' => 'middle',
             'q' => 'Как работают фасады? Чем фасад отличается от хелпера и DI?',
+            'source' => 'https://laravel.com/docs/13.x/facades',
             'a' => <<<'MD'
 Фасад — класс со статическим интерфейсом к объекту из контейнера. `Cache::get('key')`:
 1. срабатывает `__callStatic` базового `Facade`;
@@ -68,6 +72,7 @@ MD,
         [
             'level' => 'middle',
             'q' => 'Что такое middleware и как их зарегистрировать в Laravel 11+?',
+            'source' => 'https://laravel.com/docs/13.x/middleware',
             'a' => <<<'MD'
 Middleware — фильтр, через который проходит HTTP-запрос до контроллера и ответ после. Используются для аутентификации, CSRF, CORS, rate limiting, локализации, логирования.
 
@@ -87,6 +92,7 @@ MD,
         [
             'level' => 'junior',
             'q' => 'Что такое миграции и сидеры? Как откатить миграцию?',
+            'source' => 'https://laravel.com/docs/13.x/migrations',
             'a' => <<<'MD'
 **Миграции** — версионирование схемы БД кодом. Каждая миграция имеет `up()` и `down()`. Laravel хранит выполненные миграции в таблице `migrations` с номером batch.
 
@@ -104,6 +110,7 @@ MD,
         [
             'level' => 'middle',
             'q' => 'Что такое проблема N+1 и как её решать в Eloquent?',
+            'source' => 'https://laravel.com/docs/13.x/eloquent-relationships#eager-loading',
             'a' => <<<'MD'
 N+1 — когда получаем N записей одним запросом, а затем для каждой делаем ещё по запросу за связью:
 
@@ -130,6 +137,7 @@ MD,
         [
             'level' => 'middle',
             'q' => 'Какие виды связей есть в Eloquent?',
+            'source' => 'https://laravel.com/docs/13.x/eloquent-relationships',
             'a' => <<<'MD'
 - `hasOne` / `belongsTo` — один к одному (у `belongsTo` внешний ключ в текущей таблице).
 - `hasMany` / `belongsTo` — один ко многим.
@@ -144,6 +152,7 @@ MD,
         [
             'level' => 'middle',
             'q' => 'Что такое $fillable и $guarded? Что такое Mass Assignment?',
+            'source' => 'https://laravel.com/docs/13.x/eloquent#mass-assignment',
             'a' => <<<'MD'
 **Mass assignment** — заполнение модели массивом: `User::create($request->all())`. Уязвимость: пользователь может передать лишнее поле, например `is_admin=1`.
 
@@ -158,6 +167,7 @@ MD,
         [
             'level' => 'middle',
             'q' => 'Что такое Accessors, Mutators и Casts?',
+            'source' => 'https://laravel.com/docs/13.x/eloquent-mutators',
             'a' => <<<'MD'
 **Accessor/Mutator** — преобразование атрибута при чтении/записи. Современный синтаксис:
 
@@ -193,6 +203,7 @@ MD,
         [
             'level' => 'middle',
             'q' => 'Что такое Query Scopes? Глобальные и локальные.',
+            'source' => 'https://laravel.com/docs/13.x/eloquent#query-scopes',
             'a' => <<<'MD'
 **Локальный scope** — переиспользуемое условие запроса:
 
@@ -217,6 +228,7 @@ MD,
         [
             'level' => 'junior',
             'q' => 'Что такое Soft Deletes?',
+            'source' => 'https://laravel.com/docs/13.x/eloquent#soft-deleting',
             'a' => <<<'MD'
 Мягкое удаление: вместо `DELETE` запись помечается датой в колонке `deleted_at`.
 
@@ -230,12 +242,13 @@ $table->softDeletes(); // в миграции
 - `$post->restore()`, `$post->forceDelete()` — восстановить / удалить окончательно.
 - `$post->trashed()` — проверка.
 
-Нюансы: уникальные индексы (email) мешают создать запись заново — решается составным индексом или частичным индексом в PostgreSQL; связанные записи не удаляются автоматически; таблицы растут, поэтому есть `Prunable`.
+Нюансы: уникальный индекс (например, по `email`) мешает создать запись заново. Правильно в PostgreSQL — частичный индекс `CREATE UNIQUE INDEX ... ON users (email) WHERE deleted_at IS NULL`. **Ловушка:** составной `UNIQUE (email, deleted_at)` не помогает: у живых записей `deleted_at = NULL`, а `NULL` не равен `NULL`, поэтому дубли активных пользователей пройдут. В MySQL используют вычисляемую колонку, которая равна 1 у живых записей и `NULL` у удалённых, и уникальный индекс по `(email, эта_колонка)`; связанные записи не удаляются автоматически; таблицы растут, поэтому есть `Prunable`.
 MD,
         ],
         [
             'level' => 'middle',
             'q' => 'Как работает валидация в Laravel? Что такое Form Request?',
+            'source' => 'https://laravel.com/docs/13.x/validation',
             'a' => <<<'MD'
 Простая валидация в контроллере:
 
@@ -261,6 +274,7 @@ MD,
         [
             'level' => 'middle',
             'q' => 'Как работают очереди (Queues) в Laravel?',
+            'source' => 'https://laravel.com/docs/13.x/queues',
             'a' => <<<'MD'
 Очереди выносят долгие задачи (письма, обработка файлов, запросы к API) из HTTP-запроса в фоновые воркеры.
 
@@ -288,6 +302,7 @@ MD,
         [
             'level' => 'middle',
             'q' => 'Как работают события и слушатели? Когда использовать их вместо прямого вызова?',
+            'source' => 'https://laravel.com/docs/13.x/events',
             'a' => <<<'MD'
 Событие — объект с данными о случившемся (`OrderShipped`). Слушатели реагируют на него. В Laravel 11+ слушатели обнаруживаются автоматически по type hint метода `handle(OrderShipped $event)`.
 
@@ -309,6 +324,7 @@ MD,
         [
             'level' => 'middle',
             'q' => 'Что такое Gates и Policies?',
+            'source' => 'https://laravel.com/docs/13.x/authorization',
             'a' => <<<'MD'
 Механизмы **авторизации** (что пользователь может делать, в отличие от аутентификации — кто он).
 
@@ -322,7 +338,7 @@ Gate::allows('view-admin');
 **Policy** — класс с правилами для модели (`PostPolicy::update(User $user, Post $post)`). Обнаруживается автоматически по имени.
 
 Использование:
-- `$this->authorize('update', $post)` или `Gate::authorize(...)` в контроллере;
+- `Gate::authorize('update', $post)` в контроллере. Привычный `$this->authorize(...)` в Laravel 11+ работает, только если добавить в базовый контроллер трейт `AuthorizesRequests`;
 - `->can('update', 'post')` middleware на маршруте;
 - `@can('update', $post)` в Blade;
 - `$user->can('update', $post)`.
@@ -333,6 +349,7 @@ MD,
         [
             'level' => 'middle',
             'q' => 'Чем Sanctum отличается от Passport?',
+            'source' => 'https://laravel.com/docs/13.x/sanctum',
             'a' => <<<'MD'
 **Sanctum** — лёгкая аутентификация:
 - **SPA-аутентификация** через cookie-сессию (для своего фронтенда на том же домене/поддомене), с CSRF-защитой;
@@ -347,6 +364,7 @@ MD,
         [
             'level' => 'middle',
             'q' => 'Как работает кеширование в Laravel?',
+            'source' => 'https://laravel.com/docs/13.x/cache',
             'a' => <<<'MD'
 ```php
 Cache::put('key', $value, now()->addMinutes(10));
@@ -358,9 +376,9 @@ Cache::flexible('stats', [5, 10], fn () => ...); // stale-while-revalidate
 Cache::lock('import', 120)->get(fn () => ...);   // атомарная блокировка
 ```
 
-Драйверы: file, database, redis, memcached, array, dynamodb. **Теги** (`Cache::tags(['posts'])->flush()`) поддерживаются только redis/memcached.
+Драйверы: file, database, redis, memcached, array, dynamodb. **Теги** (`Cache::tags(['posts'])->flush()`) работают в redis и memcached (и в `array` для тестов); драйверы `file`, `database`, `dynamodb` и `storage` их не поддерживают.
 
-Кеш приложения при деплое: `php artisan optimize` (= `config:cache`, `route:cache`, `view:cache`, `event:cache`). После `config:cache` функция `env()` вне конфигов возвращает `null` — поэтому `env()` вызывают только в `config/*.php`.
+Кеш приложения при деплое: `php artisan optimize` (= `config:cache`, `route:cache`, `view:cache`, `event:cache`). После `config:cache` файл `.env` больше не загружается, поэтому `env()` вне конфигов увидит только настоящие переменные окружения системы, а для значений из `.env` вернёт `null`. Поэтому `env()` вызывают только в `config/*.php`.
 
 Проблемы кеширования: инвалидация, **cache stampede** (решается блокировками, `flexible`, прогревом), консистентность.
 MD,
@@ -368,6 +386,7 @@ MD,
         [
             'level' => 'middle',
             'q' => 'Как работают транзакции в Laravel?',
+            'source' => 'https://laravel.com/docs/13.x/database#database-transactions',
             'a' => <<<'MD'
 ```php
 DB::transaction(function () use ($order) {
@@ -380,7 +399,7 @@ DB::transaction(function () use ($order) {
 
 Блокировки строк:
 - `->lockForUpdate()` — `SELECT ... FOR UPDATE`, другие не могут читать с блокировкой и писать;
-- `->sharedLock()` — `LOCK IN SHARE MODE`.
+- `->sharedLock()` — разделяемая блокировка: `FOR SHARE` в PostgreSQL, `LOCK IN SHARE MODE` в MySQL; другие могут читать, но не изменять.
 
 Важно: внешние побочные эффекты (письма, джобы, HTTP) не откатываются — их выполняют после коммита: `DB::afterCommit()`, `dispatch()->afterCommit()`, `ShouldQueueAfterCommit`.
 MD,
@@ -388,6 +407,7 @@ MD,
         [
             'level' => 'junior',
             'q' => 'Что такое Route Model Binding?',
+            'source' => 'https://laravel.com/docs/13.x/routing#route-model-binding',
             'a' => <<<'MD'
 Автоматическая подстановка модели по параметру маршрута.
 
@@ -407,6 +427,7 @@ MD,
         [
             'level' => 'middle',
             'q' => 'Что такое API Resources?',
+            'source' => 'https://laravel.com/docs/13.x/eloquent-resources',
             'a' => <<<'MD'
 Слой трансформации моделей в JSON. Отделяет структуру API от структуры БД.
 
@@ -431,6 +452,7 @@ MD,
         [
             'level' => 'middle',
             'q' => 'Что такое Task Scheduling?',
+            'source' => 'https://laravel.com/docs/13.x/scheduling',
             'a' => <<<'MD'
 Планировщик позволяет описывать cron-задачи кодом (в `routes/console.php` или `bootstrap/app.php`), а в crontab сервера нужна одна строка:
 
@@ -441,15 +463,16 @@ MD,
 ```php
 Schedule::command('reports:daily')->dailyAt('03:00')->timezone('Europe/Moscow');
 Schedule::job(new PruneOldLogs)->hourly()->withoutOverlapping();
-Schedule::call(fn () => ...)->everyFiveMinutes()->onOneServer();
+Schedule::call(fn () => ...)->name('sync-rates')->everyFiveMinutes()->onOneServer();
 ```
 
-Важные опции: `withoutOverlapping()` (не запускать, если предыдущий ещё идёт), `onOneServer()` (при нескольких серверах, нужен общий кеш), `runInBackground()`, `evenInMaintenanceMode()`, хуки `onSuccess/onFailure`. Локально — `php artisan schedule:work`.
+Важные опции: `withoutOverlapping()` (не запускать, если предыдущий ещё идёт), `onOneServer()` (при нескольких серверах; нужен общий кеш: database, memcached, dynamodb или redis). Для замыканий обе опции требуют имени через `->name(...)`, иначе будет исключение. Ещё есть `runInBackground()`, `evenInMaintenanceMode()`, хуки `onSuccess/onFailure`. Локально — `php artisan schedule:work`.
 MD,
         ],
         [
             'level' => 'senior',
             'q' => 'Что такое Laravel Octane и какие у него подводные камни?',
+            'source' => 'https://laravel.com/docs/13.x/octane',
             'a' => <<<'MD'
 Octane запускает приложение на долгоживущих серверах (**FrankenPHP, Swoole, RoadRunner**): фреймворк загружается **один раз**, потом обслуживает тысячи запросов. Это убирает накладные расходы на бутстрап и сильно поднимает RPS.
 
@@ -465,6 +488,7 @@ MD,
         [
             'level' => 'senior',
             'q' => 'Как организовать бизнес-логику в большом Laravel-приложении?',
+            'source' => 'https://laravel.com/docs/13.x/structure',
             'a' => <<<'MD'
 Контроллеры и модели должны оставаться тонкими. Распространённые подходы:
 
@@ -483,6 +507,7 @@ MD,
         [
             'level' => 'middle',
             'q' => 'Что такое Collections и чем LazyCollection отличается от обычной?',
+            'source' => 'https://laravel.com/docs/13.x/collections#lazy-collections',
             'a' => <<<'MD'
 `Illuminate\Support\Collection` — обёртка над массивом с цепочкой методов: `map`, `filter`, `reduce`, `groupBy`, `keyBy`, `pluck`, `sortBy`, `chunk`, `partition`, `sum`, `each`... Eloquent возвращает `Eloquent\Collection` с доп. методами (`load`, `modelKeys`, `find`).
 
@@ -494,14 +519,17 @@ User::lazy(1000)->each(...);   // чанками по 1000, итерация п�
 LazyCollection::make(fn () => yield from readLargeFile());
 ```
 
+Нюанс `cursor()`: он не умеет eager loading, а драйвер MySQL по умолчанию буферизует весь сырой результат в памяти PHP. Поэтому для действительно больших таблиц лучше `lazyById()`.
+
 Для обработки больших таблиц: `chunk()` / `chunkById()` (безопаснее при изменении данных в процессе), `lazyById()`, `cursor()`. Важно: фильтровать на стороне БД (`where`), а не коллекцией после `get()`.
 MD,
         ],
         [
             'level' => 'middle',
             'q' => 'Как тестировать в Laravel? Pest vs PHPUnit, фейки.',
+            'source' => 'https://laravel.com/docs/13.x/testing',
             'a' => <<<'MD'
-Laravel поддерживает **PHPUnit** и **Pest** (Pest — надстройка над PHPUnit с функциональным синтаксисом, дефолт в новых проектах).
+Laravel поддерживает **PHPUnit** и **Pest** (Pest — надстройка над PHPUnit с функциональным синтаксисом; фреймворк тестов выбирают при создании проекта).
 
 - **Feature-тесты** — HTTP-запросы к приложению: `$this->postJson('/api/orders', [...])->assertCreated()->assertJsonPath('data.id', 1)`.
 - **Unit-тесты** — изолированные классы.

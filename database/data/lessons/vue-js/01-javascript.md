@@ -1,0 +1,81 @@
+# JavaScript: event loop, замыкания, промисы
+
+## Event loop
+
+JavaScript выполняет код в одном потоке. Порядок такой: весь синхронный код, затем **все** микрозадачи (`then`, `await`), затем одна обычная задача (`setTimeout`, событие), снова все микрозадачи и так далее.
+
+```js
+console.log('1');
+setTimeout(() => console.log('timeout'), 0);
+Promise.resolve().then(() => console.log('then'));
+(async () => {
+    console.log('2');
+    await null;
+    console.log('after await');
+})();
+console.log('3');
+// → 1
+// → 2
+// → 3
+// → then
+// → after await
+// → timeout
+```
+
+Код в `async`-функции до первого `await` выполняется сразу. Долгий цикл заморозит страницу: такую работу делят на части или отдают Web Worker.
+
+## this
+
+```js
+const user = {
+    name: 'Аня',
+    hi() { return this?.name; },
+    arrow: () => typeof this,
+};
+const hi = user.hi;
+console.log(user.hi(), hi(), hi.call({ name: 'Боря' })); // → Аня undefined Боря
+```
+
+`this` обычной функции зависит от того, **как её вызвали**. У стрелочной своего `this` нет, она берёт внешний. Потеря `this` случается, когда метод передают как обработчик.
+
+## Замыкание и var
+
+```js
+const a = [], b = [];
+for (var i = 0; i < 3; i++) a.push(() => i);
+for (let j = 0; j < 3; j++) b.push(() => j);
+console.log(a.map((f) => f()), b.map((f) => f())); // → [ 3, 3, 3 ] [ 0, 1, 2 ]
+```
+
+`var` один на всю функцию, `let` создаёт новую переменную на каждом шаге.
+
+## Сравнение и копии
+
+```js
+console.log([] == false, null == undefined, NaN === NaN); // → true true false
+const original = { tags: ['a'] };
+const shallow = { ...original };
+const deep = structuredClone(original);
+original.tags.push('b');
+console.log(shallow.tags.length, deep.tags.length); // → 2 1
+```
+
+Spread копирует только верхний уровень.
+
+## Промисы
+
+- `await` по очереди — медленно, если запросы независимы. Нужен `Promise.all`.
+- `Promise.all` падает при первой ошибке, `allSettled` ждёт всех.
+- `fetch` **не бросает** ошибку на 404 и 500: проверяйте `response.ok`.
+- `forEach` не ждёт `await` внутри. Берите `for...of` или `Promise.all(items.map(...))`.
+
+## Проверь себя
+
+1. В каком порядке выполнится `setTimeout(0)`, `queueMicrotask`, `console.log`?
+2. Чем `null` отличается от `undefined`, а `??` от `||`?
+3. Напишите `debounce` по памяти.
+
+## Источники
+
+- [Модель выполнения](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model)
+- [Промисы](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises)

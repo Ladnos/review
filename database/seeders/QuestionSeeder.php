@@ -8,8 +8,8 @@ use App\Support\QuestionBank;
 use Illuminate\Database\Seeder;
 
 /**
- * Загружает вопросы из database/data/questions/*.php.
- * Можно запускать повторно: вопросы обновляются по ключу, отметки «выучено» сохраняются,
+ * Загружает вопросы и задания из database/data.
+ * Можно запускать повторно: вопросы обновляются по ключу, отметки «выучено» и история ответов сохраняются,
  * а вопросы, удалённые из файлов, удаляются из базы.
  */
 class QuestionSeeder extends Seeder
@@ -30,10 +30,8 @@ class QuestionSeeder extends Seeder
                 $keptKeys[] = $item['key'];
 
                 Question::updateOrCreate(['key' => $item['key']], [
+                    ...$item,
                     'category_id' => $category->id,
-                    'question' => $item['question'],
-                    'answer' => $item['answer'],
-                    'level' => $item['level'],
                     'position' => $i,
                 ]);
             }

@@ -7,6 +7,7 @@ return [
         [
             'level' => 'junior',
             'q' => 'Чем отличаются == и === в PHP?',
+            'source' => 'https://www.php.net/manual/en/types.comparisons.php',
             'a' => <<<'MD'
 `==` сравнивает значения **с приведением типов**, `===` сравнивает значение **и тип** без приведения.
 
@@ -26,6 +27,7 @@ MD,
         [
             'level' => 'junior',
             'q' => 'Какие типы данных есть в PHP?',
+            'source' => 'https://www.php.net/manual/en/language.types.php',
             'a' => <<<'MD'
 **Скалярные:** `bool`, `int`, `float`, `string`.
 **Составные:** `array`, `object`, `callable`, `iterable`.
@@ -39,6 +41,7 @@ MD,
         [
             'level' => 'junior',
             'q' => 'Что такое strict_types и на что он влияет?',
+            'source' => 'https://www.php.net/manual/en/language.types.declarations.php',
             'a' => <<<'MD'
 `declare(strict_types=1);` включает строгий режим проверки скалярных типов **для вызовов, сделанных из этого файла**.
 
@@ -51,6 +54,7 @@ MD,
         [
             'level' => 'junior',
             'q' => 'Разница между include, require, include_once, require_once?',
+            'source' => 'https://www.php.net/manual/en/function.require-once.php',
             'a' => <<<'MD'
 - `include` — при отсутствии файла выдаёт **warning**, скрипт продолжает работу.
 - `require` — при отсутствии файла **фатальная ошибка**, скрипт останавливается.
@@ -62,6 +66,7 @@ MD,
         [
             'level' => 'middle',
             'q' => 'Что нового появилось в PHP 8.x?',
+            'source' => 'https://www.php.net/releases/8.6/index.php',
             'a' => <<<'MD'
 **8.0:** JIT, именованные аргументы, атрибуты `#[...]`, constructor property promotion, union types, `match`, nullsafe `?->`, `mixed`, `static` return type, `str_contains/str_starts_with`, `WeakMap`, исключения как выражения (`throw`).
 
@@ -72,11 +77,18 @@ MD,
 **8.3:** типизированные константы классов, `#[\Override]`, `json_validate()`, динамическое получение констант `C::{$name}`, глубокое клонирование readonly.
 
 **8.4:** property hooks (`get`/`set` у свойств), асимметричная видимость `public private(set)`, `new Foo()->bar()` без скобок, `array_find/array_any/array_all`, атрибут `#[\Deprecated]`, lazy objects.
+
+**8.5** (ноябрь 2025): оператор конвейера `|>` (`$title |> trim(...) |> strtolower(...)`), `clone($obj, ['prop' => $value])`, атрибут `#[\NoDiscard]`, `array_first()`/`array_last()`, встроенный URI-парсер.
+
+**8.6** (ноябрь 2026): частичное применение функций (`str_replace(' ', '-', ?)` возвращает замыкание), `clamp()`, класс `Time\Duration`, enum `SortDirection`; сессионные cookie по умолчанию `HttpOnly` и `SameSite=Lax`.
+
+На собеседовании важнее не перечислить всё, а рассказать про 3–5 возможностей, которыми вы пользовались: enum, `readonly`, `match`, promotion, property hooks.
 MD,
         ],
         [
             'level' => 'junior',
             'q' => 'Что такое Composer и автозагрузка PSR-4?',
+            'source' => 'https://getcomposer.org/doc/04-schema.md#psr-4',
             'a' => <<<'MD'
 **Composer** — менеджер зависимостей PHP. `composer.json` описывает зависимости и их диапазоны версий, `composer.lock` фиксирует точные версии (его коммитят в репозиторий приложения).
 
@@ -90,12 +102,13 @@ MD,
 "autoload": { "psr-4": { "App\\": "app/" } }
 ```
 
-`App\Services\Payment` → `app/Services/Payment.php`. Composer регистрирует `spl_autoload_register`, который подключает файл при первом обращении к классу. На проде делают `composer dump-autoload -o` (classmap), чтобы не проверять файловую систему.
+`App\Services\Payment` → `app/Services/Payment.php`. Composer регистрирует `spl_autoload_register`, который подключает файл при первом обращении к классу. На проде делают `composer dump-autoload -o`: PSR-4 превращается в готовую карту классов (classmap). Если класса в карте нет, Composer всё равно проверит файловую систему; полностью отключает эту проверку режим `--classmap-authoritative` (`-a`).
 MD,
         ],
         [
             'level' => 'middle',
             'q' => 'Что такое PSR и какие стандарты важно знать?',
+            'source' => 'https://www.php-fig.org/psr/',
             'a' => <<<'MD'
 PSR (PHP Standards Recommendations) — стандарты группы PHP-FIG для совместимости библиотек.
 
@@ -115,6 +128,7 @@ MD,
         [
             'level' => 'middle',
             'q' => 'Как работают замыкания (Closure) и стрелочные функции в PHP?',
+            'source' => 'https://www.php.net/manual/en/functions.anonymous.php',
             'a' => <<<'MD'
 Анонимная функция — объект класса `Closure`. Внешние переменные захватываются **явно** через `use`, по значению (по ссылке — `use (&$x)`):
 
@@ -135,6 +149,7 @@ MD,
         [
             'level' => 'middle',
             'q' => 'Что такое генераторы (yield) и зачем они нужны?',
+            'source' => 'https://www.php.net/manual/en/language.generators.overview.php',
             'a' => <<<'MD'
 Генератор — функция с `yield`, которая возвращает объект `Generator` и отдаёт значения **по одному, лениво**, сохраняя своё состояние между итерациями.
 
@@ -157,6 +172,7 @@ MD,
         [
             'level' => 'middle',
             'q' => 'Как PHP управляет памятью? Что такое сборщик мусора?',
+            'source' => 'https://www.php.net/manual/en/features.gc.php',
             'a' => <<<'MD'
 Основной механизм — **подсчёт ссылок** (refcount). У каждого значения (zval) есть счётчик; когда он падает до нуля, память освобождается сразу.
 
@@ -170,6 +186,7 @@ MD,
         [
             'level' => 'middle',
             'q' => 'Как обрабатываются ошибки и исключения в PHP? Чем Error отличается от Exception?',
+            'source' => 'https://www.php.net/manual/en/language.errors.php7.php',
             'a' => <<<'MD'
 Иерархия начинается с интерфейса `Throwable`, от него две ветки:
 
@@ -194,6 +211,7 @@ MD,
         [
             'level' => 'middle',
             'q' => 'Что такое enum в PHP 8.1 и чем backed enum отличается от pure?',
+            'source' => 'https://www.php.net/manual/en/language.enumerations.php',
             'a' => <<<'MD'
 Enum — тип с фиксированным набором значений.
 
@@ -221,8 +239,9 @@ MD,
         [
             'level' => 'middle',
             'q' => 'Что такое readonly свойства и классы?',
+            'source' => 'https://www.php.net/manual/en/language.oop5.properties.php',
             'a' => <<<'MD'
-`readonly` свойство можно инициализировать **один раз и только изнутри класса** (с 8.4 можно расширить через асимметричную видимость). Повторная запись — `Error`. Свойство обязательно типизировано.
+`readonly` свойство можно инициализировать **один раз и только изнутри класса** (с 8.4 запись доступна и классам-наследникам: `readonly` по умолчанию означает `protected(set)`). Повторная запись — `Error`. Свойство обязательно типизировано.
 
 ```php
 final class Money {
@@ -237,12 +256,13 @@ final class Money {
 }
 ```
 
-`readonly class` (8.2) делает readonly все свойства. Это удобно для **Value Object** и DTO. Нюанс: readonly защищает ссылку, а не содержимое объекта внутри свойства. Клонирование с изменением — через `clone` и (с 8.3) переинициализацию в `__clone`.
+`readonly class` (8.2) делает readonly все свойства. Это удобно для **Value Object** и DTO. Нюанс: readonly защищает ссылку, а не содержимое объекта внутри свойства. Клонирование с изменением: с 8.5 — `clone($this, ['amount' => 5])`, с 8.3 — переинициализация внутри `__clone`, раньше — новый объект через `new`.
 MD,
         ],
         [
             'level' => 'senior',
             'q' => 'Как работает PHP-FPM и OPcache? Что такое JIT?',
+            'source' => 'https://www.php.net/manual/en/install.fpm.php',
             'a' => <<<'MD'
 **PHP-FPM** — менеджер процессов FastCGI. Веб-сервер (nginx) передаёт запрос по FastCGI, FPM отдаёт его свободному воркеру из пула. Режимы пула: `static`, `dynamic` (`pm.max_children`, `pm.start_servers`, `pm.min/max_spare_servers`), `ondemand`. `pm.max_requests` перезапускает воркер после N запросов (защита от утечек). Каждый запрос начинается «с чистого листа» (shared-nothing).
 
@@ -256,6 +276,7 @@ MD,
         [
             'level' => 'middle',
             'q' => 'Что такое трейты и какие у них проблемы?',
+            'source' => 'https://www.php.net/manual/en/language.oop5.traits.php',
             'a' => <<<'MD'
 Трейт — механизм горизонтального переиспользования кода: методы и свойства «копируются» в класс при компиляции.
 
@@ -274,6 +295,7 @@ MD,
         [
             'level' => 'junior',
             'q' => 'Что такое магические методы? Назовите основные.',
+            'source' => 'https://www.php.net/manual/en/language.oop5.magic.php',
             'a' => <<<'MD'
 Методы, которые PHP вызывает автоматически в определённых ситуациях:
 
@@ -283,7 +305,7 @@ MD,
 - `__toString` — приведение к строке.
 - `__invoke` — вызов объекта как функции.
 - `__clone` — после клонирования (для глубокого копирования).
-- `__serialize` / `__unserialize`, `__sleep` / `__wakeup` — сериализация.
+- `__serialize` / `__unserialize` — сериализация (старая пара `__sleep` / `__wakeup` с PHP 8.5 считается устаревшей).
 - `__set_state`, `__debugInfo`.
 
 Laravel активно использует магию: атрибуты Eloquent через `__get/__set`, фасады через `__callStatic`, scopes и динамические `where*` через `__call`.
@@ -292,6 +314,7 @@ MD,
         [
             'level' => 'junior',
             'q' => 'Чем static отличается от self? Что такое позднее статическое связывание?',
+            'source' => 'https://www.php.net/manual/en/language.oop5.late-static-bindings.php',
             'a' => <<<'MD'
 `self` указывает на класс, **в котором написан код**. `static` — на класс, **у которого фактически вызван метод** (позднее статическое связывание, LSB).
 
@@ -307,6 +330,38 @@ User::createSelf(); // Model
 ```
 
 Eloquent построен на LSB: `User::query()`, `User::find()` создают именно `User`. `parent::` обращается к реализации родителя.
+MD,
+        ],
+        [
+            'level' => 'middle',
+            'q' => 'Как сделать несколько HTTP-запросов параллельно в PHP и Laravel?',
+            'source' => 'https://laravel.com/docs/13.x/http-client#concurrent-requests',
+            'origin' => ['По мотивам твоего прошлого собеса', ''],
+            'a' => <<<'MD'
+Последовательные запросы складывают задержки: 2 с + 3 с = 5 с. Параллельно — столько, сколько самый медленный.
+
+```php
+$responses = Http::pool(fn (Pool $pool) => [
+    $pool->as('rating')->timeout(2)->get($ratingUrl),
+    $pool->as('risk')->timeout(2)->get($riskUrl),
+]);
+
+$rating = $this->jsonOrNull($responses['rating'], 'rating');
+
+private function jsonOrNull(mixed $response, string $service): ?array
+{
+    if ($response instanceof Response && $response->successful()) {
+        return $response->json();
+    }
+    Log::warning('Внешний сервис недоступен', ['service' => $service]);
+
+    return null;
+}
+```
+
+**Главный подвох:** при таймауте `pool` не бросает исключение, а кладёт в массив **объект** `ConnectionException`. Вызов `$responses['rating']->json()` упадёт, поэтому тип результата нужно проверить.
+
+Под капотом — Guzzle и `curl_multi`: один процесс PHP ждёт несколько сокетов сразу. Потоков здесь нет. Для других задач есть `Concurrency::run()` (отдельные процессы) и очереди.
 MD,
         ],
     ],
