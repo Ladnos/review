@@ -126,6 +126,21 @@ class Trainer
         }
     }
 
+    /**
+     * Отметки, которые меняет сам человек, и срок повторения: их видят все страницы сайта.
+     *
+     * @return array{learned: list<string>, answered: list<string>, completedDays: list<string>, due: int}
+     */
+    public function marks(): array
+    {
+        return [
+            'learned' => Question::whereNotNull('learned_at')->pluck('key')->all(),
+            'answered' => Question::whereNotNull('due_at')->pluck('key')->all(),
+            'completedDays' => $this->completedDays(),
+            'due' => $this->dueCount(),
+        ];
+    }
+
     public function dueCount(): int
     {
         return Question::where('due_at', '<=', now())->count();
