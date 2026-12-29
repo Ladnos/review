@@ -13,7 +13,7 @@ const total = (outline) => outline.reduce((sum, week) => sum + week.days.length,
 
 <template>
     <div>
-        <ol class="flex gap-1.5 overflow-x-auto pb-1 sm:gap-2" aria-label="Все дни плана">
+        <ol class="-m-1 flex gap-1.5 overflow-x-auto p-1 sm:gap-2" aria-label="Все дни плана">
             <li v-for="week in outline" :key="week.number" class="min-w-16 flex-1">
                 <span class="mb-1.5 block text-sm tabular-nums" :class="week.number === day.week ? 'font-semibold text-on-cover' : 'text-on-cover-muted'">{{ week.number }}</span>
                 <span class="grid grid-cols-3 gap-1">
