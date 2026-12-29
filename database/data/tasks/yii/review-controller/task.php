@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 25,
     'source' => 'https://www.yiiframework.com/doc/guide/2.0/en/security-best-practices',
+    'lesson' => 'yii/01-basics#Права: AccessControl и RBAC',
     'q' => <<<'MD'
 ```php
 class InvoiceController extends Controller

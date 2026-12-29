@@ -6,6 +6,7 @@ return [
     'type' => 'design',
     'minutes' => 45,
     'source' => 'https://sre.google/sre-book/addressing-cascading-failures/',
+    'lesson' => 'bug-hunt/01-method#Как говорить',
     'origin' => ['По мотивам твоего прошлого собеса', ''],
     'q' => <<<'MD'
 Полная репетиция. Claude играет интервьюера и не подсказывает до конца.

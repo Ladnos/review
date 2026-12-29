@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 7,
     'source' => 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach',
+    'lesson' => 'vue-js/01-javascript#Промисы',
     'q' => <<<'MD'
 Форма сохраняет строки заказа и показывает «Сохранено». Если одна строка не сохранилась, пользователь всё равно видит успех, а в консоли — `Unhandled promise rejection`.
 

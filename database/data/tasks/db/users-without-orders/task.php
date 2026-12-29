@@ -5,6 +5,7 @@ return [
     'level' => 'junior',
     'minutes' => 10,
     'source' => 'https://www.postgresql.org/docs/current/functions-subquery.html',
+    'lesson' => 'db/01-select#JOIN',
     'q' => <<<'MD'
 Выведите `id` и `name` пользователей, у которых нет ни одного заказа. Сортировка по `id`.
 

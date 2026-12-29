@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 25,
     'source' => 'https://go.dev/blog/pipelines',
+    'lesson' => 'go/05-goroutines#Канал',
     'origin' => ['Хабр: интересное собеседование по Go', 'https://habr.com/ru/articles/853150/'],
     'q' => <<<'MD'
 Напишите `Merge(ctx context.Context, inputs ...<-chan int) <-chan int`.

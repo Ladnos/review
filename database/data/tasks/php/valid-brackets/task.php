@@ -5,6 +5,7 @@ return [
     'level' => 'junior',
     'minutes' => 15,
     'source' => 'https://www.php.net/manual/en/function.array-pop.php',
+    'lesson' => 'algorithms/01-structures#Массив, список, стек, очередь',
     'q' => <<<'MD'
 Классический вопрос на стек. Верните `true`, если все скобки `()`, `[]`, `{}` закрыты в правильном порядке. Остальные символы пропускайте.
 

@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 45,
     'source' => 'https://pkg.go.dev/sync/atomic',
+    'lesson' => 'architecture/03-resilience#Таймаут, повтор, предохранитель',
     'origin' => ['Хабр: задачи с реальных собеседований (Яндекс)', 'https://habr.com/ru/articles/995600/'],
     'q' => <<<'MD'
 Есть несколько одинаковых и ненадёжных бэкендов:

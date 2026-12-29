@@ -6,6 +6,7 @@ return [
     'type' => 'design',
     'minutes' => 900,
     'source' => 'https://microservices.io/patterns/data/transactional-outbox.html',
+    'lesson' => 'architecture/04-distributed#Два сервиса должны измениться вместе: saga',
     'q' => <<<'MD'
 Проект, который связывает все темы плана. Делайте по частям, каждая должна работать сама.
 

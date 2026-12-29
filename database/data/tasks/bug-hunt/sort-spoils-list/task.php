@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 7,
     'source' => 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort',
+    'lesson' => 'vue-js/01-javascript#Сравнение и копии',
     'q' => <<<'MD'
 Функция показывает три самые дорогие покупки. Две жалобы: цена 900 стоит выше 10000, а общий список покупок на странице после вызова меняет порядок.
 

@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 20,
     'source' => 'https://docs.python.org/3/faq/programming.html#why-are-default-values-shared-between-objects',
+    'lesson' => 'python/06-errors-tests#Исключения',
     'q' => <<<'MD'
 Найдите ошибки и перепишите.
 

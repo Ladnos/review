@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 20,
     'source' => 'https://react.dev/learn/you-might-not-need-an-effect',
+    'lesson' => 'react-node/01-react#Правила хуков',
     'q' => <<<'MD'
 ```jsx
 function Search({ filters }) {

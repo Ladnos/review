@@ -6,6 +6,7 @@ return [
     'language' => 'javascript',
     'minutes' => 25,
     'source' => 'https://developer.mozilla.org/en-US/docs/Glossary/Debounce',
+    'lesson' => 'vue-js/01-javascript#Замыкание и var',
     'q' => <<<'MD'
 Напишите две функции:
 

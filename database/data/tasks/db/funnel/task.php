@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 30,
     'source' => 'https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-LATERAL',
+    'lesson' => 'db/01-select#GROUP BY и HAVING',
     'origin' => ['thecode.media: задачи на оконные функции', 'https://thecode.media/zadachi-sql-okonnye-funkcii/'],
     'q' => <<<'MD'
 Посчитайте, сколько **разных пользователей** дошло до каждого шага: `viewed`, `added`, `purchased`. Результат — одна строка.

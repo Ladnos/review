@@ -6,6 +6,7 @@ return [
     'language' => 'javascript',
     'minutes' => 35,
     'source' => 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all',
+    'lesson' => 'vue-js/01-javascript#Промисы',
     'q' => <<<'MD'
 1. `promiseAll(items)` — свой `Promise.all` для массива: результаты в исходном порядке, обычные значения допустимы, первая ошибка отклоняет результат, пустой массив даёт `[]`.
 2. `runLimited(tasks, limit)` — `tasks` это массив **функций**, возвращающих промис. Одновременно выполняется не больше `limit`, результаты в исходном порядке.

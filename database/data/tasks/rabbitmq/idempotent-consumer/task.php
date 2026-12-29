@@ -6,6 +6,7 @@ return [
     'language' => 'python',
     'minutes' => 40,
     'source' => 'https://microservices.io/patterns/communication-style/idempotent-consumer.html',
+    'lesson' => 'rabbitmq/02-reliability#Доставка «хотя бы один раз»',
     'q' => <<<'MD'
 Из очереди приходят события `{"message_id": "...", "account_id": 1, "amount": 100}`. Доставка at-least-once: сообщение может прийти дважды. Таблицы:
 

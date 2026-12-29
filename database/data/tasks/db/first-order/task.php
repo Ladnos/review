@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 15,
     'source' => 'https://www.postgresql.org/docs/current/sql-select.html#SQL-DISTINCT',
+    'lesson' => 'db/02-windows-cte#Шаблоны, которые стоит знать наизусть',
     'origin' => ['thecode.media: задачи на оконные функции', 'https://thecode.media/zadachi-sql-okonnye-funkcii/'],
     'q' => 'Для каждого пользователя с оплаченными заказами найдите самый первый: `user_id`, `order_id`, `amount`, `days` — сколько календарных дней прошло от даты регистрации до даты заказа. Сортировка по `user_id`.',
     'hints' => ['В PostgreSQL есть `DISTINCT ON`.', 'Универсальный способ — `ROW_NUMBER() ... = 1`.', 'Разность двух `date` — целое число дней.'],

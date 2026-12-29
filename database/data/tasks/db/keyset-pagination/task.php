@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 20,
     'source' => 'https://www.postgresql.org/docs/current/queries-limit.html',
+    'lesson' => 'db/03-indexes#Почему OFFSET медленный',
     'origin' => ['thecode.media: задачи на оконные функции', 'https://thecode.media/zadachi-sql-okonnye-funkcii/'],
     'q' => <<<'MD'
 Список заказов отсортирован от новых к старым, по 3 на странице. Запрос `LIMIT 3 OFFSET 3000000` работает секунды.

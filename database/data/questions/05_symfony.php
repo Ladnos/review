@@ -8,6 +8,7 @@ return [
             'level' => 'junior',
             'q' => 'Чем Symfony отличается от Laravel?',
             'source' => 'https://symfony.com/doc/current/index.html',
+            'lesson' => 'symfony/01-basics#Symfony и Laravel: что общего',
             'a' => <<<'MD'
 Laravel использует компоненты Symfony: HttpFoundation, Console, Routing и другие. Поэтому основа похожа, а подход разный.
 
@@ -24,6 +25,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое autowiring и autoconfigure в Symfony?',
             'source' => 'https://symfony.com/doc/current/service_container.html',
+            'lesson' => 'symfony/01-basics#Контейнер',
             'a' => <<<'MD'
 **Autowiring** подставляет зависимости по типу параметра в конструкторе. **Autoconfigure** назначает классу теги по интерфейсу или атрибуту: команда, подписчик, обработчик сообщений.
 
@@ -48,6 +50,7 @@ MD,
             'level' => 'middle',
             'q' => 'Почему в Symfony нельзя взять сервис через $container->get()?',
             'source' => 'https://symfony.com/doc/current/service_container.html#public-versus-private-services',
+            'lesson' => 'symfony/01-basics#Контейнер',
             'a' => <<<'MD'
 Сервисы по умолчанию **приватные**: при компиляции контейнер видит, кто от кого зависит, удаляет неиспользуемые и встраивает остальные. Прямой запрос даст `ServiceNotFoundException`.
 
@@ -62,6 +65,7 @@ MD,
             'level' => 'middle',
             'q' => 'Какие события проходит запрос в Symfony?',
             'source' => 'https://symfony.com/doc/current/components/http_kernel.html',
+            'lesson' => 'symfony/01-basics#Путь запроса',
             'a' => <<<'MD'
 1. `kernel.request` — маршрутизация, вход пользователя. Слушатель может сразу вернуть ответ.
 2. `kernel.controller` — контроллер выбран, его можно заменить.
@@ -85,6 +89,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что делают persist() и flush() в Doctrine?',
             'source' => 'https://www.doctrine-project.org/projects/doctrine-orm/en/current/reference/working-with-objects.html',
+            'lesson' => 'symfony/02-doctrine-messenger#Data Mapper вместо Active Record',
             'a' => <<<'MD'
 - `persist($entity)` — «следи за новым объектом». Запроса `INSERT` ещё нет.
 - `flush()` — сравнить все отслеживаемые объекты с исходным состоянием и отправить `INSERT`, `UPDATE`, `DELETE` в одной транзакции.
@@ -104,6 +109,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как найти и убрать N+1 в Doctrine?',
             'source' => 'https://www.doctrine-project.org/projects/doctrine-orm/en/current/reference/dql-doctrine-query-language.html#joins',
+            'lesson' => 'symfony/02-doctrine-messenger#N+1',
             'a' => <<<'MD'
 Связи по умолчанию ленивые: `$task->getProject()->getName()` в цикле даёт запрос на каждый новый проект. Увидеть это можно в панели Doctrine в Profiler.
 
@@ -126,6 +132,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как работает Symfony Messenger и что будет при ошибке обработчика?',
             'source' => 'https://symfony.com/doc/current/messenger.html',
+            'lesson' => 'symfony/02-doctrine-messenger#Messenger',
             'a' => <<<'MD'
 Сообщение — простой класс с данными. `$bus->dispatch($message)` отправляет его в транспорт (Doctrine, Redis, RabbitMQ), а `messenger:consume` забирает и вызывает обработчик с `#[AsMessageHandler]`. Если транспорт не назначен, обработчик выполнится **сразу**.
 
@@ -145,6 +152,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое Voter и чем он отличается от роли?',
             'source' => 'https://symfony.com/doc/current/security/voters.html',
+            'lesson' => 'symfony/02-doctrine-messenger#Voter',
             'a' => <<<'MD'
 **Роль** отвечает на вопрос «кто ты»: `ROLE_ADMIN`. **Voter** — «можно ли тебе это действие с **этим** объектом»: автор правит свою статью. В Laravel это Policy.
 
@@ -164,6 +172,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как в Symfony проверить тело JSON-запроса?',
             'source' => 'https://symfony.com/doc/current/controller.html#mapping-request-payload',
+            'lesson' => 'symfony/01-basics#Контроллер',
             'a' => <<<'MD'
 Описать DTO с правилами и принять его через `#[MapRequestPayload]`:
 
@@ -191,6 +200,7 @@ MD,
             'level' => 'junior',
             'q' => 'Как в Symfony устроены окружения и секреты?',
             'source' => 'https://symfony.com/doc/current/configuration.html',
+            'lesson' => 'symfony/01-basics#Окружения и секреты',
             'a' => <<<'MD'
 Окружение задаёт `APP_ENV`: `dev`, `test`, `prod`. Для каждого можно менять настройки в `config/packages/<окружение>` или блоком `when@prod`.
 
@@ -211,6 +221,7 @@ MD,
             'level' => 'senior',
             'q' => 'Что происходит при компиляции контейнера и зачем нужен compiler pass?',
             'source' => 'https://symfony.com/doc/current/service_container/compiler_passes.html',
+            'lesson' => 'symfony/01-basics#Контейнер',
             'a' => <<<'MD'
 Symfony собирает описания сервисов, разрешает зависимости, удаляет неиспользуемые и записывает готовый PHP-класс в кеш. На запросе нет ни рефлексии, ни чтения YAML.
 
@@ -229,6 +240,7 @@ MD,
             'level' => 'middle',
             'q' => 'Обработчик Messenger после одной ошибки базы падает на всех следующих сообщениях. Почему?',
             'source' => 'https://www.doctrine-project.org/projects/doctrine-orm/en/current/reference/transactions-and-concurrency.html',
+            'lesson' => 'symfony/02-doctrine-messenger#Ошибка закрывает EntityManager',
             'a' => <<<'MD'
 Если `flush()` завершился ошибкой базы, Doctrine **закрывает** EntityManager: его внутреннее состояние больше не совпадает с базой. Любой следующий вызов даст `EntityManagerClosed`. В FPM это незаметно, потому что процесс закончится вместе с запросом.
 

@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 7,
     'source' => 'https://laravel.com/docs/13.x/queries#logical-grouping',
+    'lesson' => 'laravel/04-api#Права: самая дорогая ошибка',
     'q' => <<<'MD'
 Поиск по своим счетам: по номеру или по названию компании. Клиент нашёл в выдаче счёт другого клиента.
 

@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 7,
     'source' => 'https://developer.mozilla.org/en-US/docs/Web/API/AbortController',
+    'lesson' => 'vue-js/02-vue#Запрос по изменению параметра',
     'q' => <<<'MD'
 Гонку запросов уже закрыли через `AbortController`. Но если быстро переключить продавца, индикатор загрузки гаснет, а данных ещё нет.
 

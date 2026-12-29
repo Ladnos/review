@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 import { renderMarkdown } from '../markdown';
 import { rubricLabel } from '../questions';
+import LessonLink from './LessonLink.vue';
 
 /** Проверенный ответ, критерии оценки и ссылки на источники. */
 const props = defineProps({ question: Object });
@@ -23,6 +24,7 @@ const html = computed(() => renderMarkdown(props.question.answer));
                 </li>
             </ul>
         </div>
+        <p v-if="question.lesson && question.type === 'review'" class="text-sm"><LessonLink :lesson="question.lesson" /></p>
         <p class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
             <a v-if="question.source" :href="question.source" target="_blank" rel="noopener noreferrer" class="underline">Документация по теме</a>
             <template v-if="question.origin">

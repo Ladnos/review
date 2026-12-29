@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 25,
     'source' => 'https://www.django-rest-framework.org/api-guide/permissions/',
+    'lesson' => 'python-web/02-drf#Сериализатор',
     'q' => <<<'MD'
 ```python
 class DocumentSerializer(serializers.ModelSerializer):

@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 7,
     'source' => 'https://docs.python.org/3/faq/programming.html#why-do-lambdas-defined-in-a-loop-with-different-values-all-return-the-same-result',
+    'lesson' => 'python/03-functions#Замыкание',
     'q' => <<<'MD'
 Для каждой скидки собирают функцию расчёта цены. Какую ни вызови, получается скидка 30%.
 

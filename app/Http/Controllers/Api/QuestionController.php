@@ -20,7 +20,7 @@ class QuestionController extends Controller
             ->map(fn (Question $q) => [
                 ...$q->only([
                     'id', 'key', 'category_id', 'type', 'title', 'question', 'answer', 'level',
-                    'minutes', 'source', 'origin', 'hints', 'rubric', 'files', 'run', 'flag',
+                    'minutes', 'source', 'lesson', 'origin', 'hints', 'rubric', 'files', 'run', 'flag',
                 ]),
                 'learned' => $q->learned_at !== null,
                 'answered' => $q->due_at !== null,

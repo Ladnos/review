@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue';
 import { titleOf } from '../questions';
 import AnswerBody from './AnswerBody.vue';
+import LessonLink from './LessonLink.vue';
 import LevelBadge from './LevelBadge.vue';
 import TaskBody from './TaskBody.vue';
 
@@ -82,6 +83,7 @@ function answer(known) {
                     <span v-if="current.learned" class="text-xs text-emerald-600">✓ выучен</span>
                 </div>
                 <h2 class="text-xl font-semibold leading-snug">{{ titleOf(current) }}</h2>
+                <LessonLink v-if="current.lesson && current.type !== 'review'" :lesson="current.lesson" class="mt-2 inline-block text-sm" />
                 <TaskBody v-if="current.type !== 'theory'" :key="current.id" class="mt-4" :question="current" />
                 <p v-if="!revealed" class="mt-3 text-sm text-slate-500 dark:text-slate-400">
                     Сначала ответьте вслух или про себя, потом откройте ответ.

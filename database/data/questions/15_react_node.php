@@ -8,6 +8,7 @@ return [
             'level' => 'middle',
             'q' => 'Чем React отличается от Vue?',
             'source' => 'https://react.dev/learn/thinking-in-react',
+            'lesson' => 'react-node/01-react#React и Vue: главное отличие',
             'a' => <<<'MD'
 **Обновление.** Функция компонента React выполняется целиком при каждом изменении состояния, затем React сравнивает результат с прошлым. Во Vue `setup` выполняется один раз, а система реактивности знает, какой компонент зависит от какого значения.
 
@@ -24,6 +25,7 @@ MD,
             'level' => 'middle',
             'q' => 'Когда нужен useEffect, а когда нет?',
             'source' => 'https://react.dev/learn/you-might-not-need-an-effect',
+            'lesson' => 'react-node/01-react#Когда useEffect не нужен',
             'a' => <<<'MD'
 `useEffect` связывает компонент с **внешним миром**: подписка, таймер, WebSocket, сторонний виджет.
 
@@ -47,6 +49,7 @@ MD,
             'level' => 'middle',
             'q' => 'Почему хуки React нельзя вызывать в условиях и циклах?',
             'source' => 'https://react.dev/reference/rules/rules-of-hooks',
+            'lesson' => 'react-node/01-react#Правила хуков',
             'a' => <<<'MD'
 React не знает имён переменных. Он хранит состояние компонента списком и сопоставляет его с хуками **по порядку вызова**.
 
@@ -68,6 +71,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что выведет счётчик: setCount(count + 1) три раза подряд?',
             'source' => 'https://react.dev/learn/queueing-a-series-of-state-updates',
+            'lesson' => 'react-node/01-react#Состояние неизменяемо',
             'a' => <<<'MD'
 Увеличится на **1**.
 
@@ -94,6 +98,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как избежать лишних рендеров в React?',
             'source' => 'https://react.dev/reference/react/memo',
+            'lesson' => 'react-node/01-react#Лишние рендеры',
             'a' => <<<'MD'
 Сначала **измерить** в React DevTools Profiler. Рендер сам по себе дешёвый, проблема — тяжёлый компонент или большой список.
 
@@ -111,6 +116,7 @@ MD,
             'level' => 'junior',
             'q' => 'Почему key={index} в списке — плохая идея?',
             'source' => 'https://react.dev/learn/rendering-lists',
+            'lesson' => 'react-node/01-react#key в списках',
             'a' => <<<'MD'
 `key` говорит, какой элемент остался тем же. Если удалить первую строку, индексы сдвинутся: React решит, что удалена **последняя**, а остальные просто поменяли текст.
 
@@ -129,6 +135,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое серверные компоненты (React Server Components)?',
             'source' => 'https://react.dev/reference/rsc/server-components',
+            'lesson' => 'react-node/01-react#Серверные компоненты',
             'a' => <<<'MD'
 Компонент, который выполняется **только на сервере**. Его код не попадает в браузер, он может быть `async` и сам читать базу. В браузер уходит готовое описание интерфейса.
 
@@ -145,6 +152,7 @@ MD,
             'level' => 'middle',
             'q' => 'Node.js однопоточный. Как он обслуживает тысячи запросов и что его остановит?',
             'source' => 'https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop',
+            'lesson' => 'react-node/02-node#Один поток и event loop',
             'a' => <<<'MD'
 Ваш JavaScript выполняет один поток, но он **не ждёт** сеть: отдал запрос системе и занялся следующим клиентом. Готовые ответы разбирает event loop. Файлы, DNS и часть криптографии уходят в пул потоков libuv, по умолчанию их четыре.
 
@@ -165,6 +173,7 @@ MD,
             'level' => 'middle',
             'q' => 'Чем Express отличается от NestJS?',
             'source' => 'https://docs.nestjs.com/',
+            'lesson' => 'react-node/02-node#NestJS',
             'a' => <<<'MD'
 **Express** — маршруты и middleware. Структуру, проверку данных и работу с базой выбираете сами. Для небольшого сервиса это плюс, в большой команде каждый проект выглядит по-своему.
 

@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 7,
     'source' => 'https://www.php.net/manual/en/control-structures.foreach.php',
+    'lesson' => 'php/01-modern#Массивы копируются, объекты — нет',
     'q' => <<<'MD'
 Корзина применяет скидку и печатает чек. Покупатели жалуются: последнего товара нет, зато предпоследний напечатан дважды.
 

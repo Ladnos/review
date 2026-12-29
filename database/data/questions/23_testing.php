@@ -8,6 +8,7 @@ return [
             'level' => 'junior',
             'q' => 'Чем отличаются модульные, интеграционные и сквозные тесты? Что такое пирамида тестов?',
             'source' => 'https://martinfowler.com/articles/practical-test-pyramid.html',
+            'lesson' => 'testing/01-testing#Виды тестов и пирамида',
             'a' => <<<'MD'
 - **Модульный (unit):** один класс или функция, без базы и сети. Миллисекунды.
 - **Интеграционный:** несколько частей вместе: контроллер, база, очередь. В Laravel это Feature-тесты.
@@ -22,6 +23,7 @@ MD,
             'level' => 'middle',
             'q' => 'Чем отличаются mock, stub, fake и spy?',
             'source' => 'https://martinfowler.com/bliki/TestDouble.html',
+            'lesson' => 'testing/01-testing#Подделки: stub, mock, spy, fake',
             'a' => <<<'MD'
 Все они заменяют настоящую зависимость в тесте.
 
@@ -39,6 +41,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое TDD? Используете ли вы его?',
             'source' => 'https://martinfowler.com/bliki/TestDrivenDevelopment.html',
+            'lesson' => 'testing/01-testing#TDD',
             'a' => <<<'MD'
 **Цикл:** написать падающий тест, сделать его зелёным самым простым способом, привести код в порядок. И снова.
 
@@ -55,6 +58,7 @@ MD,
             'level' => 'middle',
             'q' => 'Покрытие 90%. Значит ли это, что код хорошо протестирован?',
             'source' => 'https://martinfowler.com/bliki/TestCoverage.html',
+            'lesson' => 'testing/01-testing#Покрытие и мутационное тестирование',
             'a' => <<<'MD'
 Нет. Покрытие показывает, какие строки **выполнились**, а не что результат **проверили**. Тест без единого `assert` тоже даёт покрытие.
 
@@ -69,6 +73,7 @@ MD,
             'level' => 'middle',
             'q' => 'Тест то проходит, то падает. Как искать причину?',
             'source' => 'https://martinfowler.com/articles/nonDeterminism.html',
+            'lesson' => 'testing/01-testing#Тест то проходит, то падает',
             'a' => <<<'MD'
 Такой тест называют **flaky**. Частые причины:
 
@@ -88,6 +93,7 @@ MD,
             'level' => 'junior',
             'q' => 'Как устроен хороший тест?',
             'source' => 'https://docs.phpunit.de/en/12.5/writing-tests-for-phpunit.html',
+            'lesson' => 'testing/01-testing#Хороший тест',
             'a' => <<<'MD'
 **Три части: подготовить, выполнить, проверить** (Arrange, Act, Assert).
 
@@ -106,6 +112,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как тестировать код, который зависит от времени, случайности и внешнего API?',
             'source' => 'https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices',
+            'lesson' => 'testing/01-testing#Время, случайность, чужой API',
             'a' => <<<'MD'
 Общий принцип: **сделать внешнее входным параметром или заменяемой зависимостью.**
 
@@ -121,6 +128,7 @@ MD,
             'level' => 'middle',
             'q' => 'Нужно изменить старый код без тестов. С чего начнёте?',
             'source' => 'https://understandlegacycode.com/',
+            'lesson' => 'testing/01-testing#Старый код без тестов',
             'a' => <<<'MD'
 1. **Зафиксировать, как он работает сейчас.** Это характеризующие тесты: подаю вход, записываю фактический ответ, даже если он странный. Цель — заметить случайное изменение.
 2. **Найти шов** — место, где можно подменить зависимость. Нет такого — сделать безопасным шагом: вынести создание объекта в отдельный метод или параметр конструктора.

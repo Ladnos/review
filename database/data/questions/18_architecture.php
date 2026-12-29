@@ -8,6 +8,7 @@ return [
             'level' => 'senior',
             'q' => 'Монолит или микросервисы? Плюсы и минусы.',
             'source' => 'https://martinfowler.com/articles/microservices.html',
+            'lesson' => 'architecture/05-structure#Модульный монолит и микросервисы',
             'a' => <<<'MD'
 **Монолит:** один деплой, простые транзакции и отладка, нет сетевых задержек между модулями, проще начать. Минусы при росте: долгие сборки, все команды в одном коде, масштабируется только целиком, одна технология.
 
@@ -20,6 +21,7 @@ MD,
             'level' => 'senior',
             'q' => 'Что такое DDD? Основные понятия.',
             'source' => 'https://martinfowler.com/bliki/DomainDrivenDesign.html',
+            'lesson' => 'architecture/05-structure#DDD простыми словами',
             'a' => <<<'MD'
 Domain-Driven Design — подход, где структура кода следует предметной области.
 
@@ -43,6 +45,7 @@ MD,
             'level' => 'senior',
             'q' => 'Что такое CQRS и Event Sourcing?',
             'source' => 'https://martinfowler.com/bliki/CQRS.html',
+            'lesson' => 'architecture/04-distributed#CQRS и Event Sourcing',
             'a' => <<<'MD'
 **CQRS** (Command Query Responsibility Segregation) — разделение модели записи (команды, меняющие состояние) и модели чтения (запросы). Модель чтения может быть денормализована и храниться отдельно (Elasticsearch, отдельные таблицы), оптимизирована под экраны.
 
@@ -55,6 +58,7 @@ MD,
             'level' => 'senior',
             'q' => 'Как обеспечить согласованность данных между сервисами? Что такое Saga и Outbox?',
             'source' => 'https://microservices.io/patterns/data/transactional-outbox.html',
+            'lesson' => 'architecture/04-distributed#Событие не должно потеряться: outbox',
             'a' => <<<'MD'
 Распределённые транзакции (2PC) медленные и хрупкие, поэтому используют **eventual consistency**.
 
@@ -69,6 +73,7 @@ MD,
             'level' => 'middle',
             'q' => 'Зачем нужны брокеры сообщений? RabbitMQ vs Kafka.',
             'source' => 'https://www.rabbitmq.com/tutorials',
+            'lesson' => 'architecture/04-distributed#Зачем брокер: RabbitMQ или Kafka',
             'a' => <<<'MD'
 Брокер развязывает сервисы асинхронно: продюсер не ждёт потребителя, нагрузка сглаживается, сообщения не теряются при падении потребителя.
 
@@ -83,6 +88,7 @@ MD,
             'level' => 'senior',
             'q' => 'Как бы вы спроектировали систему под высокую нагрузку?',
             'source' => 'https://12factor.net/',
+            'lesson' => 'architecture/06-performance#Как готовить систему к высокой нагрузке',
             'a' => <<<'MD'
 Отвечать стоит структурно: уточнить требования (RPS, объём данных, чтение/запись, SLA), потом слои:
 
@@ -102,6 +108,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое чистая (гексагональная) архитектура?',
             'source' => 'https://alistair.cockburn.us/hexagonal-architecture/',
+            'lesson' => 'architecture/05-structure#Чистая и гексагональная архитектура',
             'a' => <<<'MD'
 Идея: **бизнес-логика в центре и не зависит от фреймворка, БД и UI**. Зависимости направлены внутрь.
 
@@ -116,6 +123,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое Circuit Breaker, Retry и таймауты при работе с внешними API?',
             'source' => 'https://laravel.com/docs/13.x/http-client',
+            'lesson' => 'architecture/03-resilience#Таймаут, повтор, предохранитель',
             'a' => <<<'MD'
 Внешний сервис может тормозить или падать, и без защиты это валит ваше приложение (воркеры FPM заняты ожиданием).
 
@@ -132,6 +140,7 @@ MD,
             'level' => 'middle',
             'q' => 'Сторонний сервис пишет напрямую в вашу таблицу. Чем это опасно и как жить с этим?',
             'source' => 'https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer',
+            'lesson' => 'architecture/03-resilience#Чужой сервис пишет прямо в вашу таблицу',
             'origin' => ['По мотивам твоего прошлого собеса', ''],
             'a' => <<<'MD'
 Ключевое наблюдение, которое ждали на собеседовании: **ваш код не узнаёт о чужой записи**. Eloquent-события и Observer срабатывают, только когда сохраняет ваш Eloquent. Поэтому кеш `rememberForever`, который «сбрасывается в Observer», устареет навсегда.
@@ -154,6 +163,7 @@ MD,
             'level' => 'middle',
             'q' => 'Один из внешних API отвечает по 4 секунды. Как изменить контракт между бэкендом и фронтендом?',
             'source' => 'https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends',
+            'lesson' => 'architecture/03-resilience#Медленный внешний API на вашей странице',
             'origin' => ['По мотивам твоего прошлого собеса', ''],
             'a' => <<<'MD'
 Не заставлять быстрые данные ждать медленные.
@@ -170,6 +180,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое cache stampede и как с ним бороться?',
             'source' => 'https://laravel.com/docs/13.x/cache#swr',
+            'lesson' => 'architecture/06-performance#Когда кеш сам становится проблемой',
             'origin' => ['По мотивам твоего прошлого собеса', ''],
             'a' => <<<'MD'
 **Cache stampede** (dogpile): популярный ключ истёк, и сотня одновременных запросов разом идёт пересчитывать его в БД. База, которая держалась за счёт кеша, падает.
@@ -187,6 +198,7 @@ MD,
             'level' => 'middle',
             'q' => 'Спроектируйте сервис сокращения ссылок. О чём вы расскажете?',
             'source' => 'https://github.com/donnemartin/system-design-primer',
+            'lesson' => 'architecture/07-cases#Сокращатель ссылок',
             'origin' => ['Tproger: задания с собеседования на Middle backend (Python)', 'https://tproger.ru/articles/zadanija-s-sobesedovanija-na-poziciju-middle-backend-razrabotchika-s-primerami-na-python/'],
             'a' => <<<'MD'
 Идите по шагам и проговаривайте решения вслух.
@@ -215,6 +227,7 @@ MD,
             'level' => 'middle',
             'q' => 'Старый монолит надо переписать. Как это сделать, не останавливая бизнес?',
             'source' => 'https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig',
+            'lesson' => 'architecture/05-structure#Переписать старое, не останавливая бизнес',
             'a' => <<<'MD'
 **Приём: Strangler Fig («душащий фикус»).** Новое растёт вокруг старого и постепенно его заменяет.
 
@@ -232,6 +245,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое модульный монолит и чем он лучше микросервисов на старте?',
             'source' => 'https://www.kamilgrzybek.com/blog/posts/modular-monolith-primer',
+            'lesson' => 'architecture/05-structure#Модульный монолит и микросервисы',
             'a' => <<<'MD'
 Одно приложение и один деплой, но внутри — модули с жёсткими границами: «Заказы», «Склад», «Оплата».
 
@@ -249,6 +263,7 @@ MD,
             'level' => 'middle',
             'q' => 'Какие есть стратегии кеширования: cache-aside, read-through, write-through, write-behind?',
             'source' => 'https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside',
+            'lesson' => 'architecture/06-performance#Стратегии кеширования',
             'a' => <<<'MD'
 - **Cache-aside:** приложение само смотрит в кеш, при промахе идёт в базу и кладёт результат. `Cache::remember` в Laravel. Выбор по умолчанию.
 - **Read-through:** то же, но в базу ходит сам кеш.
@@ -264,6 +279,7 @@ MD,
             'level' => 'middle',
             'q' => 'Оптимистическая и пессимистическая блокировка: что выбрать?',
             'source' => 'https://learn.microsoft.com/en-us/ef/core/saving/concurrency',
+            'lesson' => 'architecture/04-distributed#Оптимистическая и пессимистическая блокировка',
             'a' => <<<'MD'
 **Пессимистическая:** «скорее всего, помешают». Берём строку под замок: `SELECT ... FOR UPDATE`. Остальные ждут. Для денег и последнего билета, внутри короткой транзакции.
 
@@ -283,6 +299,7 @@ MD,
             'level' => 'middle',
             'q' => 'Клиент отправил оплату, связь оборвалась, он нажал ещё раз. Как не списать деньги дважды?',
             'source' => 'https://docs.stripe.com/api/idempotent_requests',
+            'lesson' => 'architecture/04-distributed#Повтор без двойного списания',
             'a' => <<<'MD'
 **Приём: ключ идемпотентности.**
 
@@ -304,6 +321,7 @@ MD,
             'level' => 'middle',
             'q' => 'Отчёт строится три минуты, а запрос обрывается через минуту. Как спроектировать?',
             'source' => 'https://learn.microsoft.com/en-us/azure/architecture/patterns/async-request-reply',
+            'lesson' => 'architecture/07-cases#Отчёт строится три минуты',
             'a' => <<<'MD'
 **Приём: принять задачу и ответить сразу.**
 
@@ -324,6 +342,7 @@ MD,
             'level' => 'middle',
             'q' => 'Нужно переименовать колонку в большой таблице без остановки сайта. Ваши шаги?',
             'source' => 'https://martinfowler.com/bliki/ParallelChange.html',
+            'lesson' => 'architecture/05-structure#Изменить схему базы без остановки',
             'a' => <<<'MD'
 **Приём: expand and contract — расширить, перенести, сжать.** Во время выкладки работают старая и новая версии кода, база должна подходить обеим.
 
@@ -343,6 +362,7 @@ MD,
             'level' => 'middle',
             'q' => 'Один медленный внешний сервис положил весь сайт. Какие приёмы это предотвращают?',
             'source' => 'https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead',
+            'lesson' => 'architecture/03-resilience#Таймаут, повтор, предохранитель',
             'a' => <<<'MD'
 Причина обычно одна: все воркеры ждут этот сервис, и отвечать остальным некому.
 
@@ -359,6 +379,7 @@ MD,
             'level' => 'middle',
             'q' => 'Оркестрация или хореография: как связать шаги бизнес-процесса?',
             'source' => 'https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography',
+            'lesson' => 'architecture/04-distributed#Два сервиса должны измениться вместе: saga',
             'a' => <<<'MD'
 Заказ: списать деньги, зарезервировать товар, вызвать курьера.
 
@@ -375,6 +396,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое BFF и API Gateway? Когда они нужны?',
             'source' => 'https://samnewman.io/patterns/architectural/bff/',
+            'lesson' => 'architecture/05-structure#API-шлюз и BFF',
             'a' => <<<'MD'
 **API Gateway** — общий вход для всех клиентов: проверка токена, лимиты, маршруты, журнал. Бизнес-логики в нём быть не должно.
 
@@ -391,6 +413,7 @@ MD,
             'level' => 'middle',
             'q' => 'Один сервис для многих компаний-клиентов. Как разделить их данные?',
             'source' => 'https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/approaches/storage-data',
+            'lesson' => 'architecture/05-structure#Один сервис для многих компаний',
             'a' => <<<'MD'
 **Мультиарендность (multi-tenancy)**, три варианта:
 
@@ -411,6 +434,7 @@ MD,
             'level' => 'middle',
             'q' => 'Пользователи загружают видео по 2 ГБ. Как принять их, не занимая сервер PHP?',
             'source' => 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/PresignedUrlUploadObject.html',
+            'lesson' => 'architecture/07-cases#Загрузка видео по 2 ГБ',
             'a' => <<<'MD'
 **Приём: прямая загрузка в хранилище по подписанной ссылке.**
 
@@ -433,6 +457,7 @@ MD,
             'level' => 'senior',
             'q' => 'Задача по расписанию запущена на трёх серверах. Как выполнить её один раз?',
             'source' => 'https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/',
+            'lesson' => 'architecture/04-distributed#Одна задача на трёх серверах',
             'a' => <<<'MD'
 **Распределённая блокировка.** Серверы договариваются через общее место: Redis или базу.
 
@@ -452,6 +477,7 @@ MD,
             'level' => 'senior',
             'q' => 'Нужен рейтинг игроков: топ-100 и место каждого из миллиона. Как сделать?',
             'source' => 'https://redis.io/docs/latest/develop/data-types/sorted-sets/',
+            'lesson' => 'architecture/07-cases#Рейтинг миллиона игроков',
             'a' => <<<'MD'
 **Наивно:** `SELECT COUNT(*) FROM players WHERE score > ?`. Для топ-100 с индексом по `score` база справится. Но место игрока из середины списка требует пройти сотни тысяч записей индекса, и так на каждый запрос.
 
@@ -473,6 +499,7 @@ MD,
             'level' => 'middle',
             'q' => 'Какие алгоритмы ограничения частоты запросов вы знаете?',
             'source' => 'https://blog.cloudflare.com/counting-things-a-lot-of-different-things/',
+            'lesson' => 'architecture/03-resilience#Ограничение частоты: алгоритмы',
             'a' => <<<'MD'
 - **Fixed window:** счётчик на минуту. Просто, но на стыке минут пройдёт двойная норма: 100 в 10:00:59 и ещё 100 в 10:01:00.
 - **Sliding window log:** хранить время каждого запроса. Точно, но дорого по памяти.
@@ -491,6 +518,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что класть в событие: только id или все данные?',
             'source' => 'https://martinfowler.com/articles/201701-event-driven.html',
+            'lesson' => 'architecture/04-distributed#Что класть в событие',
             'a' => <<<'MD'
 **Только id (уведомление):** `{"order_id": 42}`. Получатель сам запрашивает подробности.
 - Плюс: мало данных, всегда свежие.
@@ -509,6 +537,7 @@ MD,
             'level' => 'middle',
             'q' => 'Главная страница собирает данные из восьми таблиц и тормозит. Варианты решения?',
             'source' => 'https://learn.microsoft.com/en-us/azure/architecture/patterns/materialized-view',
+            'lesson' => 'architecture/06-performance#Тяжёлая страница: от дешёвого к дорогому',
             'a' => <<<'MD'
 Идти от дешёвого к дорогому, измеряя после каждого шага.
 
@@ -528,6 +557,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как вы выбираете архитектурное решение и объясняете его команде?',
             'source' => 'https://adr.github.io/',
+            'lesson' => 'architecture/05-structure#Как выбрать решение и объяснить его',
             'a' => <<<'MD'
 1. **Записать задачу и ограничения:** нагрузка, срок, кто поддерживает, что нельзя сломать.
 2. **Два-три варианта**, один из них — «ничего не менять».

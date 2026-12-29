@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 35,
     'source' => 'https://pkg.go.dev/sync#RWMutex',
+    'lesson' => 'go/06-sync-context#Гонка данных',
     'q' => <<<'MD'
 Реализуйте обобщённый (generic) кеш в памяти:
 

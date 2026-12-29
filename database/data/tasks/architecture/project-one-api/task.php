@@ -6,6 +6,7 @@ return [
     'type' => 'design',
     'minutes' => 900,
     'source' => 'https://github.com/gothinkster/realworld',
+    'lesson' => 'symfony/01-basics#Путь запроса',
     'q' => <<<'MD'
 Лучший способ понять фреймворки — сделать на них **одно и то же**. Сначала на Symfony, потом на Yii2, Django REST Framework, Flask или FastAPI, Gin. На каждый — от трёх до пяти часов.
 

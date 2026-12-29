@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 30,
     'source' => 'https://www.php.net/manual/en/language.oop5.basic.php#language.oop5.basic.class.readonly',
+    'lesson' => 'php/01-modern#Что использовать каждый день',
     'q' => <<<'MD'
 Напишите неизменяемый класс `Money`:
 

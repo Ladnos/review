@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\File;
  * Читает вопросы из database/data/questions/*.php и задания из database/data/tasks.
  * Используется сидером (наполнение БД) и командой questions:export (статическая версия для GitHub Pages).
  *
- * @phpstan-type Item array{key: string, type: string, title: ?string, question: string, answer: string, level: string, minutes: ?int, source: ?string, origin: ?array{name: string, url: string}, hints: list<string>, rubric: list<array{level: string, text: string}>, files: list<array{title: string, name: string, code: string}>, run: ?string}
+ * @phpstan-type Item array{key: string, type: string, title: ?string, question: string, answer: string, level: string, minutes: ?int, source: ?string, lesson: ?string, origin: ?array{name: string, url: string}, hints: list<string>, rubric: list<array{level: string, text: string}>, files: list<array{title: string, name: string, code: string}>, run: ?string}
  */
 class QuestionBank
 {
@@ -59,6 +59,8 @@ class QuestionBank
             'level' => $item['level'] ?? 'middle',
             'minutes' => null,
             'source' => $item['source'] ?? null,
+            // Где это объяснено: «тема/урок#Заголовок раздела».
+            'lesson' => $item['lesson'] ?? null,
             'origin' => self::origin($item['origin'] ?? null),
             'hints' => [],
             'rubric' => [],

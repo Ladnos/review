@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 25,
     'source' => 'https://go.dev/doc/effective_go',
+    'lesson' => 'go/07-http-db#Сервер',
     'q' => <<<'MD'
 Найдите проблемы и скажите, какая самая опасная.
 

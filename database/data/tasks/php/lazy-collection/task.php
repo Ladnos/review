@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 35,
     'source' => 'https://www.php.net/manual/en/language.generators.overview.php',
+    'lesson' => 'php/04-functions-memory#Генераторы',
     'q' => <<<'MD'
 Сделайте маленький аналог `LazyCollection`:
 

@@ -12,18 +12,19 @@ const emit = defineEmits(['mark']);
 
 const week = computed(() => (props.day ? props.plan.weeks[props.day.week - 1] : null));
 
-// Новые вопросы по темам дня поровну из каждой темы, от простых к сложным.
+const lessonsOf = (day) => [...day.lessons, ...(day.php?.lessons ?? [])];
+
+// Новые вопросы только о прочитанном: сначала по урокам дня, потом по урокам прошлых дней.
 const newQuestions = computed(() => {
     if (!props.day) return [];
     const order = { junior: 0, middle: 1, senior: 2 };
-    const perTopic = Math.ceil(QUESTIONS_PER_DAY / props.day.topics.length);
-    return props.day.topics.flatMap((slug) => {
-        const category = props.categories.find((c) => c.slug === slug);
-        return props.questions
-            .filter((q) => q.category_id === category.id && q.type === 'theory' && !q.learned && !q.answered)
-            .sort((a, b) => order[a.level] - order[b.level])
-            .slice(0, perTopic);
-    });
+    const today = lessonsOf(props.day);
+    const days = props.plan.weeks.flatMap((w) => w.days);
+    const read = days.slice(0, days.findIndex((d) => d.week === props.day.week && d.day === props.day.day)).flatMap(lessonsOf);
+    const about = (lessons) => props.questions
+        .filter((q) => q.type === 'theory' && !q.learned && !q.answered && lessons.includes(q.lesson?.split('#')[0]))
+        .sort((a, b) => order[a.level] - order[b.level]);
+    return [...about(today), ...about(read)].slice(0, QUESTIONS_PER_DAY);
 });
 
 const prompt = () => (isStatic ? promptFor(newQuestions.value) : TRAINER_PROMPT);

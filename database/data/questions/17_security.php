@@ -8,6 +8,7 @@ return [
             'level' => 'junior',
             'q' => 'Что такое SQL-инъекция и как Laravel от неё защищает?',
             'source' => 'https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html',
+            'lesson' => 'security/01-attacks#SQL-инъекция',
             'a' => <<<'MD'
 SQL-инъекция — внедрение SQL через пользовательский ввод:
 
@@ -26,6 +27,7 @@ MD,
             'level' => 'junior',
             'q' => 'Что такое XSS и как защититься?',
             'source' => 'https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html',
+            'lesson' => 'security/01-attacks#XSS',
             'a' => <<<'MD'
 XSS (Cross-Site Scripting) — внедрение вредоносного JS на страницу, который выполнится в браузере других пользователей (кража сессии, действия от их имени).
 
@@ -43,6 +45,7 @@ MD,
             'level' => 'junior',
             'q' => 'Что такое CSRF и как работает защита в Laravel?',
             'source' => 'https://laravel.com/docs/13.x/csrf',
+            'lesson' => 'security/01-attacks#CSRF',
             'a' => <<<'MD'
 CSRF (Cross-Site Request Forgery) — злоумышленный сайт заставляет браузер жертвы отправить запрос на ваш сайт, и браузер автоматически прикрепляет cookie сессии.
 
@@ -58,6 +61,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как правильно хранить пароли?',
             'source' => 'https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html',
+            'lesson' => 'security/01-attacks#Пароли',
             'a' => <<<'MD'
 Никогда не хранить в открытом виде и не использовать быстрые хеши (`md5`, `sha1`, `sha256`): их легко перебрать на GPU.
 
@@ -76,6 +80,7 @@ MD,
             'level' => 'middle',
             'q' => 'Назовите основные уязвимости из OWASP Top 10.',
             'source' => 'https://top10.owasp.org/2025/0x00_2025-Introduction/',
+            'lesson' => 'security/01-attacks#OWASP Top 10',
             'a' => <<<'MD'
 Актуальная редакция — **OWASP Top 10:2025** (предыдущая была в 2021 году):
 
@@ -97,6 +102,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как безопасно реализовать загрузку файлов?',
             'source' => 'https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html',
+            'lesson' => 'security/01-attacks#Загрузка файлов',
             'a' => <<<'MD'
 - Валидировать **тип по содержимому**, а не по расширению: `'file' => 'required|file|mimes:jpg,png,pdf|max:5120'` (Laravel определяет MIME по содержимому). `mimes` не сверяет расширение в имени файла, поэтому рядом ставят правило `extensions:jpg,png,pdf`.
 - **Не доверять имени файла**: генерировать своё (`$file->store('avatars')` создаёт случайное имя).
@@ -111,6 +117,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое Rate Limiting и как его настроить в Laravel?',
             'source' => 'https://laravel.com/docs/13.x/routing#rate-limiting',
+            'lesson' => 'security/01-attacks#Ограничение частоты',
             'a' => <<<'MD'
 Ограничение количества запросов от клиента за период — защита от брутфорса, спама и перегрузки.
 

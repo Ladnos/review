@@ -8,6 +8,7 @@ return [
             'level' => 'junior',
             'q' => 'Нужен ли в Go веб-фреймворк? Как выбрать между net/http, chi, Gin, Echo и Fiber?',
             'source' => 'https://blog.jetbrains.com/go/2026/11/10/state-of-golang-2026/',
+            'lesson' => 'go-web/01-routers#Что выбрать',
             'a' => <<<'MD'
 Не всегда. С Go 1.22 стандартный `ServeMux` понимает метод и параметры: `mux.HandleFunc("GET /tasks/{id}", h)`.
 
@@ -26,6 +27,7 @@ MD,
             'level' => 'middle',
             'q' => 'Middleware в Gin ответил 401, но обработчик всё равно выполнился. Почему?',
             'source' => 'https://gin-gonic.com/en/docs/',
+            'lesson' => 'go-web/01-routers#Gin',
             'a' => <<<'MD'
 `return` завершает только саму функцию middleware. Цепочкой управляет Gin: после возврата он вызовет следующий обработчик. Остановить её нужно явно:
 
@@ -50,6 +52,7 @@ MD,
             'level' => 'middle',
             'q' => 'Можно ли использовать *gin.Context в горутине?',
             'source' => 'https://pkg.go.dev/github.com/gin-gonic/gin#Context.Copy',
+            'lesson' => 'go-web/01-routers#Gin',
             'a' => <<<'MD'
 Сам контекст — нельзя. Gin хранит контексты в `sync.Pool`: после ответа объект достанется другому запросу, и горутина прочитает чужие данные.
 
@@ -73,6 +76,7 @@ MD,
             'level' => 'middle',
             'q' => 'Чем опасен Fiber для тех, кто привык к net/http?',
             'source' => 'https://docs.gofiber.io/#zero-allocation',
+            'lesson' => 'go-web/01-routers#Fiber',
             'a' => <<<'MD'
 Fiber построен на **fasthttp**, который повторно использует память между запросами.
 
@@ -97,6 +101,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как в Echo устроена обработка ошибок и чем это лучше, чем в Gin?',
             'source' => 'https://echo.labstack.com/docs/error-handling',
+            'lesson' => 'go-web/01-routers#Echo',
             'a' => <<<'MD'
 Обработчик Echo **возвращает** `error`, а ответ из неё делает один общий `HTTPErrorHandler`.
 
@@ -125,6 +130,7 @@ MD,
             'level' => 'middle',
             'q' => 'Почему GORM не обновил поле на false или 0?',
             'source' => 'https://gorm.io/docs/update.html',
+            'lesson' => 'go-web/02-database#GORM',
             'a' => <<<'MD'
 `Updates` со **структурой** берёт только ненулевые поля. В Go нельзя отличить «не задано» от `false`, `0` и `""`, и GORM считает их незаданными.
 
@@ -145,6 +151,7 @@ MD,
             'level' => 'middle',
             'q' => 'GORM, sqlc или чистый SQL: что выбрать для работы с базой в Go?',
             'source' => 'https://docs.sqlc.dev/en/latest/',
+            'lesson' => 'go-web/02-database#Как выбрать',
             'a' => <<<'MD'
 - **pgx или database/sql** — пишете SQL и читаете строки сами. Полный контроль, много однообразного кода.
 - **sqlc** — пишете SQL, генератор создаёт методы и структуры. Опечатка в колонке видна при генерации. Неудобно, когда набор фильтров меняется.
@@ -160,6 +167,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как проверять входные данные в Go-сервисе?',
             'source' => 'https://pkg.go.dev/github.com/go-playground/validator/v10',
+            'lesson' => 'go-web/03-service#Проверка входных данных',
             'a' => <<<'MD'
 `encoding/json` сам почти ничего не проверяет: пропущенное поле станет нулевым значением, лишнее будет отброшено.
 
@@ -186,6 +194,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как организовать код Go-сервиса, чтобы не зависеть от фреймворка?',
             'source' => 'https://go.dev/doc/modules/layout',
+            'lesson' => 'go-web/03-service#Как разложить код',
             'a' => <<<'MD'
 ```text
 cmd/api/main.go          сборка зависимостей и запуск
@@ -208,6 +217,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как тестировать HTTP-обработчики в Go?',
             'source' => 'https://pkg.go.dev/net/http/httptest',
+            'lesson' => 'go-web/03-service#Тесты обработчиков',
             'a' => <<<'MD'
 Пакет `httptest` запускает обработчик без сети:
 

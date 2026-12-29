@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 20,
     'source' => 'https://www.php.net/manual/en/language.oop5.basic.php#language.oop.lsp',
+    'lesson' => 'oop/02-solid-dependencies#Принцип Лисков: как заметить нарушение',
     'q' => <<<'MD'
 В проекте один интерфейс хранилища. `ArchiveStorage` работает только на чтение, поэтому его `save()` бросает исключение. Однажды его передали в `backup()` вторым параметром, и ночная копия упала на середине.
 

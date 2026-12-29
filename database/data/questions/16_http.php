@@ -8,6 +8,7 @@ return [
             'level' => 'junior',
             'q' => 'Какие HTTP-методы существуют? Что такое идемпотентность и безопасность методов?',
             'source' => 'https://www.rfc-editor.org/rfc/rfc9110.html',
+            'lesson' => 'http/01-http-security#Методы',
             'a' => <<<'MD'
 | Метод | Назначение | Безопасный | Идемпотентный |
 |---|---|---|---|
@@ -28,6 +29,7 @@ MD,
             'level' => 'junior',
             'q' => 'Назовите основные коды ответа HTTP.',
             'source' => 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status',
+            'lesson' => 'http/01-http-security#Коды',
             'a' => <<<'MD'
 - **2xx успех:** `200 OK`, `201 Created` (+ `Location`), `202 Accepted` (принято в обработку), `204 No Content`.
 - **3xx перенаправления:** `301` постоянный, `302` временный, `304 Not Modified` (кеш), `307/308` с сохранением метода.
@@ -39,6 +41,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое REST? Какие у него принципы?',
             'source' => 'https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm',
+            'lesson' => 'http/02-protocols#REST',
             'a' => <<<'MD'
 REST — архитектурный стиль (Рой Филдинг), не протокол. Ограничения:
 
@@ -56,6 +59,7 @@ MD,
             'level' => 'middle',
             'q' => 'Чем REST отличается от GraphQL и gRPC?',
             'source' => 'https://grpc.io/docs/what-is-grpc/introduction/',
+            'lesson' => 'http/02-protocols#REST, GraphQL, gRPC',
             'a' => <<<'MD'
 - **REST** — много эндпоинтов-ресурсов, простое HTTP-кеширование, понятен всем. Минусы: over-fetching/under-fetching, много запросов для сложных экранов.
 - **GraphQL** — один эндпоинт, клиент сам описывает нужные поля, строгая схема и типы. Минусы: сложнее кеширование, риск тяжёлых запросов (нужны лимиты глубины/сложности), N+1 на сервере (решают DataLoader). В Laravel — Lighthouse.
@@ -66,6 +70,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое CORS и как он работает?',
             'source' => 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS',
+            'lesson' => 'http/02-protocols#CORS',
             'a' => <<<'MD'
 CORS (Cross-Origin Resource Sharing) — механизм, позволяющий странице с одного origin (схема + домен + порт) делать запросы к другому origin. По умолчанию действует Same-Origin Policy: скрипт **не может прочитать ответ** чужого origin (сам простой запрос при этом уходит на сервер).
 
@@ -80,6 +85,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как работает аутентификация с JWT? Плюсы и минусы.',
             'source' => 'https://www.rfc-editor.org/rfc/rfc7519.html',
+            'lesson' => 'http/01-http-security#Вход: сессия или токен',
             'a' => <<<'MD'
 JWT — токен из трёх частей `header.payload.signature` (base64url). Сервер подписывает payload (`sub`, `exp`, роли) секретом (HS256) или приватным ключом (RS256), клиент отправляет токен в `Authorization: Bearer ...`. Сервер проверяет подпись без обращения к БД.
 
@@ -97,6 +103,7 @@ MD,
             'level' => 'junior',
             'q' => 'Что происходит, когда вы вводите URL в браузере?',
             'source' => 'https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work',
+            'lesson' => 'http/02-protocols#Что происходит, когда вы ввели адрес',
             'a' => <<<'MD'
 1. Браузер парсит URL, проверяет HSTS и свой кеш.
 2. **DNS-резолв**: кеш браузера → ОС → резолвер провайдера → корневые серверы → TLD → авторитативный сервер. Получаем IP.
@@ -111,6 +118,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как работает HTTP-кеширование?',
             'source' => 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching',
+            'lesson' => 'http/01-http-security#Кеш',
             'a' => <<<'MD'
 **Заголовки ответа:**
 - `Cache-Control: max-age=3600, public` — сколько можно использовать без запроса к серверу. `private` — только браузер, не CDN. `no-cache` — хранить, но каждый раз проверять. `no-store` — не хранить вообще. `immutable` — для файлов с хешем в имени.
@@ -125,6 +133,7 @@ MD,
             'level' => 'middle',
             'q' => 'Чем HTTP/1.1 отличается от HTTP/2 и HTTP/3?',
             'source' => 'https://www.rfc-editor.org/rfc/rfc9114.html',
+            'lesson' => 'http/02-protocols#HTTP/1.1, HTTP/2, HTTP/3',
             'a' => <<<'MD'
 - **HTTP/1.1** — текстовый, keep-alive, но запросы в одном соединении идут последовательно (head-of-line blocking); браузеры открывают 6 соединений на домен.
 - **HTTP/2** — бинарный, **мультиплексирование** (много параллельных потоков в одном TCP-соединении), сжатие заголовков HPACK, приоритеты. Но head-of-line blocking остаётся на уровне TCP при потере пакетов.
@@ -137,6 +146,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое WebSocket? Какие альтернативы для real-time?',
             'source' => 'https://www.rfc-editor.org/rfc/rfc6455.html',
+            'lesson' => 'http/02-protocols#Обновления в реальном времени',
             'a' => <<<'MD'
 **WebSocket** — постоянное двунаправленное соединение поверх TCP, начинается с HTTP Upgrade. Подходит для чатов, уведомлений, совместного редактирования.
 

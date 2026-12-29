@@ -1,10 +1,12 @@
 <script setup>
-import { computed } from 'vue';
+import { computed, nextTick, watch } from 'vue';
 import { renderMarkdown } from '../markdown';
 
-const props = defineProps({ slug: String, lessons: Array, categories: Array });
+const props = defineProps({ path: String, lessons: Array, categories: Array });
 
-const index = computed(() => props.lessons.findIndex((l) => l.slug === props.slug));
+// Адрес «php/01-modern/строгие-типы»: урок и, если пришли из вопроса, раздел.
+const slug = computed(() => props.path.split('/').slice(0, 2).join('/'));
+const index = computed(() => props.lessons.findIndex((l) => l.slug === slug.value));
 const lesson = computed(() => props.lessons[index.value] ?? null);
 const next = computed(() => (lesson.value ? ordered.value[ordered.value.indexOf(lesson.value) + 1] ?? null : null));
 const html = computed(() => (lesson.value ? renderMarkdown(lesson.value.body) : ''));
@@ -13,6 +15,12 @@ const topics = computed(() => props.categories
     .map((c) => ({ name: c.name, lessons: props.lessons.filter((l) => l.topic === c.slug) }))
     .filter((topic) => topic.lessons.length));
 const ordered = computed(() => topics.value.flatMap((topic) => topic.lessons));
+
+watch(() => props.path, async (path) => {
+    const anchor = path.split('/')[2];
+    await nextTick();
+    if (anchor) document.getElementById(anchor)?.scrollIntoView();
+}, { immediate: true, flush: 'post' });
 </script>
 
 <template>

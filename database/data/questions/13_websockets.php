@@ -8,6 +8,7 @@ return [
             'level' => 'middle',
             'q' => 'Как устанавливается WebSocket-соединение?',
             'source' => 'https://www.rfc-editor.org/rfc/rfc6455.html',
+            'lesson' => 'websockets/01-websocket#Как открывается соединение',
             'a' => <<<'MD'
 Начинается с обычного HTTP-запроса `GET` с просьбой сменить протокол:
 
@@ -37,6 +38,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как аутентифицировать пользователя в WebSocket?',
             'source' => 'https://cheatsheetseries.owasp.org/cheatsheets/WebSocket_Security_Cheat_Sheet.html',
+            'lesson' => 'websockets/01-websocket#Безопасность',
             'a' => <<<'MD'
 Браузерный `new WebSocket(url)` **не позволяет задать свой заголовок** `Authorization`. Варианты:
 
@@ -53,6 +55,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как масштабировать WebSocket на несколько серверов?',
             'source' => 'https://laravel.com/docs/13.x/reverb#scaling',
+            'lesson' => 'websockets/01-websocket#Несколько серверов',
             'a' => <<<'MD'
 Проблема: соединение «живёт» на конкретном сервере. Пользователь A подключён к серверу 1, B — к серверу 2; сообщение от A серверу 1 до B само не дойдёт.
 
@@ -70,6 +73,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как не потерять сообщения при обрыве WebSocket-соединения?',
             'source' => 'https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Writing_WebSocket_client_applications',
+            'lesson' => 'websockets/01-websocket#Что придётся сделать самому',
             'a' => <<<'MD'
 WebSocket не даёт гарантий доставки: всё, что отправлено во время обрыва, пропало. Надёжность строят сами:
 
@@ -85,6 +89,7 @@ MD,
             'level' => 'junior',
             'q' => 'Когда выбрать WebSocket, SSE или обычный polling?',
             'source' => 'https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events',
+            'lesson' => 'websockets/01-websocket#Когда нужен',
             'a' => <<<'MD'
 | | Направление | Плюсы | Минусы |
 |---|---|---|---|
@@ -101,6 +106,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как работает Broadcasting в Laravel? Какие бывают каналы?',
             'source' => 'https://laravel.com/docs/13.x/broadcasting',
+            'lesson' => 'websockets/01-websocket#В Laravel',
             'a' => <<<'MD'
 Событие с `ShouldBroadcast` сериализуется, уходит **в очередь**, воркер отправляет его серверу (Reverb, Pusher, Ably), а тот — подписчикам. На клиенте слушает Laravel Echo.
 
@@ -136,6 +142,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое медленный клиент (backpressure) в WebSocket-сервере и как с ним быть?',
             'source' => 'https://github.com/gorilla/websocket/tree/main/examples/chat',
+            'lesson' => 'websockets/01-websocket#Что придётся сделать самому',
             'a' => <<<'MD'
 Сервер рассылает сообщение тысяче клиентов, а у одного плохая сеть. Если писать всем по очереди и синхронно, один медленный клиент **остановит рассылку для всех**. Если копить для него без ограничений — кончится память.
 

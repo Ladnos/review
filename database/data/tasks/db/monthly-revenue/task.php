@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 20,
     'source' => 'https://www.postgresql.org/docs/current/functions-srf.html',
+    'lesson' => 'db/02-windows-cte#CTE',
     'origin' => ['thecode.media: задачи на оконные функции', 'https://thecode.media/zadachi-sql-okonnye-funkcii/'],
     'q' => <<<'MD'
 Постройте отчёт за январь–июнь 2026: `month` (`2026-01`), `revenue` (оплаченные заказы) и `change` — разница с прошлым месяцем.

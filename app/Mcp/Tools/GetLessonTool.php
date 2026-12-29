@@ -18,12 +18,12 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 #[IsReadOnly]
 #[Name('get_lesson')]
 #[Title('Урок')]
-#[Description('Текст урока теории. Без slug возвращает список всех уроков.')]
+#[Description('Текст урока теории или одного его раздела. Без slug возвращает список всех уроков. Раздел для вопроса указан в его поле theory.')]
 class GetLessonTool extends Tool
 {
     public function handle(Request $request): ResponseFactory|Response
     {
-        $data = $request->validate(['slug' => ['nullable', 'string']]);
+        $data = $request->validate(['slug' => ['nullable', 'string'], 'section' => ['nullable', 'string']]);
         $lessons = collect(StudyPlan::lessons());
 
         if (empty($data['slug'])) {
@@ -32,9 +32,15 @@ class GetLessonTool extends Tool
 
         $lesson = $lessons->firstWhere('slug', $data['slug']);
 
-        return $lesson
-            ? Response::text("# {$lesson['title']}\n\n{$lesson['body']}")
-            : Response::error('Такого урока нет. Вызовите без slug, чтобы увидеть список.');
+        if (! $lesson) {
+            return Response::error('Такого урока нет. Вызовите без slug, чтобы увидеть список.');
+        }
+
+        $text = empty($data['section']) ? $lesson['body'] : StudyPlan::section($lesson['body'], $data['section']);
+
+        return $text === null
+            ? Response::error('Такого раздела в уроке нет. Вызовите без section, чтобы получить урок целиком.')
+            : Response::text("# {$lesson['title']}\n\n{$text}");
     }
 
     /**
@@ -44,6 +50,7 @@ class GetLessonTool extends Tool
     {
         return [
             'slug' => $schema->string()->description('Например, python/01-start.'),
+            'section' => $schema->string()->description('Точное название раздела, например «Окружение». Без него вернётся весь урок.'),
         ];
     }
 }

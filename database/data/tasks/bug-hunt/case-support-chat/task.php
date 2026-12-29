@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 30,
     'source' => 'https://laravel.com/docs/13.x/broadcasting#authorizing-channels',
+    'lesson' => 'websockets/01-websocket#Безопасность',
     'origin' => ['По формату твоего прошлого собеса', ''],
     'q' => <<<'MD'
 Чат между клиентом и поддержкой. Сообщения приходят по WebSocket через Laravel Reverb. Найдите, что сломается и что опасно.

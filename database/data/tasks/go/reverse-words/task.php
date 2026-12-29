@@ -5,6 +5,7 @@ return [
     'level' => 'junior',
     'minutes' => 15,
     'source' => 'https://go.dev/blog/strings',
+    'lesson' => 'go/02-slices-maps#Строки',
     'q' => <<<'MD'
 Напишите две функции:
 

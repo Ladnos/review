@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 25,
     'source' => 'https://www.php.net/manual/en/language.references.php',
+    'lesson' => 'algorithms/01-structures#Хеш-таблица',
     'q' => <<<'MD'
 Из таблицы категорий пришли строки. Соберите из них дерево:
 

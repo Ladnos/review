@@ -6,6 +6,7 @@ return [
     'type' => 'design',
     'minutes' => 25,
     'source' => 'https://www.postgresql.org/docs/current/ddl-partitioning.html',
+    'lesson' => 'architecture/06-performance#Как готовить систему к высокой нагрузке',
     'origin' => ['По мотивам твоего прошлого собеса', ''],
     'q' => <<<'MD'
 В `ext_deliveries` теперь пишут 50 000 строк в минуту, в таблице 300 млн строк. Профиль курьера открывается 8 секунд, а при сбросе кеша популярных курьеров база ложится.

@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 7,
     'source' => 'https://www.php.net/manual/en/language.types.float.php',
+    'lesson' => 'php/01-modern#Строгие типы',
     'q' => <<<'MD'
 Цена из прайса приходит строкой в рублях, а платёжный сервис ждёт копейки. Бухгалтерия нашла расхождения на одну копейку, но не во всех заказах.
 

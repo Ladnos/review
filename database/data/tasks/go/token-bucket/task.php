@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 35,
     'source' => 'https://pkg.go.dev/golang.org/x/time/rate',
+    'lesson' => 'architecture/03-resilience#Ограничение частоты: алгоритмы',
     'origin' => ['Хабр: пул задач МТС для собеседований по Go', 'https://habr.com/ru/companies/ru_mts/articles/909158/'],
     'q' => <<<'MD'
 Реализуйте ограничитель запросов по ключу (например, по IP):

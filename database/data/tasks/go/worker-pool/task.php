@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 40,
     'source' => 'https://pkg.go.dev/sync#WaitGroup',
+    'lesson' => 'go/05-goroutines#Канал',
     'origin' => ['Хабр: задачи с реальных собеседований (Авито)', 'https://habr.com/ru/articles/995600/'],
     'q' => <<<'MD'
 Реализуйте пул воркеров:

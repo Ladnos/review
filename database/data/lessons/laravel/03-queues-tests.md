@@ -38,6 +38,10 @@ final class SendReceipt implements ShouldQueue
 
 Полезное: `ShouldBeUnique` не даёт поставить вторую такую же, `WithoutOverlapping` — выполнять одновременно, `Bus::batch` собирает группу с общим завершением.
 
+**Как это работает.** `dispatch()` кладёт описание задачи в хранилище: таблицу `jobs`, Redis или SQS. Отдельный процесс `php artisan queue:work --queue=high,default` берёт её и выполняет. За тем, чтобы процесс не умер, следит Supervisor, а для Redis есть панель Horizon. Воркер держит код в памяти, поэтому после выкладки его перезапускают.
+
+Метод `failed(Throwable $e)` вызывается, когда попытки кончились. Цепочка `Bus::chain` выполняет задачи по очереди и останавливается на первой ошибке.
+
 ## Внешний сервис
 
 ```php
@@ -77,6 +81,12 @@ public function test_page_survives_broken_rating_service(): void
 - `Http::preventStrayRequests()` упадёт на настоящем запросе.
 
 Проверяйте поведение и границы: чужой пользователь, пустые данные, сбой сервиса.
+
+**PHPUnit или Pest.** Pest — надстройка над PHPUnit с записью функциями: `it('hides foreign orders', function () { ... })`. Возможности одни, выбирает команда.
+
+**Feature или unit.** Feature-тест шлёт запрос в приложение и проверяет ответ и базу. Unit-тест берёт один класс без фреймворка. В Laravel большинство тестов — feature: ошибки чаще живут на стыках.
+
+Данные готовят фабриками с состояниями: `User::factory()->admin()->has(Post::factory()->count(3))->create()`. Свой сервис подменяют через `$this->mock(Gateway::class, ...)`, время — через `$this->travelTo(...)`.
 
 ## Проверь себя
 

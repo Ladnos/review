@@ -6,6 +6,7 @@ return [
     'type' => 'design',
     'minutes' => 30,
     'source' => 'https://cheatsheetseries.owasp.org/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.html',
+    'lesson' => 'ai-agents/03-rules-at-work#Безопасность',
     'q' => <<<'MD'
 Команда хочет агента, который разбирает обращения клиентов из публичной формы, находит ошибку в коде и сам открывает PR. Предлагают такую настройку:
 

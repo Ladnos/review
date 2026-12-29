@@ -8,6 +8,7 @@ return [
             'level' => 'junior',
             'q' => 'Как устроено приложение Yii2? Что такое Yii::$app?',
             'source' => 'https://www.yiiframework.com/doc/guide/2.0/en/structure-application-components',
+            'lesson' => 'yii/01-basics#Приложение и Yii::$app',
             'a' => <<<'MD'
 Входной скрипт создаёт объект `yii\web\Application` из массива настроек. Он доступен как `Yii::$app`, а внутри лежат **компоненты**: `db`, `user`, `request`, `cache`, `urlManager`.
 
@@ -22,6 +23,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как работают rules() и сценарии? Что такое безопасные атрибуты?',
             'source' => 'https://www.yiiframework.com/doc/guide/2.0/en/structure-models#safe-attributes',
+            'lesson' => 'yii/01-basics#Модель',
             'a' => <<<'MD'
 `rules()` проверяют данные и заодно решают, какие поля можно заполнить массово. `load()` и `$model->attributes = [...]` меняют только **безопасные** атрибуты: те, для которых есть правило в текущем сценарии. Остальные молча отбрасываются.
 
@@ -42,6 +44,7 @@ MD,
             'level' => 'middle',
             'q' => 'Чем with() отличается от joinWith() в Yii2?',
             'source' => 'https://www.yiiframework.com/doc/guide/2.0/en/db-active-record#joining-with-relations',
+            'lesson' => 'yii/01-basics#Запросы',
             'a' => <<<'MD'
 - `with('project')` — отдельный запрос `WHERE id IN (...)`. Убирает N+1.
 - `joinWith('project')` — добавляет `LEFT JOIN` **и** по умолчанию ещё загружает связь отдельным запросом. Нужен, чтобы фильтровать или сортировать по связанной таблице.
@@ -61,6 +64,7 @@ MD,
             'level' => 'middle',
             'q' => 'save() вернул false, но ошибки нет. Что происходит?',
             'source' => 'https://www.yiiframework.com/doc/guide/2.0/en/db-active-record#data-validation',
+            'lesson' => 'yii/01-basics#Сохранение',
             'a' => <<<'MD'
 `save()` сначала вызывает `validate()`. Если проверка не прошла, запись не выполняется, возвращается `false`, **исключения нет**. Причина лежит в `$model->errors`.
 
@@ -81,6 +85,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое поведения (behaviors) и события в Yii2?',
             'source' => 'https://www.yiiframework.com/doc/guide/2.0/en/concept-behaviors',
+            'lesson' => 'yii/01-basics#Поведения и фильтры',
             'a' => <<<'MD'
 **Событие** — именованный момент: `EVENT_BEFORE_INSERT`, `EVENT_AFTER_UPDATE`. К нему подключают обработчики через `on()`.
 
@@ -102,6 +107,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как ограничить доступ в Yii2? AccessControl и RBAC.',
             'source' => 'https://www.yiiframework.com/doc/guide/2.0/en/security-authorization',
+            'lesson' => 'yii/01-basics#Права: AccessControl и RBAC',
             'a' => <<<'MD'
 **AccessControl** — фильтр контроллера, простые правила: гость, вошедший, роль.
 
@@ -129,6 +135,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что даёт yii\\rest\\ActiveController и что в нём опасно?',
             'source' => 'https://www.yiiframework.com/doc/guide/2.0/en/rest-controllers',
+            'lesson' => 'yii/01-basics#Поведения и фильтры',
             'a' => <<<'MD'
 Вы указываете `$modelClass` и получаете `index`, `view`, `create`, `update`, `delete`, выбор формата ответа, постраничный вывод и ошибки проверки с кодом `422`.
 
@@ -145,6 +152,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как в Yii2 обработать миллион строк и не съесть память?',
             'source' => 'https://www.yiiframework.com/doc/guide/2.0/en/db-query-builder#batch-query',
+            'lesson' => 'yii/01-basics#Запросы',
             'a' => <<<'MD'
 `all()` загрузит всё сразу. Вместо него:
 
@@ -168,6 +176,7 @@ MD,
             'level' => 'junior',
             'q' => 'Как Yii2 защищает от SQL-инъекций и XSS и где эта защита не работает?',
             'source' => 'https://www.yiiframework.com/doc/guide/2.0/en/security-best-practices',
+            'lesson' => 'yii/01-basics#SQL-инъекции и XSS в Yii2',
             'a' => <<<'MD'
 **SQL.** Условие массивом безопасно: `where(['email' => $email])`, `['like', 'title', $q]`. Опасно всё, что собирают строкой:
 
@@ -187,6 +196,7 @@ MD,
             'level' => 'middle',
             'q' => 'Чем Yii3 отличается от Yii2 и стоит ли переходить?',
             'source' => 'https://www.yiiframework.com/news/777/yii3-is-released',
+            'lesson' => 'yii/01-basics#Yii2 или Yii3',
             'a' => <<<'MD'
 Yii3 вышел 31 декабря 2025 года. Это не обновление, а **другой фреймворк**:
 

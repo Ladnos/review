@@ -41,6 +41,37 @@ class StudyPlan
         return collect(self::load()['weeks'])->flatMap(fn (array $week): array => $week['days'])->all();
     }
 
+    /**
+     * @param  Day  $day
+     * @return list<string> Все уроки дня вместе с часом PHP.
+     */
+    public static function lessonSlugs(array $day): array
+    {
+        return [...$day['lessons'], ...($day['php']['lessons'] ?? [])];
+    }
+
+    /** Раздел урока: заголовок «## …» и текст до следующего такого заголовка. */
+    public static function section(string $body, string $heading): ?string
+    {
+        $section = [];
+        $isCode = false;
+
+        foreach (explode("\n", $body) as $line) {
+            $isCode = str_starts_with($line, '```') ? ! $isCode : $isCode;
+
+            if (! $isCode && str_starts_with($line, '## ')) {
+                if ($section) {
+                    break;
+                }
+                $section = $line === "## {$heading}" ? [$line] : [];
+            } elseif ($section) {
+                $section[] = $line;
+            }
+        }
+
+        return $section ? trim(implode("\n", $section)) : null;
+    }
+
     /** @return list<array{slug: string, topic: string, title: string, body: string}> */
     public static function lessons(): array
     {

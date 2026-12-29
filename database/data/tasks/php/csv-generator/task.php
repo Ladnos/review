@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 30,
     'source' => 'https://www.php.net/manual/en/language.generators.overview.php',
+    'lesson' => 'php/04-functions-memory#Генераторы',
     'q' => <<<'MD'
 Файл на 5 ГБ не помещается в память. Напишите:
 

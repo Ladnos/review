@@ -8,6 +8,7 @@ return [
             'level' => 'junior',
             'q' => 'Django, Flask или FastAPI: чем отличаются и что выбрать?',
             'source' => 'https://blog.jetbrains.com/pycharm/2025/09/the-most-popular-python-frameworks-and-libraries-in-2025/',
+            'lesson' => 'python-web/03-flask#Что выбрать',
             'a' => <<<'MD'
 - **Django** — всё в комплекте: ORM, миграции, админка, вход. Для продукта, где нужна админка и много обычных страниц. API — через Django REST Framework.
 - **Flask** — маршруты и запросы, остальное выбираете сами. Для небольшого сервиса и нестандартного набора библиотек.
@@ -22,6 +23,7 @@ MD,
             'level' => 'middle',
             'q' => 'Чем WSGI отличается от ASGI?',
             'source' => 'https://docs.djangoproject.com/en/stable/howto/deployment/',
+            'lesson' => 'python-web/03-flask#WSGI и ASGI',
             'a' => <<<'MD'
 Это договорённости между сервером и приложением на Python.
 
@@ -39,6 +41,7 @@ MD,
             'level' => 'junior',
             'q' => 'Почему говорят, что QuerySet в Django ленивый?',
             'source' => 'https://docs.djangoproject.com/en/stable/topics/db/queries/#querysets-are-lazy',
+            'lesson' => 'python-web/01-django#Запросы ленивые',
             'a' => <<<'MD'
 Создание QuerySet не обращается к базе. `filter`, `exclude`, `order_by` только дополняют запрос. Он выполнится, когда нужен результат: цикл, `list()`, `len()`, `bool()`, обращение по индексу, вывод в шаблоне.
 
@@ -55,6 +58,7 @@ MD,
             'level' => 'middle',
             'q' => 'select_related и prefetch_related: в чём разница?',
             'source' => 'https://docs.djangoproject.com/en/stable/ref/models/querysets/#select-related',
+            'lesson' => 'python-web/01-django#N+1',
             'a' => <<<'MD'
 Оба убирают N+1, но по-разному.
 
@@ -76,6 +80,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как в Django безопасно увеличить счётчик или списать остаток?',
             'source' => 'https://docs.djangoproject.com/en/stable/ref/models/expressions/#avoiding-race-conditions-using-f',
+            'lesson' => 'python-web/01-django#Гонки и транзакции',
             'a' => <<<'MD'
 Так обновления теряются: два запроса прочитают одно и то же число.
 
@@ -110,6 +115,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как работают миграции в Django и как менять большую таблицу без простоя?',
             'source' => 'https://docs.djangoproject.com/en/stable/topics/migrations/',
+            'lesson' => 'python-web/01-django#Модель',
             'a' => <<<'MD'
 `makemigrations` сравнивает модели с прошлыми миграциями и создаёт файл, `migrate` применяет. Файлы хранят в git и не меняют после применения. `sqlmigrate` покажет SQL.
 
@@ -129,6 +135,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что делает Serializer в DRF и чем опасно fields = "__all__"?',
             'source' => 'https://www.django-rest-framework.org/api-guide/serializers/',
+            'lesson' => 'python-web/02-drf#Сериализатор',
             'a' => <<<'MD'
 Serializer работает в обе стороны: проверяет вход (`is_valid()` → `validated_data`) и собирает ответ (`.data`). Это Form Request и API Resource в одном классе.
 
@@ -147,6 +154,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как в DRF сделать, чтобы пользователь видел только свои записи?',
             'source' => 'https://www.django-rest-framework.org/api-guide/permissions/',
+            'lesson' => 'python-web/02-drf#ViewSet',
             'a' => <<<'MD'
 Ограничить выборку:
 
@@ -168,6 +176,7 @@ MD,
             'level' => 'middle',
             'q' => 'Почему DRF отвечает 403, а не 401, если пользователь не вошёл?',
             'source' => 'https://www.django-rest-framework.org/api-guide/authentication/#unauthorized-and-forbidden-responses',
+            'lesson' => 'python-web/02-drf#401 или 403',
             'a' => <<<'MD'
 Ответ `401` обязан содержать заголовок `WWW-Authenticate` со способом входа. DRF берёт его у **первого** класса в `authentication_classes`. `SessionAuthentication` такого заголовка не даёт, поэтому DRF отвечает `403`. По умолчанию первой стоит именно она.
 
@@ -186,6 +195,7 @@ MD,
             'level' => 'middle',
             'q' => 'Когда использовать сигналы Django и какие у них проблемы?',
             'source' => 'https://docs.djangoproject.com/en/stable/topics/signals/',
+            'lesson' => 'python-web/01-django#Сигналы',
             'a' => <<<'MD'
 Сигнал (`post_save`, `post_delete`) вызывает функцию при событии модели. Похоже на Observer в Eloquent.
 
@@ -206,6 +216,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое контекст приложения во Flask и откуда ошибка «Working outside of application context»?',
             'source' => 'https://flask.palletsprojects.com/en/stable/appcontext/',
+            'lesson' => 'python-web/03-flask#Контекст',
             'a' => <<<'MD'
 `current_app`, `g`, `request`, `session` выглядят как глобальные переменные, но указывают на данные **текущего** запроса. Flask подготавливает их перед обработкой и убирает после. Поэтому одновременные запросы не мешают друг другу.
 
@@ -226,6 +237,7 @@ MD,
             'level' => 'middle',
             'q' => 'Зачем во Flask фабрика приложения и Blueprint?',
             'source' => 'https://flask.palletsprojects.com/en/stable/patterns/appfactories/',
+            'lesson' => 'python-web/03-flask#Приложение',
             'a' => <<<'MD'
 **Фабрика** — функция `create_app(config)`, которая создаёт и настраивает приложение.
 
@@ -251,6 +263,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как работает Depends в FastAPI?',
             'source' => 'https://fastapi.tiangolo.com/tutorial/dependencies/',
+            'lesson' => 'python/08-web-db#Depends',
             'a' => <<<'MD'
 `Depends(func)` говорит: вызови функцию и передай результат в обработчик. Её параметры тоже берутся из запроса или других зависимостей, получается дерево.
 
@@ -279,6 +292,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как выполнять фоновые задачи в Python-приложении?',
             'source' => 'https://docs.celeryq.dev/en/stable/userguide/tasks.html',
+            'lesson' => 'python-web/02-drf#Фоновые задачи',
             'a' => <<<'MD'
 **Celery** — обычный выбор: воркеры отдельными процессами, брокер RabbitMQ или Redis, расписание через Celery Beat. Проще — RQ, Dramatiq, ARQ для `asyncio`.
 

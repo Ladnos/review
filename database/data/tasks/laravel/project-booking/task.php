@@ -7,6 +7,7 @@ return [
     'language' => 'php',
     'minutes' => 600,
     'source' => 'https://laravel.com/docs/13.x/database#pessimistic-locking',
+    'lesson' => 'laravel/04-api#Скелет',
     'origin' => ['По мотивам тестового задания с Хабра', 'https://habr.com/ru/articles/983692'],
     'q' => <<<'MD'
 Проект на 2–3 дня: Laravel + Vue.

@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 7,
     'source' => 'https://laravel.com/docs/13.x/octane#dependency-injection-and-octane',
+    'lesson' => 'laravel/05-performance#Octane и состояние между запросами',
     'q' => <<<'MD'
 Сайт перевели с PHP-FPM на Laravel Octane. Иногда пользователь видит меню администратора. `Permissions` зарегистрирован как singleton.
 

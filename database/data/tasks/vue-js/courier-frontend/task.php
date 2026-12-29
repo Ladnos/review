@@ -7,6 +7,7 @@ return [
     'language' => 'javascript',
     'minutes' => 35,
     'source' => 'https://vuejs.org/guide/essentials/watchers.html#side-effect-cleanup',
+    'lesson' => 'vue-js/02-vue#Запрос по изменению параметра',
     'origin' => ['По мотивам твоего прошлого собеса', ''],
     'q' => <<<'MD'
 Найдите проблемы и перепишите компонент.

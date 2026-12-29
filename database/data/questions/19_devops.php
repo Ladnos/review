@@ -8,6 +8,7 @@ return [
             'level' => 'junior',
             'q' => 'Чем git merge отличается от git rebase?',
             'source' => 'https://git-scm.com/book/en/v2/Git-Branching-Rebasing',
+            'lesson' => 'devops/01-docker-ci#Git',
             'a' => <<<'MD'
 - **merge** — создаёт merge-коммит, объединяющий две ветки (если целевая ветка не ушла вперёд, git просто передвинет указатель — это *fast-forward*; отдельный коммит можно потребовать через `--no-ff`). История сохраняется как была, видны ветвления. Безопасно для общих веток.
 - **rebase** — переносит коммиты ветки поверх другой, **переписывая** их (новые хеши). История линейная и чистая.
@@ -21,6 +22,7 @@ MD,
             'level' => 'junior',
             'q' => 'Какие команды git вы используете для исправления ошибок?',
             'source' => 'https://git-scm.com/book/en/v2/Git-Tools-Reset-Demystified',
+            'lesson' => 'devops/01-docker-ci#Git',
             'a' => <<<'MD'
 - `git commit --amend` — исправить последний коммит (сообщение или файлы).
 - `git reset --soft HEAD~1` — отменить коммит, изменения остаются в индексе; `--mixed` — в рабочей директории; `--hard` — удалить изменения.
@@ -36,6 +38,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое Docker? Чем образ отличается от контейнера?',
             'source' => 'https://docs.docker.com/get-started/docker-overview/',
+            'lesson' => 'devops/01-docker-ci#Образ и контейнер',
             'a' => <<<'MD'
 Docker упаковывает приложение со всем окружением в изолированный **контейнер** (используются namespaces и cgroups ядра Linux, без отдельной ОС, как у виртуальной машины).
 
@@ -51,6 +54,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как вы деплоите Laravel-приложение? Что такое zero-downtime деплой?',
             'source' => 'https://laravel.com/docs/13.x/deployment',
+            'lesson' => 'devops/01-docker-ci#Выкладка без простоя',
             'a' => <<<'MD'
 Типичные шаги:
 
@@ -72,6 +76,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое CI/CD? Что бы вы включили в пайплайн?',
             'source' => 'https://docs.github.com/en/actions',
+            'lesson' => 'devops/01-docker-ci#CI',
             'a' => <<<'MD'
 **CI (Continuous Integration)** — каждый push автоматически собирается и проверяется. **CD (Continuous Delivery/Deployment)** — автоматическая доставка на стенды и прод.
 
@@ -92,6 +97,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как настроить nginx для Laravel?',
             'source' => 'https://laravel.com/docs/13.x/deployment#nginx',
+            'lesson' => 'devops/02-server-monitoring#nginx для Laravel',
             'a' => <<<'MD'
 ```nginx
 server {
@@ -121,6 +127,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как мониторить и логировать Laravel-приложение?',
             'source' => 'https://laravel.com/docs/13.x/logging',
+            'lesson' => 'devops/02-server-monitoring#Логи, метрики и оповещения',
             'a' => <<<'MD'
 - **Логи:** каналы в `config/logging.php` (`stack`, `daily`, `stderr` для Docker, Slack для критичных), структурированный JSON-формат, контекст (`Log::withContext(['request_id' => ...])`). Агрегация в ELK, Loki, Graylog.
 - **Ошибки:** Sentry, Flare, Bugsnag.
@@ -135,6 +142,7 @@ MD,
             'level' => 'junior',
             'q' => 'Какие команды Linux нужно знать бэкенд-разработчику?',
             'source' => 'https://man7.org/linux/man-pages/',
+            'lesson' => 'devops/01-docker-ci#Linux на собеседовании',
             'a' => <<<'MD'
 - Файлы: `ls -la`, `cd`, `cp`, `mv`, `rm -r`, `find . -name "*.log"`, `du -sh`, `df -h`.
 - Просмотр: `cat`, `less`, `head`, `tail -f storage/logs/laravel.log`, `grep -rn "Error"`.

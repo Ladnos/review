@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 30,
     'source' => 'https://blog.github.com/ai-and-ml/generative-ai/agent-pull-requests-are-everywhere-heres-how-to-review-them/',
+    'lesson' => 'ai-agents/03-rules-at-work#Что проверять в коде от агента',
     'q' => <<<'MD'
 Агенту поручили: «Добавь скачивание счёта в PDF. Счёт доступен только владельцу заказа». Описание PR: «Готово! Все тесты проходят ✅, покрытие в норме». Что вы ответите?
 

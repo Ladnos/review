@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 7,
     'source' => 'https://laravel.com/docs/13.x/cache#retrieving-items-from-the-cache',
+    'lesson' => 'laravel/05-performance#Кеш',
     'q' => <<<'MD'
 Рейтинг берут у внешнего сервиса. Сервис лежал две минуты, но рейтинга на сайте не было ещё час.
 

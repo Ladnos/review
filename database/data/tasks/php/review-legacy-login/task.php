@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 25,
     'source' => 'https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html',
+    'lesson' => 'security/01-attacks#Пароли',
     'q' => <<<'MD'
 Найдите проблемы, расставьте их по важности и предложите исправления.
 

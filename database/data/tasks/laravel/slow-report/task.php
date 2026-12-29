@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 30,
     'source' => 'https://laravel.com/docs/13.x/eloquent#chunking-results',
+    'lesson' => 'laravel/05-performance#База',
     'q' => <<<'MD'
 Директор открывает отчёт по продажам: 40 секунд, иногда `Allowed memory size exhausted`. В `orders` 3 млн строк, в `order_items` — 12 млн.
 

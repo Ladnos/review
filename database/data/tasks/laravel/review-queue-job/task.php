@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 25,
     'source' => 'https://laravel.com/docs/13.x/queues',
+    'lesson' => 'laravel/03-queues-tests#Очередь',
     'q' => <<<'MD'
 После акции часть клиентов получила бонус дважды, а кто-то не получил совсем. Найдите причины.
 

@@ -6,6 +6,7 @@ return [
     'language' => 'go',
     'minutes' => 45,
     'source' => 'https://github.com/gorilla/websocket/tree/main/examples/chat',
+    'lesson' => 'websockets/01-websocket#Что придётся сделать самому',
     'q' => <<<'MD'
 Напишите ядро WebSocket-сервера — рассылку сообщений подписчикам (без самой сети):
 

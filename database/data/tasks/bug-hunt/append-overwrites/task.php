@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 7,
     'source' => 'https://go.dev/blog/slices-intro',
+    'lesson' => 'go/02-slices-maps#Когда append портит соседа',
     'q' => <<<'MD'
 Из общего списка получателей делают два: для клиента и для менеджера. В списке клиента оказался адрес менеджера.
 

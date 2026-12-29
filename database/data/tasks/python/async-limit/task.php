@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 30,
     'source' => 'https://docs.python.org/3/library/asyncio-sync.html#asyncio.Semaphore',
+    'lesson' => 'python/07-concurrency#Ограничение и таймаут',
     'q' => <<<'MD'
 Напишите корутину `fetch_all(urls, fetch, limit)`:
 

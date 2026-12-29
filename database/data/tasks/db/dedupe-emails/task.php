@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 20,
     'source' => 'https://www.postgresql.org/docs/current/indexes-expressional.html',
+    'lesson' => 'db/02-windows-cte#Шаблоны, которые стоит знать наизусть',
     'origin' => ['thecode.media: задачи на оконные функции', 'https://thecode.media/zadachi-sql-okonnye-funkcii/'],
     'q' => <<<'MD'
 В `users` попали дубли: один и тот же email с разным регистром.

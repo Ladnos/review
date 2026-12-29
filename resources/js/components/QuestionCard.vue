@@ -3,6 +3,7 @@ import { computed, ref } from 'vue';
 import { TYPES, duration, promptFor, titleOf } from '../questions';
 import AnswerBody from './AnswerBody.vue';
 import CopyButton from './CopyButton.vue';
+import LessonLink from './LessonLink.vue';
 import LevelBadge from './LevelBadge.vue';
 import TaskBody from './TaskBody.vue';
 
@@ -56,21 +57,25 @@ const titleParts = computed(() => {
                 <span v-if="question.learned">✓</span>
             </button>
 
-            <button class="min-w-0 flex-1 text-left" @click="$emit('toggle')">
-                <div class="font-medium" :class="{ 'text-slate-500 dark:text-slate-400': question.learned }">
-                    <template v-for="(p, i) in titleParts" :key="i">
-                        <mark v-if="p.hit" class="rounded bg-yellow-200 px-0.5 text-inherit dark:bg-yellow-700/60">{{ p.text }}</mark>
-                        <template v-else>{{ p.text }}</template>
-                    </template>
-                </div>
-                <div class="mt-1.5 flex flex-wrap items-center gap-2">
-                    <LevelBadge :level="question.level" />
-                    <span class="text-xs text-slate-500 dark:text-slate-400">
-                        {{ [category, isTask && TYPES[question.type], question.minutes && duration(question.minutes)].filter(Boolean).join(' · ') }}
-                    </span>
-                    <span v-if="question.flag" class="text-xs text-amber-700 dark:text-amber-400">ответ под вопросом</span>
-                </div>
-            </button>
+            <div class="min-w-0 flex-1">
+                <button class="w-full text-left" @click="$emit('toggle')">
+                    <div class="font-medium" :class="{ 'text-slate-500 dark:text-slate-400': question.learned }">
+                        <template v-for="(p, i) in titleParts" :key="i">
+                            <mark v-if="p.hit" class="rounded bg-yellow-200 px-0.5 text-inherit dark:bg-yellow-700/60">{{ p.text }}</mark>
+                            <template v-else>{{ p.text }}</template>
+                        </template>
+                    </div>
+                    <div class="mt-1.5 flex flex-wrap items-center gap-2">
+                        <LevelBadge :level="question.level" />
+                        <span class="text-xs text-slate-500 dark:text-slate-400">
+                            {{ [category, isTask && TYPES[question.type], question.minutes && duration(question.minutes)].filter(Boolean).join(' · ') }}
+                        </span>
+                        <span v-if="question.flag" class="text-xs text-amber-700 dark:text-amber-400">ответ под вопросом</span>
+                    </div>
+                </button>
+                <!-- В поиске ошибок название раздела подсказало бы ответ, поэтому там ссылка только в решении. -->
+                <LessonLink v-if="question.lesson && question.type !== 'review'" :lesson="question.lesson" class="mt-1.5 inline-block text-sm" />
+            </div>
 
             <button
                 class="shrink-0 text-slate-400 transition-transform"

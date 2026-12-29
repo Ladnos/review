@@ -6,6 +6,7 @@ return [
     'type' => 'design',
     'minutes' => 30,
     'source' => 'https://learn.microsoft.com/en-us/azure/architecture/patterns/',
+    'lesson' => 'architecture/02-system-design#Инструменты и их цена',
     'q' => <<<'MD'
 Для каждой ситуации назовите приём, объясните его одной-двумя фразами и скажите, **чем за него платят**. По две минуты на каждую.
 

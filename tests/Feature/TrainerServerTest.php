@@ -35,7 +35,7 @@ class TrainerServerTest extends TestCase
         TrainerServer::tool(NextQuestionTool::class)
             ->assertOk()
             ->assertSee(json_encode($question->question))
-            ->assertDontSee([json_encode('секретный ответ'), json_encode('тайная подсказка'), json_encode('скрытый критерий')]);
+            ->assertDontSee(['секретный ответ', 'тайная подсказка', 'скрытый критерий']);
     }
 
     public function test_next_question_reports_when_nothing_is_left(): void

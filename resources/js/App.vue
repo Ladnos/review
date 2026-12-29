@@ -146,7 +146,7 @@ async function markDay(day, completed) {
                 />
                 <LessonsView
                     v-else-if="route.view === 'lessons'"
-                    :slug="route.param"
+                    :path="route.param"
                     :lessons="data.lessons"
                     :categories="data.categories"
                 />
