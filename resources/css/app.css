@@ -1,51 +1,139 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/golos-text';
+@import '@fontsource-variable/jetbrains-mono';
 
 @source '../js/**/*.vue';
 
-@theme {
-    --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    --font-mono: ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Светлая тема — тетрадь: белый лист, зелёная обложка, синяя ручка для ссылок, красная для оценок.
+   Тёмная — школьная доска. */
+:root {
+    --desk: #e8eef2;
+    --sheet: #ffffff;
+    --line: #cbd8e1;
+    --line-strong: #8196a5;
+    --ink: #17212b;
+    --muted: #51606d;
+    --cover: #1a6049;
+    --cover-deep: #124837;
+    --on-cover: #ffffff;
+    --on-cover-muted: #cfe5dc;
+    --accent: #1a6049;
+    --on-accent: #ffffff;
+    --accent-soft: #dcece5;
+    --pen: #1c4fb4;
+    --mark-good: #1b6e4c;
+    --mark-mid: #865400;
+    --mark-bad: #c0242f;
+    --note: #fff3c4;
+    --code: #e4ebf0;
+    --board: #15302a;
+}
+
+[data-theme='dark'] {
+    --desk: #0f1f1a;
+    --sheet: #172c25;
+    --line: #2d483e;
+    --line-strong: #6b897d;
+    --ink: #e6efea;
+    --muted: #a3b8af;
+    --cover: #1b4a3a;
+    --cover-deep: #133529;
+    --on-cover: #f2f8f5;
+    --on-cover-muted: #b7d2c7;
+    --accent: #66c7a0;
+    --on-accent: #0c211a;
+    --accent-soft: #21443a;
+    --pen: #9dc4ff;
+    --mark-good: #74d3ad;
+    --mark-mid: #f3c46b;
+    --mark-bad: #ff938c;
+    --note: #3f3a1c;
+    --code: #24423a;
+    --board: #0a1713;
+}
+
+@theme inline {
+    --font-sans: 'Golos Text Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono Variable', ui-monospace, Menlo, Consolas, monospace;
+    --color-desk: var(--desk);
+    --color-sheet: var(--sheet);
+    --color-line: var(--line);
+    --color-line-strong: var(--line-strong);
+    --color-ink: var(--ink);
+    --color-muted: var(--muted);
+    --color-cover: var(--cover);
+    --color-cover-deep: var(--cover-deep);
+    --color-on-cover: var(--on-cover);
+    --color-on-cover-muted: var(--on-cover-muted);
+    --color-accent: var(--accent);
+    --color-on-accent: var(--on-accent);
+    --color-accent-soft: var(--accent-soft);
+    --color-pen: var(--pen);
+    --color-good: var(--mark-good);
+    --color-mid: var(--mark-mid);
+    --color-bad: var(--mark-bad);
+    --color-note: var(--note);
+    --color-code: var(--code);
+    --color-board: var(--board);
+}
+
+@layer base {
+    html { scroll-padding-top: 5rem; }
+    [data-theme='dark'] { color-scheme: dark; }
+    [data-theme='light'] { color-scheme: light; }
+    body { @apply bg-desk font-sans text-ink antialiased; }
+    h1, h2, h3 { text-wrap: balance; }
+    button, summary, label, select { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; border-radius: 3px; }
+    .on-cover :focus-visible { outline-color: var(--on-cover); }
+    ::selection { background: #ffe28a; color: #17212b; }
 }
 
 @layer components {
-    .btn-primary { @apply rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500; }
-    .btn-success { @apply rounded-lg bg-emerald-700 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-600; }
-    .btn-secondary { @apply rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800; }
-    .code-block { @apply overflow-x-auto rounded-lg border border-slate-800 bg-slate-900 px-4 py-3 font-mono text-[13px] leading-relaxed text-slate-100; }
-    .btn-ghost { @apply rounded-lg px-3 py-2 text-sm text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800; }
+    .page { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+    .page-title { @apply text-3xl font-bold tracking-tight sm:text-4xl; }
+    .sheet { @apply rounded-md border border-line bg-sheet; }
+    .link { @apply text-pen underline decoration-pen/35 underline-offset-4 hover:decoration-pen; }
+    .btn, .btn-primary, .btn-secondary { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 py-2.5 text-[15px] font-semibold; }
+    .btn-primary { @apply bg-accent text-on-accent hover:brightness-110; }
+    .btn-secondary { @apply border border-line-strong bg-sheet text-ink hover:border-ink; }
+    .btn-quiet { @apply inline-flex min-h-11 items-center gap-2 rounded-md px-3 text-[15px] text-muted hover:text-ink; }
+    .field { @apply min-h-11 rounded-md border border-line-strong bg-sheet px-3 text-[15px] text-ink; }
+    .board { @apply overflow-x-auto rounded-md bg-board px-4 py-3.5 font-mono text-[13px] leading-relaxed text-[#e3eee9]; }
 }
 
-/* Оформление ответов, отрендеренных из markdown */
-.answer { line-height: 1.65; }
-.answer > * + * { margin-top: 0.75rem; }
-.answer h1, .answer h2, .answer h3 { font-weight: 600; margin-top: 1.25rem; }
-.answer h2 { font-size: 1.2rem; margin-top: 2rem; }
-.answer strong { font-weight: 600; color: var(--color-slate-900); }
-.answer ul { list-style: disc; padding-left: 1.4rem; }
-.answer ol { list-style: decimal; padding-left: 1.4rem; }
-.answer li + li { margin-top: 0.25rem; }
-.answer a { color: var(--color-indigo-600); text-decoration: underline; }
-.answer code, .answer pre {
-    font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0;
-}
-.answer code {
-    font-family: var(--font-mono); font-size: 0.86em;
-    background: var(--color-slate-100); padding: 0.1rem 0.35rem; border-radius: 0.3rem;
-}
-.answer pre {
-    background: var(--color-slate-900); color: var(--color-slate-100);
-    padding: 0.9rem 1rem; border-radius: 0.6rem; overflow-x: auto; font-size: 0.85rem; line-height: 1.55;
-}
-.answer pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
-.answer table { width: 100%; border-collapse: collapse; font-size: 0.9rem; display: block; overflow-x: auto; }
-.answer th, .answer td { border: 1px solid var(--color-slate-200); padding: 0.4rem 0.6rem; text-align: left; }
-.answer th { background: var(--color-slate-100); font-weight: 600; }
+/* Текст уроков, ответов и комментариев из markdown */
+.prose { line-height: 1.65; overflow-wrap: break-word; }
+.prose > * + * { margin-top: 0.9em; }
+.prose h2 { font-size: 1.45em; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; margin-top: 2em; }
+.prose > h2:first-child { margin-top: 0; }
+.prose h3 { font-size: 1.12em; font-weight: 700; margin-top: 1.5em; }
+.prose strong { font-weight: 650; }
+.prose ul { list-style: disc; padding-left: 1.3em; }
+.prose ol { list-style: decimal; padding-left: 1.5em; }
+.prose li + li { margin-top: 0.35em; }
+.prose li::marker { color: var(--muted); }
+.prose a { color: var(--pen); text-decoration: underline; text-underline-offset: 3px; }
+.prose code { font-family: var(--font-mono); font-size: 0.86em; background: var(--code); padding: 0.12em 0.36em; border-radius: 3px; }
+.prose code, .board { font-variant-ligatures: none; }
+.prose pre { background: var(--board); color: #e3eee9; padding: 1rem 1.15rem; border-radius: 6px; overflow-x: auto; font-size: 0.85em; line-height: 1.6; }
+.prose pre code { background: none; padding: 0; font-size: 1em; }
+.prose .table-scroll { overflow-x: auto; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 0.93em; }
+.prose th, .prose td { border: 1px solid var(--line); padding: 0.5rem 0.7rem; text-align: left; vertical-align: top; }
+.prose th { background: var(--code); font-weight: 650; }
 
-@media (prefers-color-scheme: dark) {
-    .answer strong { color: var(--color-slate-50); }
-    .answer a { color: var(--color-indigo-400); }
-    .answer code { background: var(--color-slate-800); }
-    .answer pre { background: var(--color-slate-900); border: 1px solid var(--color-slate-800); }
-    .answer th, .answer td { border-color: var(--color-slate-700); }
-    .answer th { background: var(--color-slate-800); }
+/* Подсветка кода: мел на доске */
+.hljs-comment, .hljs-quote { color: #93b3a6; }
+.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-name, .hljs-tag { color: #f2c879; }
+.hljs-string, .hljs-regexp, .hljs-addition { color: #9fe0b5; }
+.hljs-number, .hljs-symbol, .hljs-meta, .hljs-deletion { color: #ffab9e; }
+.hljs-title, .hljs-section, .hljs-built_in, .hljs-type { color: #a5cdff; }
+.hljs-variable, .hljs-attr, .hljs-attribute, .hljs-template-variable, .hljs-property { color: #d9d2ff; }
+.hljs-subst, .hljs-params { color: inherit; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }

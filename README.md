@@ -11,7 +11,7 @@
 - отметка «выучено» (хранится в БД) и фильтр «не выученные»;
 - режим тренировки: случайный вопрос, ответ открывается по кнопке, «Знаю» / «Повторить позже».
 
-Стек: Laravel 13, Vue 3 (Vite), Tailwind CSS 4, SQLite.
+Стек: Laravel 13, Inertia 3, Vue 3 (Vite), Tailwind CSS 4, SQLite.
 
 ## Запуск
 
@@ -24,7 +24,15 @@ composer setup       # зависимости, база с вопросами и
 php artisan serve    # http://127.0.0.1:8000
 ```
 
-Для разработки интерфейса вместо сборки запустите `npm run dev`.
+Обновить уже установленную копию (отметки и оценки сохранятся):
+
+```bash
+git pull
+composer setup
+```
+
+Для разработки интерфейса вместо сборки запустите `npm run dev`. Страницы лежат в `resources/js/pages`, данные для них
+готовят контроллеры в `app/Http/Controllers`.
 
 ## Занятия с AI-агентом (MCP)
 
@@ -67,9 +75,10 @@ ChatGPT, Claude или другой чат проверит ответ, но о�
 
 Сайт: https://ladnos.github.io/review/
 
-При каждом пуше в `main` GitHub Actions (`.github/workflows/pages.yml`) прогоняет тесты, выгружает вопросы
-в `questions.json` (`php artisan questions:export`) и публикует статическую сборку (`npm run build:static`).
-В онлайн-версии нет сервера, поэтому отметки «выучено» хранятся в localStorage браузера.
+При каждом пуше в `main` GitHub Actions (`.github/workflows/pages.yml`) прогоняет тесты, выгружает каждую
+страницу в файл `page.json` (`php artisan site:export`) и публикует статическую сборку (`npm run build:static`).
+В онлайн-версии нет сервера: вместо него запросам Inertia отвечает `resources/js/lib/static-client.js`,
+а отметки «выучено» и пройденные дни хранятся в localStorage браузера.
 
 Один раз нужно включить Pages: Settings → Pages → Source: **GitHub Actions**.
 
