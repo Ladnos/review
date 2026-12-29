@@ -20,7 +20,12 @@ watch(() => props.question.key, () => { revealed.value = false; });
 
 const isTask = computed(() => props.question.type !== 'theory');
 const isLearned = computed(() => learned.value.has(props.question.key));
-const lesson = computed(() => lessonRef(props.question));
+
+// В заданиях на поиск ошибок название раздела подсказывает ответ, поэтому до решения ведём просто в урок.
+const lesson = computed(() => {
+    const target = lessonRef(props.question);
+    return target && props.question.type === 'review' && !revealed.value ? { ...target, heading: '' } : target;
+});
 const details = computed(() => [TYPES[props.question.type], LEVELS[props.question.level], props.question.minutes && duration(props.question.minutes)].filter(Boolean).join(', '));
 
 // Тренировка идёт, только пока открыт текущий вопрос очереди: по ссылке в сторону её панель не нужна.
