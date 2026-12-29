@@ -3,10 +3,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Подготовка к собесу · Laravel</title>
+    <meta name="color-scheme" content="light dark">
+    <title inertia>Подготовка к собесу</title>
+    <script>document.documentElement.dataset.theme = localStorage.getItem('prep:theme') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @inertiaHead
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-200">
-    <div id="app"></div>
+<body>
+    @inertia
 </body>
 </html>

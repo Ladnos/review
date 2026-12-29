@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue';
 
-const props = defineProps({ text: { type: [String, Function], required: true }, label: String });
+const props = defineProps({ text: { type: [String, Function], required: true }, label: { type: String, required: true } });
 const state = ref('idle'); // idle | done | failed
 
 async function copy() {
@@ -16,7 +16,7 @@ async function copy() {
 </script>
 
 <template>
-    <button type="button" class="btn-secondary" @click="copy">
-        {{ state === 'done' ? 'Скопировано, вставьте в чат' : state === 'failed' ? 'Браузер не дал скопировать' : label }}
+    <button type="button" class="btn-secondary" aria-live="polite" @click="copy">
+        {{ state === 'done' ? 'Скопировано' : state === 'failed' ? 'Браузер не дал скопировать' : label }}
     </button>
 </template>

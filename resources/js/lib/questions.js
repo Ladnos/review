@@ -1,12 +1,29 @@
 // Общие подписи и тексты для вопросов и заданий.
 export const TYPES = {
-    theory: 'Теория',
-    code: 'Задачи на код',
+    theory: 'Вопрос',
+    code: 'Задача на код',
     review: 'Поиск ошибок',
     design: 'Проектирование',
 };
 
 export const titleOf = (question) => question.title ?? question.question;
+
+/** Привязка «php/01-modern#Строгие типы»: урок и заголовок раздела. */
+export function lessonRef(question) {
+    if (!question.lesson) return null;
+    const [slug, ...heading] = question.lesson.split('#');
+    return { slug, heading: heading.join('#') };
+}
+
+export const LEVELS = { junior: 'Junior', middle: 'Middle', senior: 'Senior' };
+
+export function plural(count, one, few, many) {
+    const tens = count % 100;
+    const units = count % 10;
+    if (tens > 10 && tens < 20) return `${count} ${many}`;
+    if (units === 1) return `${count} ${one}`;
+    return `${count} ${units > 1 && units < 5 ? few : many}`;
+}
 
 export const duration = (minutes) => (minutes < 120 ? `${minutes} мин` : `${minutes / 60} ч`);
 

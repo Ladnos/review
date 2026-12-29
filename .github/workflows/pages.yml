@@ -1,6 +1,6 @@
 name: Deploy to GitHub Pages
 
-# Собирает статическую версию сайта (вопросы из database/data/questions → questions.json, Vue-сборка)
+# Собирает статическую версию сайта (страницы Inertia → page.json, Vue-сборка)
 # и публикует её на GitHub Pages при каждом пуше в main.
 on:
   push:
@@ -37,8 +37,10 @@ jobs:
           php artisan key:generate
           php artisan test
 
-      - name: Export questions to JSON
-        run: php artisan questions:export
+      - name: Export pages to JSON
+        run: |
+          php artisan migrate --force --seed
+          php artisan site:export
 
       - uses: actions/setup-node@v4
         with:
@@ -46,6 +48,8 @@ jobs:
           cache: npm
 
       - name: Build static site
+        env:
+          SITE_BASE: /${{ github.event.repository.name }}
         run: |
           npm ci
           npm run build:static
