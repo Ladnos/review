@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 30,
     'source' => 'https://laravel.com/docs/13.x/database#database-transactions',
+    'lesson' => 'db/04-transactions#Lost update',
     'origin' => ['По формату твоего прошлого собеса', ''],
     'q' => <<<'MD'
 Запись на мероприятия по всей стране. На популярном концерте 100 мест, а записалось 104 человека. Ещё часть напоминаний приходит ночью.

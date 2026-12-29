@@ -5,6 +5,7 @@ return [
     'level' => 'junior',
     'minutes' => 15,
     'source' => 'https://go.dev/ref/spec#Arithmetic_operators',
+    'lesson' => 'go/01-start#Управление',
     'origin' => ['Хабр: задачи с реальных собеседований (Ozon)', 'https://habr.com/ru/articles/995600/'],
     'q' => <<<'MD'
 Две короткие разминочные задачи:

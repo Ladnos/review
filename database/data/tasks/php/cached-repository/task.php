@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 30,
     'source' => 'https://refactoring.guru/ru/design-patterns/decorator',
+    'lesson' => 'patterns/01-create-connect#Adapter, Decorator, Proxy, Facade',
     'q' => <<<'MD'
 Есть интерфейс и работающий класс. Добавьте кеш, **не меняя** их и код, который ими пользуется.
 

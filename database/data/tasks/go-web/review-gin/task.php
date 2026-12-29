@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 30,
     'source' => 'https://gin-gonic.com/en/docs/',
+    'lesson' => 'go-web/01-routers#Gin',
     'q' => <<<'MD'
 ```go
 func Auth() gin.HandlerFunc {

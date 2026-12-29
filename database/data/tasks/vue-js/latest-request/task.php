@@ -6,6 +6,7 @@ return [
     'language' => 'javascript',
     'minutes' => 30,
     'source' => 'https://developer.mozilla.org/en-US/docs/Web/API/AbortController',
+    'lesson' => 'vue-js/01-javascript#Промисы',
     'origin' => ['По мотивам твоего прошлого собеса', ''],
     'q' => <<<'MD'
 Пользователь быстро переключает карточки, и ответ на старый запрос приходит **позже** нового: на экране чужие данные. Напишите функцию:

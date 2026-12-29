@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 20,
     'source' => 'https://laravel.com/docs/13.x/eloquent-relationships#eager-loading',
+    'lesson' => 'laravel/02-eloquent#N+1',
     'q' => <<<'MD'
 Проведите ревью. Сколько запросов уйдёт в базу для 100 статей?
 

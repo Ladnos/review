@@ -26,7 +26,8 @@ class Trainer
     private const LEARNED_BOX = 3;
 
     /**
-     * Следующий вопрос: сначала то, чему подошёл срок, затем новое по темам текущего дня плана.
+     * Следующий вопрос: сначала то, чему подошёл срок, затем новое по урокам текущего дня и по пройденным раньше.
+     * О том, что ещё не проходили, спрашиваем, только если тему или вид задания выбрали явно.
      *
      * @param  list<int>  $exceptIds
      */
@@ -53,10 +54,15 @@ class Trainer
             ->orderBy('position')
             ->orderBy('id');
 
-        $topics = $topic ? [] : ($this->currentDay()['topics'] ?? []);
+        $day = $this->currentDay();
+        $today = $day ? StudyPlan::lessonSlugs($day) : [];
+        $studied = fn (): Builder => $new()->where(fn (Builder $q) => $this->aboutLessons($q, $this->studiedLessons())->orWhereNull('lesson'));
+        $isChosen = $topic || ($type && $type !== 'theory');
 
-        return ($topics ? $new()->whereRelation('category', fn (Builder $q) => $q->whereIn('slug', $topics))->first() : null)
-            ?? $new()->first();
+        return ($today ? $new()->where(fn (Builder $q) => $this->aboutLessons($q, $today))->first() : null)
+            ?? ($day ? $studied()->whereRelation('category', fn (Builder $q) => $q->whereIn('slug', $day['topics']))->first() : null)
+            ?? $studied()->first()
+            ?? ($isChosen ? $new()->first() : null);
     }
 
     /**
@@ -188,6 +194,33 @@ class Trainer
                     'created_at' => $attempt->created_at->toIso8601String(),
                 ])->all(),
         ];
+    }
+
+    /** @return list<string> Уроки по текущий день включительно и уроки дней, отмеченных раньше срока. */
+    private function studiedLessons(): array
+    {
+        $current = $this->currentDay();
+        $completed = $this->completedDays();
+
+        return collect(StudyPlan::days())
+            ->filter(fn (array $day): bool => $day === $current || in_array("{$day['week']}-{$day['day']}", $completed, true))
+            ->flatMap(fn (array $day): array => StudyPlan::lessonSlugs($day))
+            ->values()
+            ->all();
+    }
+
+    /**
+     * @param  Builder<Question>  $query
+     * @param  list<string>  $lessons
+     * @return Builder<Question>
+     */
+    private function aboutLessons(Builder $query, array $lessons): Builder
+    {
+        foreach ($lessons as $lesson) {
+            $query->orWhereLike('lesson', "{$lesson}#%");
+        }
+
+        return $query;
     }
 
     /** @return array{0: int, 1: int} Новый номер интервала и число дней до повторения. */

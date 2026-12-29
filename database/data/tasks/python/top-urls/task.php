@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 25,
     'source' => 'https://docs.python.org/3/library/collections.html#collections.Counter.most_common',
+    'lesson' => 'python/02-collections#collections',
     'origin' => ['Хабр: задачи с реальных собеседований (Ozon)', 'https://habr.com/ru/articles/995600/'],
     'q' => <<<'MD'
 Лог на 10 ГБ не помещается в память. Формат строки: `<ip> <метод> <url> <статус>`.

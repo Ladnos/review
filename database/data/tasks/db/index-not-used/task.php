@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 25,
     'source' => 'https://www.postgresql.org/docs/current/indexes.html',
+    'lesson' => 'db/03-indexes#Составной индекс',
     'origin' => ['thecode.media: задачи на оконные функции', 'https://thecode.media/zadachi-sql-okonnye-funkcii/'],
     'q' => <<<'MD'
 В `orders` 20 млн строк. Есть индексы `(created_at)`, `(user_id, status)` и `users(email)`. Для каждого запроса скажите, почему индекс не поможет или поможет плохо, и как это исправить.

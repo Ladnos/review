@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 20,
     'source' => 'https://www.postgresql.org/docs/current/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS',
+    'lesson' => 'db/02-windows-cte#ROWS или RANGE',
     'origin' => ['thecode.media: задачи на оконные функции', 'https://thecode.media/zadachi-sql-okonnye-funkcii/'],
     'q' => 'Для каждого дня, когда были оплаченные заказы, выведите `day`, `revenue` за день и `week_revenue` — сумму за этот день и шесть предыдущих **календарных** дней. Сортировка по дню.',
     'hints' => ['Сначала сгруппируйте по дням, потом примените окно.', '`ROWS 6 PRECEDING` — это шесть строк, а не шесть дней.'],

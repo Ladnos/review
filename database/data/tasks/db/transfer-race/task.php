@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 30,
     'source' => 'https://www.postgresql.org/docs/current/explicit-locking.html',
+    'lesson' => 'db/04-transactions#Lost update',
     'q' => <<<'MD'
 Перевод денег между счетами написан так (псевдокод):
 

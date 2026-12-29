@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 7,
     'source' => 'https://www.php.net/manual/en/function.array-filter.php',
+    'lesson' => 'php/01-modern#Массивы копируются, объекты — нет',
     'q' => <<<'MD'
 API отдаёт активные способы доставки. Обычно всё работает, но иногда фронтенд падает с ошибкой `methods.map is not a function`.
 

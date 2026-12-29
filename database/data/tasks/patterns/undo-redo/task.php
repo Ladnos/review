@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 30,
     'source' => 'https://refactoring.guru/ru/design-patterns/command',
+    'lesson' => 'patterns/02-behaviour#Command',
     'q' => <<<'MD'
 В редакторе нужны «Отменить» и «Повторить». Сделайте на паттерне Command:
 

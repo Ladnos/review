@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 20,
     'source' => 'https://go.dev/blog/context',
+    'lesson' => 'go/05-goroutines#Утечка горутин',
     'origin' => ['Хабр: пул задач МТС для собеседований по Go', 'https://habr.com/ru/companies/ru_mts/articles/909158/'],
     'q' => <<<'MD'
 Чужая функция `slow func() (int, error)` может работать долго и не принимает контекст. Напишите обёртку:

@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 30,
     'source' => 'https://www.postgresql.org/docs/current/functions-window.html',
+    'lesson' => 'db/02-windows-cte#Шаблоны, которые стоит знать наизусть',
     'origin' => ['thecode.media: задачи на оконные функции', 'https://thecode.media/zadachi-sql-okonnye-funkcii/'],
     'q' => 'По событиям `login` найдите для каждого пользователя самую длинную серию дней подряд, когда он заходил: `user_id`, `streak`. За день может быть несколько входов. Сортировка: серия по убыванию, затем `user_id`.',
     'hints' => ['Сначала оставьте один вход на день.', 'Пронумеруйте дни. Что будет, если из даты вычесть её номер?', 'У дней одной серии эта разность одинаковая.'],

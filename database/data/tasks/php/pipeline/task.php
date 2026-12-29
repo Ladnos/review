@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 30,
     'source' => 'https://laravel.com/docs/13.x/middleware',
+    'lesson' => 'patterns/02-behaviour#Chain of Responsibility и Pipeline',
     'q' => <<<'MD'
 Middleware в Laravel — это «луковица»: каждый слой может сделать что-то до и после следующего. Реализуйте её сами:
 

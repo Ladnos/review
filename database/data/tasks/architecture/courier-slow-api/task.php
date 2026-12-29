@@ -6,6 +6,7 @@ return [
     'type' => 'design',
     'minutes' => 20,
     'source' => 'https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker',
+    'lesson' => 'architecture/03-resilience#Медленный внешний API на вашей странице',
     'origin' => ['По мотивам твоего прошлого собеса', ''],
     'q' => <<<'MD'
 Сервис рейтинга стал отвечать 6 секунд, а иногда падает. Из-за него медленно открывается весь профиль, а под нагрузкой ложится **всё** приложение.

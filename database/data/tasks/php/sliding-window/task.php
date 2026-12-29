@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 30,
     'source' => 'https://laravel.com/docs/13.x/rate-limiting',
+    'lesson' => 'architecture/03-resilience#Ограничение частоты: алгоритмы',
     'q' => <<<'MD'
 Не больше `$limit` запросов за последние `$seconds` секунд для каждого ключа:
 

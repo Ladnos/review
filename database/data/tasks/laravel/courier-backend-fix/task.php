@@ -7,6 +7,7 @@ return [
     'language' => 'php',
     'minutes' => 60,
     'source' => 'https://laravel.com/docs/13.x/http-client#concurrent-requests',
+    'lesson' => 'bug-hunt/02-traps#Observer не сбросил кеш',
     'origin' => ['По мотивам твоего прошлого собеса', ''],
     'q' => <<<'MD'
 Исправьте контроллер из части 1. Пишите в своём Laravel-проекте или прямо в редакторе без запуска, но код должен быть реальным.

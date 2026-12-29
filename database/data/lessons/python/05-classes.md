@@ -38,6 +38,25 @@ print(a, a.balance, a.bank)  # → Account('Денис', 0) 0 Ромашка
 
 Если определить `__eq__` без `__hash__`, объект перестанет быть ключом словаря: равные объекты обязаны иметь равный хеш.
 
+## Множественное наследование и MRO
+
+У класса может быть несколько родителей. В каком порядке искать метод, говорит **MRO**: сначала сам класс, потом родители слева направо, общий предок — последним.
+
+```python
+class Base:
+    def hi(self): return ["Base"]
+class A(Base):
+    def hi(self): return ["A"] + super().hi()
+class B(Base):
+    def hi(self): return ["B"] + super().hi()
+class C(A, B):
+    pass
+
+print(C().hi())  # → ['A', 'B', 'Base']
+```
+
+`super()` зовёт **следующий класс в MRO**, а не обязательно своего родителя: `A` вызвал `B`, хотя о нём не знает. Поэтому `Base` сработал один раз. На этом держатся миксины, в Python они заменяют трейты PHP.
+
 ## dataclass
 
 Сам создаёт `__init__`, `__repr__` и `__eq__`.
@@ -54,6 +73,8 @@ print(Order(1) == Order(1), Order(2, ["vip"]))  # → True Order(id=2, tags=['vi
 ```
 
 `frozen=True` — аналог `readonly class`. Изменяемое значение по умолчанию задают через `default_factory`: `tags: list = []` dataclass запретит. Типы при этом **не проверяются** во время работы, для проверки входных данных берут Pydantic.
+
+**dataclass или Pydantic.** `Order("сто")` в dataclass создастся без ошибки. Модель Pydantic проверит и приведёт данные: `"5"` станет `5`, а неверное значение даст `ValidationError` со списком полей. Поэтому Pydantic ставят **на границе**: тело запроса, настройки, сообщение из очереди. Внутри программы, где данные уже проверены, хватает dataclass.
 
 ## Protocol: утиная типизация с подсказками
 
@@ -75,6 +96,12 @@ print(notify(Sms()))  # → ок
 
 `Sms` ничего не наследует: достаточно подходящего метода. В Go интерфейсы устроены так же, в PHP нужен явный `implements`.
 
+## Кто проверяет типы
+
+Интерпретатор аннотации **не проверяет**: `def f(x: int)` спокойно примет строку. Их читают отдельные инструменты, `mypy` и `pyright`, их ставят в CI. Ещё типами пользуются библиотеки: Pydantic и FastAPI. В PHP наоборот: типы проверяет сам движок во время работы.
+
+Современная запись: `list[int]`, `dict[str, int]`, `int | None`, дженерик `def first[T](items: list[T]) -> T`.
+
 ## Проверь себя
 
 1. Чем атрибут класса отличается от атрибута объекта?
@@ -86,3 +113,4 @@ print(notify(Sms()))  # → ок
 - [Классы](https://docs.python.org/3/tutorial/classes.html)
 - [dataclasses](https://docs.python.org/3/library/dataclasses.html)
 - [Protocol](https://docs.python.org/3/library/typing.html#typing.Protocol)
+- [MRO](https://docs.python.org/3/howto/mro.html)

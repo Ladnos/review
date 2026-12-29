@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 7,
     'source' => 'https://www.php.net/manual/en/language.types.numeric-strings.php',
+    'lesson' => 'php/01-modern#Строгие типы',
     'q' => <<<'MD'
 Промокоды генерируются случайно: буквы и цифры. Покупатель ввёл код `0E99`, которого нет в базе, и получил скидку 50%.
 

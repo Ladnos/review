@@ -8,6 +8,7 @@ return [
             'level' => 'junior',
             'q' => 'Какие типы в Python изменяемые, а какие нет? Почему это важно?',
             'source' => 'https://docs.python.org/3/reference/datamodel.html',
+            'lesson' => 'python/01-start#Главное отличие от PHP: переменная — это имя',
             'a' => <<<'MD'
 **Неизменяемые:** `int`, `float`, `bool`, `str`, `bytes`, `tuple`, `frozenset`, `None`.
 **Изменяемые:** `list`, `dict`, `set`, `bytearray` и обычные объекты классов.
@@ -34,6 +35,7 @@ MD,
             'level' => 'junior',
             'q' => 'Чем == отличается от is в Python?',
             'source' => 'https://docs.python.org/3/reference/expressions.html#is-not',
+            'lesson' => 'python/01-start#Главное отличие от PHP: переменная — это имя',
             'a' => <<<'MD'
 `==` сравнивает **значения** (вызывает `__eq__`), `is` проверяет, что это **один и тот же объект** в памяти.
 
@@ -51,6 +53,7 @@ MD,
             'level' => 'junior',
             'q' => 'Почему нельзя использовать список как значение аргумента по умолчанию?',
             'source' => 'https://docs.python.org/3/reference/compound_stmts.html#function-definitions',
+            'lesson' => 'python/03-functions#Ловушка значения по умолчанию',
             'a' => <<<'MD'
 Значения по умолчанию вычисляются **один раз — при определении функции**, а не при каждом вызове. Все вызовы делят один и тот же объект.
 
@@ -83,6 +86,7 @@ MD,
             'level' => 'junior',
             'q' => 'Чем отличаются list, tuple, set и dict? Какая сложность основных операций?',
             'source' => 'https://docs.python.org/3/faq/design.html#how-are-dictionaries-implemented-in-cpython',
+            'lesson' => 'python/02-collections#Сложность операций',
             'a' => <<<'MD'
 | Тип | Порядок | Изменяемый | Поиск `x in` | Особенность |
 |---|---|---|---|---|
@@ -98,6 +102,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое итератор, итерируемый объект и генератор? Чем они отличаются?',
             'source' => 'https://docs.python.org/3/glossary.html#term-iterator',
+            'lesson' => 'python/04-iterators#Протокол',
             'origin' => ['Tproger: задания с собеседования на Middle backend (Python)', 'https://tproger.ru/articles/zadanija-s-sobesedovanija-na-poziciju-middle-backend-razrabotchika-s-primerami-na-python/'],
             'a' => <<<'MD'
 - **Итерируемый объект (iterable)** умеет отдать итератор: у него есть `__iter__`. Примеры: `list`, `str`, `dict`, файл.
@@ -124,6 +129,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как работают декораторы? Зачем нужен functools.wraps?',
             'source' => 'https://docs.python.org/3/library/functools.html#functools.wraps',
+            'lesson' => 'python/03-functions#Декоратор',
             'a' => <<<'MD'
 Декоратор — функция, которая принимает функцию и возвращает другую функцию (обычно обёртку). Запись `@timer` над `def f` — это `f = timer(f)`.
 
@@ -159,6 +165,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое контекстный менеджер и как написать свой?',
             'source' => 'https://docs.python.org/3/library/contextlib.html',
+            'lesson' => 'python/04-iterators#with',
             'a' => <<<'MD'
 Контекстный менеджер гарантирует освобождение ресурса при выходе из блока `with`, **даже если случилось исключение**. Протокол: `__enter__` (результат попадает в `as`) и `__exit__(exc_type, exc, tb)`.
 
@@ -192,6 +199,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое GIL и как он влияет на многопоточность?',
             'source' => 'https://docs.python.org/3/howto/free-threading-python.html',
+            'lesson' => 'python/07-concurrency#Сначала определите узкое место',
             'a' => <<<'MD'
 **GIL (Global Interpreter Lock)** — глобальная блокировка CPython: в каждый момент байткод Python выполняет **только один поток** процесса.
 
@@ -208,6 +216,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как работает asyncio? Чем корутина отличается от потока?',
             'source' => 'https://docs.python.org/3/library/asyncio-task.html',
+            'lesson' => 'python/07-concurrency#asyncio',
             'a' => <<<'MD'
 `asyncio` — **кооперативная** многозадачность в одном потоке. Цикл событий (event loop) выполняет корутину, пока она не дойдёт до `await` операции, которой нужно ждать; тогда управление получает другая корутина.
 
@@ -239,6 +248,7 @@ MD,
             'level' => 'middle',
             'q' => 'Когда выбирать threading, multiprocessing, а когда asyncio?',
             'source' => 'https://docs.python.org/3/library/concurrent.futures.html',
+            'lesson' => 'python/07-concurrency#Сначала определите узкое место',
             'a' => <<<'MD'
 Сначала определите, во что упирается задача.
 
@@ -257,6 +267,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как Python управляет памятью?',
             'source' => 'https://docs.python.org/3/library/gc.html',
+            'lesson' => 'python/01-start#Как Python освобождает память',
             'a' => <<<'MD'
 Как и PHP, CPython использует **подсчёт ссылок**: когда счётчик объекта становится нулевым, память освобождается сразу. Для **циклических ссылок** (`a.b = b; b.a = a`) работает отдельный сборщик мусора — модуль `gc`, он разбит на поколения.
 
@@ -273,6 +284,7 @@ MD,
             'level' => 'junior',
             'q' => 'Что такое *args и **kwargs?',
             'source' => 'https://docs.python.org/3/tutorial/controlflow.html#more-on-defining-functions',
+            'lesson' => 'python/03-functions#Аргументы',
             'a' => <<<'MD'
 `*args` собирает лишние **позиционные** аргументы в кортеж, `**kwargs` — лишние **именованные** в словарь. При вызове те же символы, наоборот, распаковывают.
 
@@ -293,6 +305,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое MRO и как работает super() при множественном наследовании?',
             'source' => 'https://docs.python.org/3/howto/mro.html',
+            'lesson' => 'python/05-classes#Множественное наследование и MRO',
             'a' => <<<'MD'
 **MRO (Method Resolution Order)** — порядок, в котором Python ищет метод по классам. Строится алгоритмом C3: сначала потомки, потом родители, порядок родителей сохраняется.
 
@@ -319,6 +332,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое dataclass и Pydantic-модель? Чем они отличаются?',
             'source' => 'https://docs.python.org/3/library/dataclasses.html',
+            'lesson' => 'python/05-classes#dataclass',
             'a' => <<<'MD'
 **`@dataclass`** (стандартная библиотека) генерирует `__init__`, `__repr__`, `__eq__` по аннотациям. Типы **не проверяются** во время выполнения:
 
@@ -343,6 +357,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как работают аннотации типов в Python? Проверяются ли они при запуске?',
             'source' => 'https://docs.python.org/3/library/typing.html',
+            'lesson' => 'python/05-classes#Кто проверяет типы',
             'a' => <<<'MD'
 Сам интерпретатор аннотации **не проверяет**: `def f(x: int)` спокойно примет строку. Их проверяют отдельные инструменты (`mypy`, `pyright`) и используют библиотеки (Pydantic, FastAPI).
 
@@ -374,6 +389,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как устроен FastAPI? Когда писать async def, а когда def?',
             'source' => 'https://fastapi.tiangolo.com/async/',
+            'lesson' => 'python/08-web-db#def или async def',
             'a' => <<<'MD'
 FastAPI — веб-фреймворк на ASGI (Starlette) с валидацией через Pydantic. По аннотациям он разбирает запрос, проверяет данные (ошибка — `422`), строит OpenAPI-документацию и внедряет зависимости.
 
@@ -408,6 +424,7 @@ MD,
             'level' => 'junior',
             'q' => 'Что такое виртуальное окружение и как управлять зависимостями в Python?',
             'source' => 'https://packaging.python.org/en/latest/tutorials/managing-dependencies/',
+            'lesson' => 'python/01-start#Окружение',
             'a' => <<<'MD'
 Виртуальное окружение — отдельная папка со своим интерпретатором и пакетами, чтобы зависимости проектов не конфликтовали. В PHP эту роль играет `vendor/` в проекте; в Python пакеты без окружения ставятся глобально.
 
@@ -426,6 +443,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как тестировать на pytest? Что такое фикстуры и параметризация?',
             'source' => 'https://docs.pytest.org/en/stable/how-to/fixtures.html',
+            'lesson' => 'python/06-errors-tests#pytest',
             'a' => <<<'MD'
 Тест — функция `test_*` с обычным `assert`; pytest сам покажет, какие значения не сошлись.
 
@@ -459,6 +477,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что выведет код: замыкания в цикле (late binding)?',
             'source' => 'https://docs.python.org/3/faq/programming.html#why-do-lambdas-defined-in-a-loop-with-different-values-all-return-the-same-result',
+            'lesson' => 'python/03-functions#Замыкание',
             'a' => <<<'MD'
 Классический вопрос на понимание замыканий:
 
@@ -483,6 +502,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как в Python работают исключения: try/except/else/finally и цепочка причин?',
             'source' => 'https://docs.python.org/3/tutorial/errors.html',
+            'lesson' => 'python/06-errors-tests#Исключения',
             'a' => <<<'MD'
 ```python
 class PaymentError(Exception):

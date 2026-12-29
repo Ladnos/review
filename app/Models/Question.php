@@ -20,7 +20,7 @@ class Question extends Model
 
     protected $fillable = [
         'category_id', 'key', 'type', 'title', 'question', 'answer', 'level', 'position',
-        'minutes', 'source', 'origin', 'hints', 'rubric', 'files', 'run',
+        'minutes', 'source', 'lesson', 'origin', 'hints', 'rubric', 'files', 'run',
         'learned_at', 'box', 'due_at', 'flag',
     ];
 

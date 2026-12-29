@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 25,
     'source' => 'https://go.dev/doc/articles/race_detector',
+    'lesson' => 'go/06-sync-context#Гонка данных',
     'origin' => ['Хабр: задачи с реальных собеседований (Wildberries)', 'https://habr.com/ru/articles/995600/'],
     'q' => <<<'MD'
 Коллега хотел параллельно найти максимальное чётное число. Найдите все ошибки, объясните, чем каждая грозит, и исправьте функцию.

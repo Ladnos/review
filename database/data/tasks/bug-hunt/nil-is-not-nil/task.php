@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 7,
     'source' => 'https://go.dev/doc/faq#nil_error',
+    'lesson' => 'go/03-structs-interfaces#Ловушка: nil внутри интерфейса',
     'q' => <<<'MD'
 Проверка заказа возвращает `nil`, если всё хорошо. Но вызывающий код видит `err != nil` даже для правильного заказа.
 

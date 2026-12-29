@@ -25,6 +25,8 @@ class TaskSerializer(serializers.ModelSerializer):
 - Ошибка проверки — ответ `400`, а не `422`, как в Laravel и FastAPI.
 - Уникальность из модели сериализатор проверит сам, но от гонки защищает только ограничение в базе.
 
+Опасность `"__all__"` двойная: новое поле, например `is_staff`, не только уйдёт в ответ, но и станет доступно **для записи**. Владельца берут не из запроса, а в `perform_create`: `serializer.save(owner=self.request.user)`. `SerializerMethodField`, который ходит в связь, легко создаёт N+1.
+
 ## ViewSet
 
 ```python
@@ -70,9 +72,20 @@ def test_stranger_gets_404(api):
 
 Неизвестному пользователю DRF ответит `401`, только если первый класс аутентификации умеет назвать схему в заголовке `WWW-Authenticate`: например, токены. С настройками по умолчанию первой стоит сессия, и ответ будет `403`.
 
+Смысл кодов: `401` — «я не знаю, кто ты», `403` — «знаю, но нельзя». Приложению это важно: на `401` оно обновит токен или покажет вход, а на `403` повторять бесполезно. Хотите `401` — поставьте класс с токеном первым в `authentication_classes`.
+
 ## Фоновые задачи
 
 Стандартный выбор — **Celery** с RabbitMQ или Redis. В Django 6 появился общий интерфейс задач `django.tasks`, но встроенный обработчик выполняет их сразу, поэтому для работы в фоне всё равно нужен отдельный бэкенд.
+
+```python
+@shared_task(autoretry_for=(ConnectionError,), retry_backoff=True, max_retries=5)
+def send_receipt(order_id: int) -> None: ...
+```
+
+Правила как в Laravel: передавать id, а не объект, ждать повторного запуска, ставить после `COMMIT`. **Ловушка Celery:** сообщение по умолчанию подтверждается **до** выполнения. Воркер упал — задача пропала. `acks_late=True` подтверждает после, но тогда возможен повтор.
+
+`BackgroundTasks` в FastAPI живёт в том же процессе и пропадёт при перезапуске. Для писем и денег не годится.
 
 ## Проверь себя
 
@@ -87,3 +100,4 @@ def test_stranger_gets_404(api):
 - [Права доступа](https://www.django-rest-framework.org/api-guide/permissions/)
 - [Аутентификация: 401 и 403](https://www.django-rest-framework.org/api-guide/authentication/#unauthorized-and-forbidden-responses)
 - [Django Tasks](https://docs.djangoproject.com/en/stable/topics/tasks/)
+- [Celery: задачи](https://docs.celeryq.dev/en/stable/userguide/tasks.html)

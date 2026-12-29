@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 30,
     'source' => 'https://symfony.com/doc/current/doctrine.html',
+    'lesson' => 'symfony/02-doctrine-messenger#Ошибка закрывает EntityManager',
     'q' => <<<'MD'
 ```php
 final class OrderImporter

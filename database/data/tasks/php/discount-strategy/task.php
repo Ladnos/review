@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 35,
     'source' => 'https://refactoring.guru/ru/design-patterns/strategy',
+    'lesson' => 'patterns/02-behaviour#Strategy',
     'q' => <<<'MD'
 Расчёт скидки разросся до двадцати `if`, и каждую новую акцию страшно добавлять. Перепишите на стратегии.
 

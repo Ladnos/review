@@ -8,6 +8,7 @@ return [
             'level' => 'junior',
             'q' => 'Чем конкурентность (concurrency) отличается от параллелизма (parallelism)?',
             'source' => 'https://go.dev/blog/waza-talk',
+            'lesson' => 'terms/01-execution#Конкурентность и параллелизм',
             'a' => <<<'MD'
 **Конкурентность** — несколько дел в работе одновременно, но не обязательно в один и тот же миг. Один повар режет салат, пока варится суп.
 
@@ -24,6 +25,7 @@ MD,
             'level' => 'junior',
             'q' => 'Что такое latency, throughput и p95?',
             'source' => 'https://developer.mozilla.org/en-US/docs/Glossary/Latency',
+            'lesson' => 'terms/01-execution#Задержка, пропускная способность, p95',
             'a' => <<<'MD'
 - **Latency (задержка)** — сколько занимает один запрос. Например, 120 мс.
 - **Throughput (пропускная способность)** — сколько запросов обрабатывается за секунду.
@@ -38,6 +40,7 @@ MD,
             'level' => 'middle',
             'q' => 'Чем отличаются race condition, deadlock, livelock и starvation?',
             'source' => 'https://www.postgresql.org/docs/current/explicit-locking.html',
+            'lesson' => 'terms/01-execution#Гонка, взаимная блокировка, livelock, голодание',
             'a' => <<<'MD'
 - **Race condition (гонка):** результат зависит от того, кто успел раньше. Двое купили последний билет.
 - **Deadlock (взаимная блокировка):** A ждёт B, B ждёт A, оба стоят навсегда.
@@ -51,6 +54,7 @@ MD,
             'level' => 'junior',
             'q' => 'Что такое идемпотентность, чистая функция и детерминированность?',
             'source' => 'https://developer.mozilla.org/en-US/docs/Glossary/Idempotent',
+            'lesson' => 'terms/01-execution#Идемпотентность, чистота, детерминированность',
             'a' => <<<'MD'
 - **Идемпотентность:** повторить операцию можно сколько угодно раз, состояние после этого такое же, как после одного раза. «Поставить статус “оплачен”» идемпотентно, «добавить 100 рублей» — нет.
 - **Детерминированность:** одинаковый вход всегда даёт одинаковый выход. `rand()` и `now()` её нарушают.
@@ -65,6 +69,7 @@ MD,
             'level' => 'junior',
             'q' => 'Чем отличаются идентификация, аутентификация и авторизация?',
             'source' => 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication',
+            'lesson' => 'terms/02-data-security#Идентификация, аутентификация, авторизация',
             'a' => <<<'MD'
 1. **Идентификация:** «я Денис». Человек назвал себя.
 2. **Аутентификация (authn):** «докажи». Пароль, код, отпечаток.
@@ -79,6 +84,7 @@ MD,
             'level' => 'junior',
             'q' => 'Чем отличаются кодирование, шифрование и хеширование?',
             'source' => 'https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html',
+            'lesson' => 'terms/02-data-security#Кодирование, шифрование, хеширование',
             'a' => <<<'MD'
 | | Обратимо? | Нужен ключ? | Пример |
 | --- | --- | --- | --- |
@@ -102,6 +108,7 @@ MD,
             'level' => 'junior',
             'q' => 'Что такое статическая и динамическая, сильная и слабая типизация?',
             'source' => 'https://www.php.net/manual/en/language.types.type-juggling.php',
+            'lesson' => 'terms/03-code#Типизация: два разных вопроса',
             'a' => <<<'MD'
 Это два разных вопроса.
 
@@ -122,6 +129,7 @@ MD,
             'level' => 'junior',
             'q' => 'Чем фреймворк отличается от библиотеки?',
             'source' => 'https://martinfowler.com/bliki/InversionOfControl.html',
+            'lesson' => 'terms/03-code#Фреймворк и библиотека',
             'a' => <<<'MD'
 **Библиотеку вызываете вы.** Подключили Carbon и сами решаете, когда посчитать дату.
 
@@ -136,6 +144,7 @@ MD,
             'level' => 'junior',
             'q' => 'Расшифруйте: DTO, DAO, ORM, POPO, CRUD, SDK.',
             'source' => 'https://martinfowler.com/eaaCatalog/dataTransferObject.html',
+            'lesson' => 'terms/03-code#Сокращения: DTO, DAO, ORM, POPO, CRUD, SDK',
             'a' => <<<'MD'
 - **DTO** (Data Transfer Object) — объект, который только переносит данные между слоями. Логики нет.
 - **DAO** (Data Access Object) — объект для доступа к таблице: найти, сохранить, удалить.
@@ -151,6 +160,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое технический долг, рефакторинг и легаси?',
             'source' => 'https://martinfowler.com/bliki/TechnicalDebt.html',
+            'lesson' => 'terms/03-code#Технический долг, рефакторинг, легаси',
             'a' => <<<'MD'
 - **Технический долг** — упрощение, за которое потом платят «проценты»: каждое изменение даётся труднее. Осознанный долг берут ради срока и записывают в задачи. Неосознанный просто накапливается.
 - **Рефакторинг** — изменение устройства кода **без изменения поведения**. Исправление ошибки или новая функция — уже не рефакторинг.
@@ -163,6 +173,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое SLI, SLO, SLA и error budget?',
             'source' => 'https://sre.google/sre-book/service-level-objectives/',
+            'lesson' => 'terms/04-production#SLI, SLO, SLA, бюджет ошибок',
             'a' => <<<'MD'
 - **SLI** — что измеряем. Доля успешных запросов.
 - **SLO** — цель для себя. «99,9% запросов успешны за 30 дней».
@@ -182,6 +193,7 @@ MD,
             'level' => 'junior',
             'q' => 'Что значит stateless и stateful?',
             'source' => 'https://12factor.net/processes',
+            'lesson' => 'terms/04-production#Stateless и stateful',
             'a' => <<<'MD'
 **Stateless:** сервер ничего не помнит между запросами. Всё нужное приходит в запросе или лежит в общем хранилище. Любой сервер может ответить любому клиенту.
 
@@ -196,6 +208,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое CAP-теорема и согласованность в конечном счёте (eventual consistency)?',
             'source' => 'https://martin.kleppmann.com/2015/05/11/please-stop-calling-databases-cp-or-ap.html',
+            'lesson' => 'terms/02-data-security#CAP и согласованность в конечном счёте',
             'a' => <<<'MD'
 **CAP:** когда связь между узлами распределённой базы порвалась, приходится выбирать.
 
@@ -213,6 +226,7 @@ MD,
             'level' => 'junior',
             'q' => 'Кеш: что такое hit, miss, TTL, инвалидация, вытеснение и прогрев?',
             'source' => 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching',
+            'lesson' => 'terms/02-data-security#Слова о кеше',
             'a' => <<<'MD'
 - **Hit** — нашли в кеше. **Miss** — не нашли, пошли в базу. Доля попаданий — hit rate.
 - **TTL** — сколько секунд запись живёт.
@@ -228,6 +242,7 @@ MD,
             'level' => 'junior',
             'q' => 'Синхронный, асинхронный, блокирующий, неблокирующий: в чём разница?',
             'source' => 'https://docs.python.org/3/library/asyncio-dev.html',
+            'lesson' => 'terms/01-execution#Синхронно и асинхронно, с блокировкой и без',
             'a' => <<<'MD'
 - **Синхронный** вызов: ждём результат и только потом идём дальше.
 - **Асинхронный:** запустили и продолжили, результат придёт позже (промис, колбэк, сообщение).
@@ -243,6 +258,7 @@ MD,
             'level' => 'junior',
             'q' => 'Чем вебхук отличается от API и от опроса (polling)?',
             'source' => 'https://docs.stripe.com/webhooks',
+            'lesson' => 'terms/04-production#API, опрос, вебхук',
             'a' => <<<'MD'
 - **API:** вы звоните сервису и спрашиваете.
 - **Polling:** вы звоните каждые пять секунд: «Готово? А сейчас?»
@@ -259,6 +275,7 @@ MD,
             'level' => 'middle',
             'q' => 'Чем деплой отличается от релиза? Что такое canary, blue-green и feature flag?',
             'source' => 'https://martinfowler.com/bliki/CanaryRelease.html',
+            'lesson' => 'terms/04-production#Деплой и релиз',
             'a' => <<<'MD'
 **Деплой** — код попал на сервер. **Релиз** — пользователи получили функцию. Это можно разделить.
 
@@ -276,6 +293,7 @@ MD,
             'level' => 'junior',
             'q' => 'Процесс, поток, корутина: чем они отличаются?',
             'source' => 'https://go.dev/doc/faq#goroutines',
+            'lesson' => 'terms/01-execution#Процесс, поток, корутина',
             'a' => <<<'MD'
 | | Память | Кто переключает | Цена |
 | --- | --- | --- | --- |
@@ -294,6 +312,7 @@ MD,
             'level' => 'middle',
             'q' => 'Upstream, downstream, прокси, обратный прокси, балансировщик, API-шлюз: что это?',
             'source' => 'https://www.cloudflare.com/learning/cdn/glossary/reverse-proxy/',
+            'lesson' => 'terms/04-production#Прокси, балансировщик, шлюз',
             'a' => <<<'MD'
 - **Прокси** стоит перед **клиентом** и ходит в интернет от его имени.
 - **Обратный прокси** стоит перед **сервером**: nginx принимает запросы и передаёт PHP-FPM.
@@ -309,6 +328,7 @@ MD,
             'level' => 'junior',
             'q' => 'Что такое семантическое версионирование и что значит ^2.3 и ~2.3 в Composer?',
             'source' => 'https://semver.org/lang/ru/',
+            'lesson' => 'terms/03-code#Версии пакетов',
             'a' => <<<'MD'
 Версия `МАЖОР.МИНОР.ПАТЧ`:
 
@@ -330,6 +350,7 @@ MD,
             'level' => 'middle',
             'q' => 'Доменная модель, единый язык, ограниченный контекст: объясните простыми словами.',
             'source' => 'https://martinfowler.com/bliki/BoundedContext.html',
+            'lesson' => 'terms/03-code#Домен, единый язык, контекст',
             'a' => <<<'MD'
 - **Домен** — область, ради которой пишут программу: доставка, медицина, склад.
 - **Доменная модель** — её правила в коде: «отменить можно только неоплаченный заказ».
@@ -343,6 +364,7 @@ MD,
             'level' => 'junior',
             'q' => 'Что такое сериализация и что при ней может пойти не так?',
             'source' => 'https://developer.mozilla.org/en-US/docs/Glossary/Serialization',
+            'lesson' => 'terms/02-data-security#Сериализация',
             'a' => <<<'MD'
 **Сериализация** — превратить объект в строку или байты, чтобы сохранить или передать. Обратно — десериализация. Форматы: JSON, `serialize()` в PHP, Protobuf.
 
@@ -363,6 +385,7 @@ MD,
             'level' => 'middle',
             'q' => 'Чем отличаются логи, метрики и трейсы?',
             'source' => 'https://opentelemetry.io/docs/concepts/observability-primer/',
+            'lesson' => 'terms/04-production#Метрики, трейсы, логи',
             'a' => <<<'MD'
 - **Метрики** отвечают «есть ли проблема?» Числа во времени: ошибок в минуту, p95, длина очереди. Дёшевы, на них вешают оповещения.
 - **Трейсы** отвечают «где проблема?» Путь одного запроса через сервисы: 20 мс PHP, 15 мс база, 4 секунды внешний API.
@@ -377,6 +400,7 @@ MD,
             'level' => 'junior',
             'q' => 'SSR, CSR, SPA, SSG, гидратация: что это значит?',
             'source' => 'https://developer.mozilla.org/en-US/docs/Glossary/SSR',
+            'lesson' => 'terms/04-production#SPA, CSR, SSR, SSG, гидратация',
             'a' => <<<'MD'
 - **SPA** — одна страница, дальше экраны рисует JavaScript без перезагрузки.
 - **CSR** — страницу целиком рисует браузер. Сервер отдаёт почти пустой HTML.

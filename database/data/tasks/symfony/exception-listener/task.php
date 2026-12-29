@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 35,
     'source' => 'https://symfony.com/doc/current/event_dispatcher.html',
+    'lesson' => 'symfony/01-basics#Путь запроса',
     'q' => <<<'MD'
 API отдаёт ошибки то в HTML, то в JSON. Напишите подписчик `ApiExceptionSubscriber` на событие `kernel.exception` компонента HttpKernel:
 

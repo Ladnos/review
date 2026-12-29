@@ -8,6 +8,7 @@ return [
             'level' => 'middle',
             'q' => 'Опишите жизненный цикл запроса в Laravel.',
             'source' => 'https://laravel.com/docs/13.x/lifecycle',
+            'lesson' => 'laravel/01-request#От запроса до ответа',
             'a' => <<<'MD'
 1. Веб-сервер направляет запрос в `public/index.php`.
 2. Подключается автозагрузка Composer, создаётся приложение из `bootstrap/app.php` (контейнер).
@@ -23,6 +24,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое Service Container? Чем bind отличается от singleton и scoped?',
             'source' => 'https://laravel.com/docs/13.x/container',
+            'lesson' => 'laravel/01-request#Контейнер',
             'a' => <<<'MD'
 Service Container — IoC-контейнер Laravel: хранит правила создания объектов и автоматически внедряет зависимости (autowiring через Reflection по type hints).
 
@@ -44,6 +46,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое Service Provider? Чем register() отличается от boot()?',
             'source' => 'https://laravel.com/docs/13.x/providers',
+            'lesson' => 'laravel/01-request#Service provider: register и boot',
             'a' => <<<'MD'
 Service Provider — центральное место настройки приложения: регистрация привязок в контейнере, событий, маршрутов, макросов, политик и т.д. Список провайдеров — в `bootstrap/providers.php`.
 
@@ -57,6 +60,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как работают фасады? Чем фасад отличается от хелпера и DI?',
             'source' => 'https://laravel.com/docs/13.x/facades',
+            'lesson' => 'laravel/01-request#Контейнер',
             'a' => <<<'MD'
 Фасад — класс со статическим интерфейсом к объекту из контейнера. `Cache::get('key')`:
 1. срабатывает `__callStatic` базового `Facade`;
@@ -73,6 +77,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое middleware и как их зарегистрировать в Laravel 11+?',
             'source' => 'https://laravel.com/docs/13.x/middleware',
+            'lesson' => 'laravel/01-request#Middleware',
             'a' => <<<'MD'
 Middleware — фильтр, через который проходит HTTP-запрос до контроллера и ответ после. Используются для аутентификации, CSRF, CORS, rate limiting, локализации, логирования.
 
@@ -93,6 +98,7 @@ MD,
             'level' => 'junior',
             'q' => 'Что такое миграции и сидеры? Как откатить миграцию?',
             'source' => 'https://laravel.com/docs/13.x/migrations',
+            'lesson' => 'laravel/06-everyday#Миграции и сидеры',
             'a' => <<<'MD'
 **Миграции** — версионирование схемы БД кодом. Каждая миграция имеет `up()` и `down()`. Laravel хранит выполненные миграции в таблице `migrations` с номером batch.
 
@@ -111,6 +117,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое проблема N+1 и как её решать в Eloquent?',
             'source' => 'https://laravel.com/docs/13.x/eloquent-relationships#eager-loading',
+            'lesson' => 'laravel/02-eloquent#N+1',
             'a' => <<<'MD'
 N+1 — когда получаем N записей одним запросом, а затем для каждой делаем ещё по запросу за связью:
 
@@ -138,6 +145,7 @@ MD,
             'level' => 'middle',
             'q' => 'Какие виды связей есть в Eloquent?',
             'source' => 'https://laravel.com/docs/13.x/eloquent-relationships',
+            'lesson' => 'laravel/06-everyday#Связи Eloquent',
             'a' => <<<'MD'
 - `hasOne` / `belongsTo` — один к одному (у `belongsTo` внешний ключ в текущей таблице).
 - `hasMany` / `belongsTo` — один ко многим.
@@ -153,6 +161,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое $fillable и $guarded? Что такое Mass Assignment?',
             'source' => 'https://laravel.com/docs/13.x/eloquent#mass-assignment',
+            'lesson' => 'laravel/02-eloquent#Массовое присваивание',
             'a' => <<<'MD'
 **Mass assignment** — заполнение модели массивом: `User::create($request->all())`. Уязвимость: пользователь может передать лишнее поле, например `is_admin=1`.
 
@@ -168,6 +177,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое Accessors, Mutators и Casts?',
             'source' => 'https://laravel.com/docs/13.x/eloquent-mutators',
+            'lesson' => 'laravel/06-everyday#Accessors, mutators и casts',
             'a' => <<<'MD'
 **Accessor/Mutator** — преобразование атрибута при чтении/записи. Современный синтаксис:
 
@@ -204,6 +214,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое Query Scopes? Глобальные и локальные.',
             'source' => 'https://laravel.com/docs/13.x/eloquent#query-scopes',
+            'lesson' => 'laravel/06-everyday#Scopes',
             'a' => <<<'MD'
 **Локальный scope** — переиспользуемое условие запроса:
 
@@ -229,6 +240,7 @@ MD,
             'level' => 'junior',
             'q' => 'Что такое Soft Deletes?',
             'source' => 'https://laravel.com/docs/13.x/eloquent#soft-deleting',
+            'lesson' => 'laravel/06-everyday#Soft Deletes',
             'a' => <<<'MD'
 Мягкое удаление: вместо `DELETE` запись помечается датой в колонке `deleted_at`.
 
@@ -249,6 +261,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как работает валидация в Laravel? Что такое Form Request?',
             'source' => 'https://laravel.com/docs/13.x/validation',
+            'lesson' => 'laravel/04-api#Проверка данных',
             'a' => <<<'MD'
 Простая валидация в контроллере:
 
@@ -275,6 +288,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как работают очереди (Queues) в Laravel?',
             'source' => 'https://laravel.com/docs/13.x/queues',
+            'lesson' => 'laravel/03-queues-tests#Очередь',
             'a' => <<<'MD'
 Очереди выносят долгие задачи (письма, обработка файлов, запросы к API) из HTTP-запроса в фоновые воркеры.
 
@@ -303,6 +317,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как работают события и слушатели? Когда использовать их вместо прямого вызова?',
             'source' => 'https://laravel.com/docs/13.x/events',
+            'lesson' => 'laravel/06-everyday#События и слушатели',
             'a' => <<<'MD'
 Событие — объект с данными о случившемся (`OrderShipped`). Слушатели реагируют на него. В Laravel 11+ слушатели обнаруживаются автоматически по type hint метода `handle(OrderShipped $event)`.
 
@@ -325,6 +340,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое Gates и Policies?',
             'source' => 'https://laravel.com/docs/13.x/authorization',
+            'lesson' => 'laravel/01-request#Права',
             'a' => <<<'MD'
 Механизмы **авторизации** (что пользователь может делать, в отличие от аутентификации — кто он).
 
@@ -350,6 +366,7 @@ MD,
             'level' => 'middle',
             'q' => 'Чем Sanctum отличается от Passport?',
             'source' => 'https://laravel.com/docs/13.x/sanctum',
+            'lesson' => 'laravel/04-api#Вход: Sanctum или Passport',
             'a' => <<<'MD'
 **Sanctum** — лёгкая аутентификация:
 - **SPA-аутентификация** через cookie-сессию (для своего фронтенда на том же домене/поддомене), с CSRF-защитой;
@@ -365,6 +382,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как работает кеширование в Laravel?',
             'source' => 'https://laravel.com/docs/13.x/cache',
+            'lesson' => 'laravel/05-performance#Кеш',
             'a' => <<<'MD'
 ```php
 Cache::put('key', $value, now()->addMinutes(10));
@@ -387,6 +405,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как работают транзакции в Laravel?',
             'source' => 'https://laravel.com/docs/13.x/database#database-transactions',
+            'lesson' => 'laravel/02-eloquent#Транзакции',
             'a' => <<<'MD'
 ```php
 DB::transaction(function () use ($order) {
@@ -408,6 +427,7 @@ MD,
             'level' => 'junior',
             'q' => 'Что такое Route Model Binding?',
             'source' => 'https://laravel.com/docs/13.x/routing#route-model-binding',
+            'lesson' => 'laravel/04-api#Привязка моделей к маршруту',
             'a' => <<<'MD'
 Автоматическая подстановка модели по параметру маршрута.
 
@@ -428,6 +448,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое API Resources?',
             'source' => 'https://laravel.com/docs/13.x/eloquent-resources',
+            'lesson' => 'laravel/04-api#Ответ через Resource',
             'a' => <<<'MD'
 Слой трансформации моделей в JSON. Отделяет структуру API от структуры БД.
 
@@ -453,6 +474,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое Task Scheduling?',
             'source' => 'https://laravel.com/docs/13.x/scheduling',
+            'lesson' => 'laravel/06-everyday#Расписание',
             'a' => <<<'MD'
 Планировщик позволяет описывать cron-задачи кодом (в `routes/console.php` или `bootstrap/app.php`), а в crontab сервера нужна одна строка:
 
@@ -473,6 +495,7 @@ MD,
             'level' => 'senior',
             'q' => 'Что такое Laravel Octane и какие у него подводные камни?',
             'source' => 'https://laravel.com/docs/13.x/octane',
+            'lesson' => 'laravel/05-performance#Octane и состояние между запросами',
             'a' => <<<'MD'
 Octane запускает приложение на долгоживущих серверах (**FrankenPHP, Swoole, RoadRunner**): фреймворк загружается **один раз**, потом обслуживает тысячи запросов. Это убирает накладные расходы на бутстрап и сильно поднимает RPS.
 
@@ -489,6 +512,7 @@ MD,
             'level' => 'senior',
             'q' => 'Как организовать бизнес-логику в большом Laravel-приложении?',
             'source' => 'https://laravel.com/docs/13.x/structure',
+            'lesson' => 'laravel/01-request#Тонкий контроллер',
             'a' => <<<'MD'
 Контроллеры и модели должны оставаться тонкими. Распространённые подходы:
 
@@ -508,6 +532,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое Collections и чем LazyCollection отличается от обычной?',
             'source' => 'https://laravel.com/docs/13.x/collections#lazy-collections',
+            'lesson' => 'laravel/02-eloquent#Много данных',
             'a' => <<<'MD'
 `Illuminate\Support\Collection` — обёртка над массивом с цепочкой методов: `map`, `filter`, `reduce`, `groupBy`, `keyBy`, `pluck`, `sortBy`, `chunk`, `partition`, `sum`, `each`... Eloquent возвращает `Eloquent\Collection` с доп. методами (`load`, `modelKeys`, `find`).
 
@@ -528,6 +553,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как тестировать в Laravel? Pest vs PHPUnit, фейки.',
             'source' => 'https://laravel.com/docs/13.x/testing',
+            'lesson' => 'laravel/03-queues-tests#Тесты',
             'a' => <<<'MD'
 Laravel поддерживает **PHPUnit** и **Pest** (Pest — надстройка над PHPUnit с функциональным синтаксисом; фреймворк тестов выбирают при создании проекта).
 

@@ -6,6 +6,7 @@ return [
     'type' => 'design',
     'minutes' => 40,
     'source' => 'https://agents.md/',
+    'lesson' => 'ai-agents/02-workflow#AGENTS.md',
     'q' => <<<'MD'
 Возьмите любой свой проект (подойдёт этот тренажёр или проект недели) и напишите для него `AGENTS.md` не длиннее 40 строк.
 

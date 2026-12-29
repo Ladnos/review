@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 30,
     'source' => 'https://docs.python.org/3/library/functools.html#functools.wraps',
+    'lesson' => 'python/03-functions#Декоратор',
     'q' => <<<'MD'
 Напишите декоратор с параметрами:
 

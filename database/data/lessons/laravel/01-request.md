@@ -25,6 +25,42 @@ $this->app->scoped(CurrentTenant::class);                       // один на
 
 **Фасад** — короткая запись `app('cache')->get(...)`. Это не статический класс, поэтому его можно подменить: `Cache::shouldReceive(...)`, `Http::fake()`.
 
+Чем отличаются способы регистрации: `bind` создаёт новый объект каждый раз, `singleton` держит один на всё время жизни процесса, `scoped` — один на запрос или задачу, `instance` кладёт готовый объект. Если двум классам нужны разные реализации одного интерфейса, поможет `when(A::class)->needs(Storage::class)->give(...)`.
+
+**Как фасад находит объект.** `Cache::get('key')` попадает в `__callStatic` базового класса `Facade`. Тот спрашивает у `getFacadeAccessor()` имя сервиса, достаёт объект из контейнера и вызывает у него `get`. Хелперы `cache()` и `app()` делают то же самое. Разница с внедрением через конструктор одна: там зависимость видно. Поэтому в контроллере фасад удобен, а в сервисе с бизнес-логикой лучше конструктор.
+
+## Service provider: register и boot
+
+Провайдер — место, где приложение настраивают при запуске. Список лежит в `bootstrap/providers.php`.
+
+- `register()` только **объясняет контейнеру, как создавать** объекты. Другими сервисами пользоваться рано: их провайдер мог ещё не отработать.
+- `boot()` идёт, когда зарегистрированы **все**. Здесь настраивают: `Gate::define`, `RateLimiter::for`, `Model::preventLazyLoading()`.
+
+Проверьте себя на примере: `Gate::define` в `register()` может упасть, а `singleton` в `boot()` сработает, но провайдер, который попросил сервис раньше, его не найдёт.
+
+Провайдер с редко нужным сервисом делают отложенным (`DeferrableProvider`): он загрузится, только когда сервис попросят.
+
+## Middleware
+
+Middleware — слой вокруг контроллера. Он видит запрос по дороге туда и ответ по дороге обратно.
+
+```php
+public function handle(Request $request, Closure $next, string $role): Response
+{
+    if ($request->user()?->role !== $role) {
+        abort(403);                      // до контроллера не дойдёт
+    }
+    $response = $next($request);
+    $response->headers->set('X-Role', $role); // на обратном пути
+
+    return $response;
+}
+```
+
+С Laravel 11 файла `Http/Kernel.php` нет, всё подключают в `bootstrap/app.php` внутри `withMiddleware`: `append` — для всех запросов, `web(append: [...])` — для группы, `alias` — короткое имя. На маршруте: `->middleware(['auth', 'role:editor'])`, часть после двоеточия придёт третьим аргументом.
+
+Метод `terminate()` выполняется после отправки ответа: туда кладут запись в журнал, чтобы клиент её не ждал.
+
 ## Тонкий контроллер
 
 ```php
@@ -42,9 +78,24 @@ public function store(StoreOrderRequest $request, CreateOrder $createOrder): Ord
 
 Репозиторий поверх Eloquent нужен редко: он обычно повторяет методы модели и ничего не добавляет.
 
+**Куда класть логику, когда проект вырос:**
+
+- одно действие — один класс (`CreateOrder`): его зовут контроллер, команда и задача очереди;
+- родственные операции — сервис (`PaymentService`);
+- данные между слоями — DTO вместо массива;
+- сложная выборка — scope или класс-запрос;
+- побочные дела — события;
+- много разделов — папки по смыслу (`Billing`, `Orders`), а не `Services` и `Helpers` на весь проект.
+
+Важнее не выбор, а единообразие. И не тяните это в простой справочник.
+
 ## Права
 
 `Gate` — простое правило, **Policy** — правила для модели. Проверка: `Gate::authorize('update', $post)` или `$request->user()->can(...)`. Самая частая дыра — забытая проверка владельца: `/orders/124` открывает чужой заказ (IDOR).
+
+`Gate` подходит для действий без модели: `Gate::define('view-admin', ...)`. Policy находится сама по имени: для `Post` это `PostPolicy`. Проверить можно в контроллере, на маршруте (`->can('update', 'post')`), в шаблоне (`@can`) и у пользователя (`$user->can(...)`). Метод `before()` разрешает суперадмину всё. `Response::denyAsNotFound()` отвечает `404` вместо `403`, чтобы не выдавать, что запись есть.
+
+Не путайте: **аутентификация** — кто вы, **авторизация** — что вам можно. Gate и Policy только про второе.
 
 ## Проверь себя
 
@@ -57,3 +108,6 @@ public function store(StoreOrderRequest $request, CreateOrder $createOrder): Ord
 - [Жизненный цикл](https://laravel.com/docs/13.x/lifecycle)
 - [Контейнер](https://laravel.com/docs/13.x/container)
 - [Авторизация](https://laravel.com/docs/13.x/authorization)
+- [Service providers](https://laravel.com/docs/13.x/providers)
+- [Middleware](https://laravel.com/docs/13.x/middleware)
+- [Фасады](https://laravel.com/docs/13.x/facades)

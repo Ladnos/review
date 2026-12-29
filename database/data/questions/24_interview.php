@@ -8,6 +8,7 @@ return [
             'level' => 'middle',
             'q' => 'Расскажите о себе.',
             'source' => 'https://www.techinterviewhandbook.org/self-introduction/',
+            'lesson' => 'interview/01-conversation#Рассказ о себе',
             'a' => <<<'MD'
 Полторы-две минуты, три части:
 
@@ -24,6 +25,7 @@ MD,
             'level' => 'middle',
             'q' => 'Расскажите о самой сложной задаче или ошибке, которую вы нашли.',
             'source' => 'https://www.techinterviewhandbook.org/behavioral-interview/',
+            'lesson' => 'interview/01-conversation#Истории по схеме STAR',
             'a' => <<<'MD'
 Готовьте историю заранее по схеме **STAR**: ситуация, задача, действия, результат.
 
@@ -43,6 +45,7 @@ MD,
             'level' => 'middle',
             'q' => 'Расскажите о своей ошибке на работе. Что вы сделали?',
             'source' => 'https://sre.google/sre-book/postmortem-culture/',
+            'lesson' => 'interview/01-conversation#Рассказ о своей ошибке',
             'a' => <<<'MD'
 Проверяют не безгрешность, а честность и выводы.
 
@@ -61,6 +64,7 @@ MD,
             'level' => 'middle',
             'q' => 'Коллега на код-ревью требует изменений, с которыми вы не согласны. Ваши действия?',
             'source' => 'https://google.github.io/eng-practices/review/developer/handling-comments.html',
+            'lesson' => 'interview/01-conversation#Разногласия на ревью',
             'a' => <<<'MD'
 1. **Понять.** Спросить, какую проблему он видит. Часто за «сделай иначе» стоит случай, о котором вы не знали.
 2. **Обсуждать последствия, а не вкус.** «При таком варианте второй запрос спишет деньги ещё раз» — аргумент. «Мне так привычнее» — нет.
@@ -77,6 +81,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как вы оцениваете сроки? Что делаете, если не успеваете?',
             'source' => 'https://martinfowler.com/bliki/PurposeOfEstimation.html',
+            'lesson' => 'interview/01-conversation#Сроки',
             'a' => <<<'MD'
 **Оценка:**
 - разбить на части не больше дня. Не разбивается — значит, непонятно, что делать;
@@ -96,6 +101,7 @@ MD,
             'level' => 'junior',
             'q' => 'Чего вы не знаете? Какие у вас слабые стороны?',
             'source' => 'https://www.techinterviewhandbook.org/behavioral-interview-questions/',
+            'lesson' => 'interview/01-conversation#Слабые стороны и «я не знаю»',
             'a' => <<<'MD'
 Назовите настоящую, но не критичную для вакансии, и что вы с ней делаете.
 
@@ -115,6 +121,7 @@ MD,
             'level' => 'middle',
             'q' => 'Почему ищете новую работу?',
             'source' => 'https://www.techinterviewhandbook.org/behavioral-interview-questions/',
+            'lesson' => 'interview/01-conversation#Почему уходите и сколько хотите',
             'a' => <<<'MD'
 Говорите о том, **к чему** идёте, а не от чего бежите. Коротко и правдиво.
 
@@ -133,6 +140,7 @@ MD,
             'level' => 'junior',
             'q' => 'Какие вопросы задать работодателю в конце?',
             'source' => 'https://www.techinterviewhandbook.org/final-questions/',
+            'lesson' => 'interview/01-conversation#Ваши вопросы работодателю',
             'a' => <<<'MD'
 Два-три по делу. «Вопросов нет» звучит как «мне всё равно».
 
@@ -156,6 +164,7 @@ MD,
             'level' => 'middle',
             'q' => 'На лайвкодинге я волнуюсь и теряюсь. Как действовать?',
             'source' => 'https://www.techinterviewhandbook.org/coding-interview-cheatsheet/',
+            'lesson' => 'interview/01-conversation#Лайвкодинг без паники',
             'a' => <<<'MD'
 **Порядок, который спасает:**
 1. **Повторить задачу своими словами** и задать два вопроса: какие данные на входе, что с пустыми.

@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 40,
     'source' => 'https://www.php.net/manual/en/pdo.prepared-statements.php',
+    'lesson' => 'security/01-attacks#SQL-инъекция',
     'q' => <<<'MD'
 Сделайте маленький неизменяемый построитель `SELECT`:
 

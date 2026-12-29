@@ -5,6 +5,7 @@ return [
     'level' => 'junior',
     'minutes' => 15,
     'source' => 'https://docs.python.org/3/reference/expressions.html#yield-expressions',
+    'lesson' => 'python/04-iterators#Генератор',
     'q' => <<<'MD'
 Напишите генератор `flatten(items)`, который разворачивает списки и кортежи любой вложенности. Строки разворачивать на буквы не нужно.
 

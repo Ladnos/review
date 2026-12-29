@@ -5,6 +5,7 @@ return [
     'level' => 'junior',
     'minutes' => 20,
     'source' => 'https://pkg.go.dev/strings#Builder',
+    'lesson' => 'go/02-slices-maps#Срез — это окно в массив',
     'origin' => ['Хабр: задачи с реальных собеседований (VK)', 'https://habr.com/ru/articles/995600/'],
     'q' => <<<'MD'
 Дан неотсортированный срез целых чисел, возможны повторы. Верните строку, где подряд идущие числа свёрнуты в диапазоны.

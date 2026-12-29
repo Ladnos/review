@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 35,
     'source' => 'https://pkg.go.dev/net/http#Client',
+    'lesson' => 'go/05-goroutines#Канал',
     'origin' => ['Хабр: пул задач МТС для собеседований по Go', 'https://habr.com/ru/companies/ru_mts/articles/909158/'],
     'q' => <<<'MD'
 Напишите функцию, которая проверяет доступность сайтов:

@@ -8,6 +8,7 @@ return [
             'level' => 'middle',
             'q' => 'Какие паттерны проектирования используются в Laravel?',
             'source' => 'https://laravel.com/docs/13.x/container',
+            'lesson' => 'patterns/03-in-practice#Где паттерны прячутся в Laravel',
             'a' => <<<'MD'
 - **Service Container / Dependency Injection** — `app()`, автосвязывание.
 - **Facade** (в Laravel это скорее статический прокси к сервису из контейнера).
@@ -27,6 +28,7 @@ MD,
             'level' => 'middle',
             'q' => 'Объясните паттерн Strategy. Пример на PHP.',
             'source' => 'https://refactoring.guru/design-patterns/strategy',
+            'lesson' => 'patterns/02-behaviour#Strategy',
             'a' => <<<'MD'
 Strategy — семейство взаимозаменяемых алгоритмов за общим интерфейсом. Клиент выбирает алгоритм, не меняя свой код. Избавляет от длинных `switch`/`if`.
 
@@ -52,6 +54,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое паттерн Repository? Нужен ли он с Eloquent?',
             'source' => 'https://martinfowler.com/eaaCatalog/repository.html',
+            'lesson' => 'patterns/03-in-practice#Repository и споры вокруг него',
             'a' => <<<'MD'
 Repository — абстракция над хранилищем, которая выглядит как коллекция доменных объектов: `$users->findByEmail()`, `$users->save($user)`. Бизнес-логика не знает, откуда данные (БД, API, кеш).
 
@@ -66,6 +69,7 @@ MD,
             'level' => 'junior',
             'q' => 'Что такое Singleton и почему его называют антипаттерном?',
             'source' => 'https://refactoring.guru/design-patterns/singleton',
+            'lesson' => 'patterns/01-create-connect#Singleton',
             'a' => <<<'MD'
 Singleton гарантирует один экземпляр класса и глобальную точку доступа:
 
@@ -91,6 +95,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое Decorator и чем он отличается от Proxy и Adapter?',
             'source' => 'https://refactoring.guru/design-patterns/decorator',
+            'lesson' => 'patterns/01-create-connect#Adapter, Decorator, Proxy, Facade',
             'a' => <<<'MD'
 Все три оборачивают объект, но с разной целью:
 
@@ -114,6 +119,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое Observer? Как он реализован в Laravel?',
             'source' => 'https://laravel.com/docs/13.x/events',
+            'lesson' => 'patterns/02-behaviour#Observer',
             'a' => <<<'MD'
 Observer — объект-субъект оповещает подписчиков о событиях, не зная о них ничего конкретного. Снижает связанность.
 
@@ -128,6 +134,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое Chain of Responsibility и Pipeline?',
             'source' => 'https://laravel.com/docs/13.x/helpers#pipeline',
+            'lesson' => 'patterns/02-behaviour#Chain of Responsibility и Pipeline',
             'a' => <<<'MD'
 **Chain of Responsibility** — запрос проходит по цепочке обработчиков, каждый решает: обработать, передать дальше или прервать.
 
@@ -157,6 +164,7 @@ MD,
             'level' => 'middle',
             'q' => 'Active Record vs Data Mapper: в чём разница?',
             'source' => 'https://martinfowler.com/eaaCatalog/dataMapper.html',
+            'lesson' => 'patterns/03-in-practice#Active Record или Data Mapper',
             'a' => <<<'MD'
 **Active Record** (Eloquent, Rails): объект = строка таблицы, сам умеет сохраняться (`$user->save()`). Просто и быстро в разработке, но доменная модель связана с БД, сложно тестировать без базы, модели разбухают.
 
@@ -169,6 +177,7 @@ MD,
             'level' => 'junior',
             'q' => 'Что такое Factory Method и Abstract Factory?',
             'source' => 'https://refactoring.guru/design-patterns/factory-method',
+            'lesson' => 'patterns/01-create-connect#Фабрики: простая, Factory Method, Abstract Factory',
             'a' => <<<'MD'
 Это три разных понятия, и на собеседовании их часто просят различить.
 
@@ -211,6 +220,7 @@ MD,
             'level' => 'junior',
             'q' => 'На какие группы делят паттерны GoF? Назовите по два примера из жизни.',
             'source' => 'https://refactoring.guru/ru/design-patterns/catalog',
+            'lesson' => 'patterns/01-create-connect#Зачем паттерны и какие они бывают',
             'a' => <<<'MD'
 - **Порождающие** — как создавать объекты. Factory Method (`HasFactory` в Laravel), Builder (построитель запросов), Singleton.
 - **Структурные** — как соединять. Adapter (обёртка над чужим SDK), Decorator (кеш поверх репозитория), Facade, Composite, Proxy.
@@ -225,6 +235,7 @@ MD,
             'level' => 'middle',
             'q' => 'Чем State отличается от Strategy?',
             'source' => 'https://refactoring.guru/ru/design-patterns/state',
+            'lesson' => 'patterns/02-behaviour#State',
             'a' => <<<'MD'
 По устройству почти одинаковы: объект передаёт работу другому объекту. Разница в смысле.
 
@@ -240,6 +251,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое паттерн Command? Где он есть в Laravel?',
             'source' => 'https://refactoring.guru/ru/design-patterns/command',
+            'lesson' => 'patterns/02-behaviour#Command',
             'a' => <<<'MD'
 Действие превращают в объект: что сделать и с какими данными. Раз это объект, его можно отложить, поставить в очередь, записать в журнал, повторить или отменить.
 
@@ -256,6 +268,7 @@ MD,
             'level' => 'middle',
             'q' => 'Чем отличаются Adapter и Facade? Зачем оборачивать чужой SDK?',
             'source' => 'https://refactoring.guru/ru/design-patterns/adapter',
+            'lesson' => 'patterns/01-create-connect#Adapter, Decorator, Proxy, Facade',
             'a' => <<<'MD'
 - **Adapter** подгоняет чужой интерфейс под **тот, который нужен нам**.
 - **Facade** даёт простой вход в сложную подсистему. Интерфейс придумываем сами.
@@ -275,6 +288,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое Builder и чем он отличается от Factory?',
             'source' => 'https://refactoring.guru/ru/design-patterns/builder',
+            'lesson' => 'patterns/01-create-connect#Builder',
             'a' => <<<'MD'
 - **Factory** выдаёт готовый объект за один вызов и решает, **какой** класс создать.
 - **Builder** собирает сложный объект **по шагам**.
@@ -290,6 +304,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое Composite? Приведите пример из бэкенда.',
             'source' => 'https://refactoring.guru/ru/design-patterns/composite',
+            'lesson' => 'patterns/01-create-connect#Composite',
             'a' => <<<'MD'
 Одиночный объект и группа отвечают на один интерфейс, поэтому код не различает их.
 
@@ -341,6 +356,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое Template Method? Чем заменить его, если не хочется наследования?',
             'source' => 'https://refactoring.guru/ru/design-patterns/template-method',
+            'lesson' => 'patterns/02-behaviour#Template Method',
             'a' => <<<'MD'
 Родитель задаёт порядок шагов, наследники заполняют отдельные шаги.
 
@@ -355,6 +371,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое паттерн Specification?',
             'source' => 'https://martinfowler.com/apsupp/spec.pdf',
+            'lesson' => 'patterns/02-behaviour#Specification',
             'a' => <<<'MD'
 Бизнес-правило «подходит или нет» превращают в объект, который можно соединять с другими: «активный **и** (крупный **или** давний) клиент».
 
@@ -369,6 +386,7 @@ MD,
             'level' => 'senior',
             'q' => 'Когда паттерн вредит? Приведите пример, где вы бы его убрали.',
             'source' => 'https://refactoring.guru/ru/design-patterns/criticism',
+            'lesson' => 'patterns/03-in-practice#Когда паттерн вредит',
             'a' => <<<'MD'
 Паттерн вредит, когда решает проблему, которой нет.
 

@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 45,
     'source' => 'https://www.php.net/manual/en/book.reflection.php',
+    'lesson' => 'oop/02-solid-dependencies#DIP, DI, IoC и контейнер',
     'q' => <<<'MD'
 Реализуйте контейнер:
 

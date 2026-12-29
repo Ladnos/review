@@ -5,6 +5,7 @@ return [
     'level' => 'junior',
     'minutes' => 15,
     'source' => 'https://docs.python.org/3/library/functions.html#divmod',
+    'lesson' => 'python/01-start#Числа, строки, срезы',
     'origin' => ['Tproger: задания с собеседования на Middle backend (Python)', 'https://tproger.ru/articles/zadanija-s-sobesedovanija-na-poziciju-middle-backend-razrabotchika-s-primerami-na-python/'],
     'q' => <<<'MD'
 Напишите `clock_angle(hours, minutes)`: меньший угол в градусах между часовой и минутной стрелками. Часы могут прийти в формате 0–23. При неверном времени бросьте `ValueError`.

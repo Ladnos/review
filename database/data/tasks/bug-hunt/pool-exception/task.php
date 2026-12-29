@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 7,
     'source' => 'https://laravel.com/docs/13.x/http-client#concurrent-requests',
+    'lesson' => 'laravel/03-queues-tests#Внешний сервис',
     'q' => <<<'MD'
 После прошлого инцидента запросы сделали параллельными и с таймаутом. Сервис риска перестал отвечать, и страница всё равно отдаёт `500`.
 

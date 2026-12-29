@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 7,
     'source' => 'https://laravel.com/docs/13.x/queries#chunking-results',
+    'lesson' => 'laravel/02-eloquent#Много данных',
     'q' => <<<'MD'
 Ночная команда отправляет письма всем, кто их ещё не получил. Ошибок нет, но каждую ночь уходит только часть писем.
 

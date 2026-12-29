@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 40,
     'source' => 'https://www.php.net/manual/en/function.preg-match.php',
+    'lesson' => 'php/02-runtime#Путь запроса',
     'q' => <<<'MD'
 Напишите маршрутизатор для своего мини-фреймворка:
 

@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 25,
     'source' => 'https://laravel.com/docs/13.x/cache',
+    'lesson' => 'bug-hunt/01-method#Что искать в Laravel',
     'origin' => ['По мотивам твоего прошлого собеса', ''],
     'q' => <<<'MD'
 Страница профиля курьера показывает имя, статистику и последние доставки. Данные:

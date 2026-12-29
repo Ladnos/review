@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 20,
     'source' => 'https://www.postgresql.org/docs/current/functions-window.html',
+    'lesson' => 'db/02-windows-cte#Три ранга',
     'origin' => ['thecode.media: задачи по SQL для собеседования', 'https://thecode.media/zadachi-po-sql-dlya-sobesedovaniya/'],
     'q' => <<<'MD'
 Для **каждого** отдела выведите `department` и `second_salary` — вторую по величине различную зарплату. Если такой нет или в отделе никого нет — `NULL`. Сортировка по `departments.id`.

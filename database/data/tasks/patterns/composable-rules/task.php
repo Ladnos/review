@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 30,
     'source' => 'https://refactoring.guru/ru/design-patterns/composite',
+    'lesson' => 'patterns/02-behaviour#Specification',
     'q' => <<<'MD'
 Маркетинг каждую неделю придумывает условие: «новый клиент **и** заказ от 3000», «день рождения **или** VIP, **но не** оптовик». Сейчас это один `if` на 40 строк.
 

@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 7,
     'source' => 'https://laravel.com/docs/13.x/database#database-transactions',
+    'lesson' => 'laravel/02-eloquent#Транзакции',
     'q' => <<<'MD'
 Заказ и списание со склада обёрнуты в транзакцию. В базе всё равно находят заказы, под которые товар не списан.
 

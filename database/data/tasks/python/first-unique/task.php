@@ -5,6 +5,7 @@ return [
     'level' => 'junior',
     'minutes' => 10,
     'source' => 'https://docs.python.org/3/library/collections.html#collections.Counter',
+    'lesson' => 'python/02-collections#collections',
     'q' => <<<'MD'
 Напишите функцию `first_unique(text)`, которая возвращает первый символ строки, встречающийся в ней ровно один раз. Если такого нет — `None`.
 

@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 40,
     'source' => 'https://docs.python.org/3/library/itertools.html#itertools.batched',
+    'lesson' => 'python/04-iterators#Генератор',
     'origin' => ['Tproger: задания с собеседования на Middle backend (Python)', 'https://tproger.ru/articles/zadanija-s-sobesedovanija-na-poziciju-middle-backend-razrabotchika-s-primerami-na-python/'],
     'q' => <<<'MD'
 Внешний API отдаёт больше 100 000 объектов `{"id": 1, "name": "..."}`. Их нужно синхронизировать с нашей таблицей: новых добавить, изменившихся обновить, пропавших пометить удалёнными.

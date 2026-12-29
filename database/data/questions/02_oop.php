@@ -8,6 +8,7 @@ return [
             'level' => 'junior',
             'q' => 'Назовите принципы ООП и объясните каждый.',
             'source' => 'https://www.php.net/manual/en/language.oop5.php',
+            'lesson' => 'oop/01-basics#Зачем нужны четыре принципа',
             'a' => <<<'MD'
 - **Инкапсуляция** — объект скрывает внутреннее состояние и даёт работать с ним только через методы. Инварианты защищены (нельзя поставить заказу отрицательную сумму в обход метода).
 - **Наследование** — класс-потомок получает поведение родителя и может его расширить или переопределить.
@@ -19,6 +20,7 @@ MD,
             'level' => 'junior',
             'q' => 'Чем интерфейс отличается от абстрактного класса?',
             'source' => 'https://www.php.net/manual/en/language.oop5.interfaces.php',
+            'lesson' => 'oop/01-basics#Интерфейс или абстрактный класс',
             'a' => <<<'MD'
 | | Интерфейс | Абстрактный класс |
 |---|---|---|
@@ -36,6 +38,7 @@ MD,
             'level' => 'junior',
             'q' => 'Что такое модификаторы доступа public, protected, private?',
             'source' => 'https://www.php.net/manual/en/language.oop5.visibility.php',
+            'lesson' => 'oop/01-basics#public, protected, private',
             'a' => <<<'MD'
 - `public` — доступно отовсюду.
 - `protected` — внутри класса и его наследников.
@@ -48,6 +51,7 @@ MD,
             'level' => 'middle',
             'q' => 'Расскажите про SOLID с примерами.',
             'source' => 'https://en.wikipedia.org/wiki/SOLID',
+            'lesson' => 'oop/02-solid-dependencies#SOLID: какую боль лечит каждая буква',
             'a' => <<<'MD'
 **S — Single Responsibility.** У класса одна причина для изменения. Контроллер не должен сам считать скидку, отправлять email и писать в лог: это разные сервисы.
 
@@ -64,6 +68,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое композиция и почему её часто предпочитают наследованию?',
             'source' => 'https://en.wikipedia.org/wiki/Composition_over_inheritance',
+            'lesson' => 'oop/01-basics#Наследование или композиция',
             'a' => <<<'MD'
 **Наследование** — отношение «является» (is-a), **композиция** — «содержит» (has-a): объект получает другие объекты и делегирует им работу.
 
@@ -89,6 +94,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое DRY, KISS, YAGNI?',
             'source' => 'https://martinfowler.com/bliki/Yagni.html',
+            'lesson' => 'oop/02-solid-dependencies#DRY, KISS, YAGNI',
             'a' => <<<'MD'
 - **DRY (Don't Repeat Yourself)** — каждое знание в системе должно иметь одно представление. Речь о дублировании **знания/правила**, а не любого похожего кода: два одинаковых на вид куска с разными причинами изменения лучше не объединять.
 - **KISS (Keep It Simple, Stupid)** — выбирать самое простое решение, которое работает.
@@ -101,6 +107,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое Dependency Injection и чем он отличается от Service Locator?',
             'source' => 'https://martinfowler.com/articles/injection.html',
+            'lesson' => 'oop/02-solid-dependencies#DI против Service Locator',
             'a' => <<<'MD'
 **Dependency Injection** — класс получает зависимости **снаружи** (через конструктор, сеттер или метод), а не создаёт их сам.
 
@@ -126,6 +133,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое Value Object и чем он отличается от Entity?',
             'source' => 'https://martinfowler.com/bliki/ValueObject.html',
+            'lesson' => 'oop/03-object-design#Entity и Value Object',
             'a' => <<<'MD'
 **Entity** — объект с **идентичностью**: два пользователя с одинаковым именем — разные пользователи, сравниваются по id. Состояние меняется со временем.
 
@@ -141,6 +149,7 @@ MD,
             'level' => 'senior',
             'q' => 'Что такое связность (cohesion) и связанность (coupling)?',
             'source' => 'https://en.wikipedia.org/wiki/Cohesion_(computer_science)',
+            'lesson' => 'architecture/01-code#Сцепление и связность',
             'a' => <<<'MD'
 - **Coupling (связанность)** — насколько модули зависят друг от друга. Нужно стремиться к **низкой**: изменения в одном модуле не должны каскадом ломать другие.
 - **Cohesion (связность, сцепление)** — насколько элементы внутри модуля относятся к одной задаче. Нужна **высокая**: класс делает одно дело, всё внутри него связано с этим делом.
@@ -152,6 +161,7 @@ MD,
             'level' => 'junior',
             'q' => 'Чем абстракция отличается от инкапсуляции?',
             'source' => 'https://www.php.net/manual/en/language.oop5.php',
+            'lesson' => 'oop/01-basics#Зачем нужны четыре принципа',
             'a' => <<<'MD'
 **Абстракция** — что объект умеет. Показываем только важное: у `PaymentGateway` есть `charge()`. Решение о том, **что** видно снаружи.
 
@@ -166,6 +176,7 @@ MD,
             'level' => 'middle',
             'q' => 'Какие бывают виды полиморфизма? Покажите на примерах.',
             'source' => 'https://www.php.net/manual/en/language.oop5.interfaces.php',
+            'lesson' => 'oop/01-basics#Виды полиморфизма',
             'a' => <<<'MD'
 **Полиморфизм** — один вызов, разное поведение.
 
@@ -206,6 +217,7 @@ MD,
             'level' => 'middle',
             'q' => 'Приведите пример нарушения принципа Лисков. Как его заметить?',
             'source' => 'https://www.php.net/manual/en/language.oop5.basic.php#language.oop.lsp',
+            'lesson' => 'oop/02-solid-dependencies#Принцип Лисков: как заметить нарушение',
             'a' => <<<'MD'
 Наследник должен заменять родителя так, чтобы вызывающий код ничего не заметил.
 
@@ -227,6 +239,7 @@ MD,
             'level' => 'middle',
             'q' => 'Dependency Inversion, Dependency Injection и Inversion of Control: в чём разница?',
             'source' => 'https://martinfowler.com/articles/dipInTheWild.html',
+            'lesson' => 'oop/02-solid-dependencies#DIP, DI, IoC и контейнер',
             'a' => <<<'MD'
 Похожие слова про разное.
 
@@ -244,6 +257,7 @@ MD,
             'level' => 'middle',
             'q' => 'Чем богатая модель отличается от анемичной?',
             'source' => 'https://martinfowler.com/bliki/AnemicDomainModel.html',
+            'lesson' => 'oop/03-object-design#Богатая и анемичная модель',
             'a' => <<<'MD'
 **Анемичная:** в классе только поля, геттеры и сеттеры. Правила живут в сервисах.
 
@@ -282,6 +296,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое «Tell, Don\'t Ask» и закон Деметры?',
             'source' => 'https://martinfowler.com/bliki/TellDontAsk.html',
+            'lesson' => 'oop/03-object-design#Tell, Don\'t Ask и закон Деметры',
             'a' => <<<'MD'
 **Tell, Don't Ask:** не спрашивай у объекта данные, чтобы решить за него. Скажи ему, что сделать.
 
@@ -299,6 +314,7 @@ MD,
             'level' => 'junior',
             'q' => 'Ассоциация, агрегация, композиция: в чём разница?',
             'source' => 'https://www.uml-diagrams.org/association.html',
+            'lesson' => 'oop/01-basics#Ассоциация, агрегация, композиция',
             'a' => <<<'MD'
 Это виды связи между объектами, от слабой к сильной.
 
@@ -315,6 +331,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое ковариантность и контравариантность в PHP?',
             'source' => 'https://www.php.net/manual/en/language.oop5.variance.php',
+            'lesson' => 'oop/02-solid-dependencies#Ковариантность и контравариантность',
             'a' => <<<'MD'
 Правила о том, как наследник может менять типы метода.
 
@@ -350,6 +367,7 @@ MD,
             'level' => 'middle',
             'q' => 'Какие «запахи кода» вы знаете и что с ними делать?',
             'source' => 'https://refactoring.guru/ru/refactoring/smells',
+            'lesson' => 'oop/03-object-design#Запахи кода',
             'a' => <<<'MD'
 Запах — не ошибка, а намёк, что код станет трудно менять.
 
@@ -369,6 +387,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что делает clone в PHP? Чем поверхностная копия отличается от глубокой?',
             'source' => 'https://www.php.net/manual/en/language.oop5.cloning.php',
+            'lesson' => 'oop/03-object-design#Копии объектов: clone',
             'a' => <<<'MD'
 Переменная хранит не сам объект, а ссылку на него. `$b = $a` — тот же объект. `clone` создаёт новый, но **поверхностно**: вложенные объекты остаются общими.
 
@@ -397,6 +416,7 @@ MD,
             'level' => 'middle',
             'q' => 'Почему статические методы часто критикуют? Когда они уместны?',
             'source' => 'https://www.php.net/manual/en/language.oop5.static.php',
+            'lesson' => 'oop/03-object-design#static: когда можно',
             'a' => <<<'MD'
 **Чем мешают:**
 - зависимость спрятана: по конструктору не видно, что класс ходит в `Mailer::send()`;
@@ -417,6 +437,7 @@ MD,
             'level' => 'middle',
             'q' => 'Зачем объявлять классы final и что такое хрупкий базовый класс?',
             'source' => 'https://www.php.net/manual/en/language.oop5.final.php',
+            'lesson' => 'oop/03-object-design#final и хрупкий базовый класс',
             'a' => <<<'MD'
 **Хрупкий базовый класс:** родителя изменили безобидно, а наследники сломались, потому что рассчитывали на его внутреннее устройство.
 
@@ -433,6 +454,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как не дать создать объект в неправильном состоянии?',
             'source' => 'https://refactoring.guru/ru/replace-constructor-with-factory-method',
+            'lesson' => 'oop/03-object-design#Инварианты: неправильный объект нельзя создать',
             'a' => <<<'MD'
 **Инвариант** — правило, верное всегда, пока объект жив: «начало периода раньше конца».
 
@@ -470,6 +492,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое Null Object и когда он лучше, чем null?',
             'source' => 'https://refactoring.guru/ru/introduce-null-object',
+            'lesson' => 'oop/03-object-design#Null Object',
             'a' => <<<'MD'
 Объект с тем же интерфейсом, который **ничего не делает**. Вызывающему коду не нужны проверки.
 
@@ -507,6 +530,7 @@ MD,
             'level' => 'middle',
             'q' => 'Какому классу отдать новый метод? Как вы решаете, где ответственность?',
             'source' => 'https://en.wikipedia.org/wiki/GRASP_(object-oriented_design)',
+            'lesson' => 'oop/03-object-design#Какому классу отдать метод',
             'a' => <<<'MD'
 Вопросы по порядку:
 
@@ -523,6 +547,7 @@ MD,
             'level' => 'senior',
             'q' => 'ООП или функциональный стиль: как вы сочетаете их в одном проекте?',
             'source' => 'https://www.destroyallsoftware.com/screencasts/catalog/functional-core-imperative-shell',
+            'lesson' => 'oop/03-object-design#ООП и функциональный стиль вместе',
             'a' => <<<'MD'
 Они не враги. ООП хорошо **держит границы и состояние**, функциональный стиль — **преобразует данные**.
 

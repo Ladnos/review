@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 20,
     'source' => 'https://www.postgresql.org/docs/current/queries-with.html',
+    'lesson' => 'db/02-windows-cte#CTE',
     'origin' => ['thecode.media: задачи по SQL для собеседования', 'https://thecode.media/zadachi-po-sql-dlya-sobesedovaniya/'],
     'q' => 'Выведите всех прямых и непрямых подчинённых Анны (`id = 1`): `id`, `name`, `depth` (1 — прямой подчинённый). Саму Анну не показывать. Сортировка: `depth`, `id`.',
     'hints' => ['`WITH RECURSIVE`: стартовая часть, `UNION ALL`, рекурсивная часть.', 'В рекурсивной части соедините таблицу с уже найденными строками.'],

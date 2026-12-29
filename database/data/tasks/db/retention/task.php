@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 25,
     'source' => 'https://www.postgresql.org/docs/current/functions-datetime.html',
+    'lesson' => 'db/02-windows-cte#CTE',
     'origin' => ['thecode.media: задачи на оконные функции', 'https://thecode.media/zadachi-sql-okonnye-funkcii/'],
     'q' => 'Для каждого дня регистрации (`cohort`) выведите `users` — сколько человек зарегистрировалось, `returned` — сколько из них заходили (`login`) ровно на седьмой день после регистрации, и `percent` с одним знаком. Сортировка по дню.',
     'hints' => ['День 0 — дата регистрации, день 7 — эта дата плюс 7.', 'Пользователь мог зайти несколько раз за день.', 'Когорты без вернувшихся тоже нужны.'],

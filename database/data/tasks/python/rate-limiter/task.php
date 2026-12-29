@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 35,
     'source' => 'https://docs.python.org/3/library/collections.html#collections.deque',
+    'lesson' => 'architecture/03-resilience#Ограничение частоты: алгоритмы',
     'origin' => ['Хабр: задачи с реальных собеседований (Касперский)', 'https://habr.com/ru/articles/995600/'],
     'q' => <<<'MD'
 Напишите декоратор `rate_limit(max_calls, period)`: за любые `period` секунд функция выполняется не больше `max_calls` раз. Лишний вызов бросает `RateLimitExceeded`.

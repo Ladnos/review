@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 45,
     'source' => 'https://go.dev/blog/routing-enhancements',
+    'lesson' => 'go/07-http-db#Сервер',
     'q' => <<<'MD'
 Без фреймворков напишите `NewHandler() http.Handler` для заметок в памяти:
 

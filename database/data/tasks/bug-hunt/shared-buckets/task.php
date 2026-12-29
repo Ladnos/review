@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 7,
     'source' => 'https://docs.python.org/3/library/stdtypes.html#dict.fromkeys',
+    'lesson' => 'python/01-start#Главное отличие от PHP: переменная — это имя',
     'q' => <<<'MD'
 Функция раскладывает заказы по курьерам. У каждого курьера оказываются все заказы сразу.
 

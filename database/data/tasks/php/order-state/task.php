@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 25,
     'source' => 'https://www.php.net/manual/en/language.enumerations.php',
+    'lesson' => 'php/01-modern#Что использовать каждый день',
     'q' => <<<'MD'
 В проекте статус заказа меняют строкой где угодно: `$order->status = 'shiped'`. Опечатка дошла до базы, а отменённый заказ однажды отправили.
 

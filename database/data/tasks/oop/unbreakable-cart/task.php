@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 25,
     'source' => 'https://martinfowler.com/bliki/AnemicDomainModel.html',
+    'lesson' => 'oop/03-object-design#Инварианты: неправильный объект нельзя создать',
     'q' => <<<'MD'
 Сейчас корзина — массив, который меняют из пяти мест. В базе нашли количество `-3` и заказ на 900 штук.
 

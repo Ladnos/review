@@ -8,6 +8,7 @@ return [
             'level' => 'junior',
             'q' => 'Чем отличаются var, let и const?',
             'source' => 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let',
+            'lesson' => 'vue-js/01-javascript#Замыкание и var',
             'a' => <<<'MD'
 - `var` — область видимости **функции**, всплывает (hoisting) с значением `undefined`, можно переобъявить.
 - `let` — **блочная** область видимости, можно переприсвоить. До объявления находится во «временной мёртвой зоне» (TDZ) — обращение бросит `ReferenceError`.
@@ -20,6 +21,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое замыкание в JavaScript?',
             'source' => 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures',
+            'lesson' => 'vue-js/01-javascript#Замыкание и var',
             'a' => <<<'MD'
 Замыкание — функция, которая **помнит лексическое окружение**, в котором была создана, и имеет доступ к его переменным даже после завершения внешней функции.
 
@@ -40,6 +42,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как работает Event Loop в JavaScript? Микро- и макрозадачи.',
             'source' => 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model',
+            'lesson' => 'vue-js/01-javascript#Event loop',
             'a' => <<<'MD'
 JS однопоточен. Event Loop:
 1. выполняет синхронный код из **call stack**;
@@ -62,6 +65,7 @@ MD,
             'level' => 'middle',
             'q' => 'Promise, async/await: как работают и как обрабатывать ошибки?',
             'source' => 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises',
+            'lesson' => 'vue-js/01-javascript#Промисы',
             'a' => <<<'MD'
 Promise — объект результата асинхронной операции в состояниях `pending` → `fulfilled` / `rejected`.
 
@@ -92,6 +96,7 @@ MD,
             'level' => 'junior',
             'q' => 'Что такое this в JavaScript и как его значение определяется?',
             'source' => 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this',
+            'lesson' => 'vue-js/01-javascript#this',
             'a' => <<<'MD'
 `this` определяется **способом вызова** функции:
 - метод объекта `obj.fn()` → `obj`;
@@ -107,6 +112,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как работает реактивность во Vue 3?',
             'source' => 'https://vuejs.org/guide/extras/reactivity-in-depth.html',
+            'lesson' => 'vue-js/02-vue#Как это работает',
             'a' => <<<'MD'
 Vue 3 использует **ES6 Proxy**. `reactive()` оборачивает объект в Proxy:
 - при **чтении** свойства (get-ловушка) срабатывает `track` — запоминается, какой эффект (рендер компонента, computed, watch) зависит от этого свойства;
@@ -123,6 +129,7 @@ MD,
             'level' => 'junior',
             'q' => 'Чем computed отличается от watch и methods?',
             'source' => 'https://vuejs.org/guide/essentials/computed.html',
+            'lesson' => 'vue-js/02-vue#ref, reactive, computed',
             'a' => <<<'MD'
 - **computed** — производное значение, **кешируется** и пересчитывается только при изменении зависимостей. Должен быть без побочных эффектов.
 - **methods** — функция, выполняется при каждом вызове (в шаблоне — при каждом рендере).
@@ -139,6 +146,7 @@ MD,
             'level' => 'middle',
             'q' => 'Composition API vs Options API. Что такое composables?',
             'source' => 'https://vuejs.org/guide/reusability/composables.html',
+            'lesson' => 'vue-js/02-vue#Composition API, composables и Pinia',
             'a' => <<<'MD'
 **Options API** — логика раскладывается по опциям `data`, `methods`, `computed`, `watch`. Просто для маленьких компонентов, но код одной фичи разбросан по разным секциям.
 
@@ -161,6 +169,7 @@ MD,
             'level' => 'junior',
             'q' => 'Как компоненты Vue обмениваются данными?',
             'source' => 'https://vuejs.org/guide/components/props.html',
+            'lesson' => 'vue-js/02-vue#Данные между компонентами',
             'a' => <<<'MD'
 - **props** — от родителя к ребёнку (однонаправленный поток, ребёнок не мутирует props).
 - **emits** — событие от ребёнка к родителю: `emit('update', value)`.
@@ -175,6 +184,7 @@ MD,
             'level' => 'middle',
             'q' => 'Назовите хуки жизненного цикла компонента Vue 3.',
             'source' => 'https://vuejs.org/guide/essentials/lifecycle.html',
+            'lesson' => 'vue-js/02-vue#Жизнь компонента',
             'a' => <<<'MD'
 - `setup()` / `<script setup>` — до создания (заменяет `beforeCreate`/`created`).
 - `onBeforeMount` / `onMounted` — до и после вставки в DOM. В `onMounted` доступны DOM-элементы, здесь подключают сторонние библиотеки.
@@ -191,6 +201,7 @@ MD,
             'level' => 'middle',
             'q' => 'Зачем нужен key в v-for? Почему нельзя использовать v-if вместе с v-for?',
             'source' => 'https://vuejs.org/guide/essentials/list.html',
+            'lesson' => 'vue-js/02-vue#Мелочи, на которых ловят',
             'a' => <<<'MD'
 **key** помогает алгоритму сравнения виртуального DOM понять, какой элемент какой. Без уникального стабильного ключа Vue переиспользует DOM-узлы по позиции, и при вставке/удалении/сортировке состояние (введённый текст в input, состояние дочернего компонента) «переезжает» к другому элементу. Индекс массива как key — плохая идея при изменяемых списках.
 
@@ -203,6 +214,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как связать Laravel и Vue? Inertia vs отдельный SPA.',
             'source' => 'https://inertiajs.com/',
+            'lesson' => 'vue-js/02-vue#Vue и Laravel: Inertia или отдельный SPA',
             'a' => <<<'MD'
 Варианты:
 
@@ -217,6 +229,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое Pinia и когда нужен стор?',
             'source' => 'https://pinia.vuejs.org/core-concepts/',
+            'lesson' => 'vue-js/02-vue#Composition API, composables и Pinia',
             'a' => <<<'MD'
 Pinia — официальный стор состояния для Vue 3 (преемник Vuex). Проще: нет мутаций, есть `state`, `getters`, `actions`; отличная поддержка TypeScript и devtools.
 
@@ -236,6 +249,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое гонка запросов (race condition) во Vue и как её закрыть?',
             'source' => 'https://vuejs.org/guide/essentials/watchers.html#side-effect-cleanup',
+            'lesson' => 'vue-js/02-vue#Запрос по изменению параметра',
             'origin' => ['По мотивам твоего прошлого собеса', ''],
             'a' => <<<'MD'
 Пользователь кликнул на курьера A, через 100 мс — на B. Ответ по A шёл 2 секунды, по B — 200 мс. Последним придёт A и **перезапишет** данные B: на экране открыт B, а показан A.
@@ -269,6 +283,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что выведет код: порядок Promise, async/await и setTimeout?',
             'source' => 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises',
+            'lesson' => 'vue-js/01-javascript#Event loop',
             'origin' => ['Хабр: задачи с реальных собеседований', 'https://habr.com/ru/articles/995600/'],
             'a' => <<<'MD'
 ```js
@@ -301,6 +316,7 @@ MD,
             'level' => 'middle',
             'q' => 'Чем ref отличается от reactive и что выбрать?',
             'source' => 'https://vuejs.org/guide/essentials/reactivity-fundamentals.html',
+            'lesson' => 'vue-js/02-vue#ref, reactive, computed',
             'origin' => ['EnigmAI: вопросы Middle PHP backend', 'https://enigmai.ru/prep/backend-php/middle/'],
             'a' => <<<'MD'
 - `ref(value)` — любое значение, в скрипте доступ через `.value`, в шаблоне разворачивается сам.

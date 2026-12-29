@@ -97,7 +97,7 @@ class DayController extends Controller
     private function questionsFor(array $day): Collection
     {
         $order = array_flip(Question::LEVELS);
-        $today = [...$day['lessons'], ...($day['php']['lessons'] ?? [])];
+        $today = StudyPlan::lessonSlugs($day);
         $theory = Question::with('category')->where('type', 'theory')->orderBy('position')->get()->toBase()
             ->sortBy(fn (Question $question): int => $order[$question->level])
             ->groupBy(fn (Question $question): string => str($question->lesson ?? '')->before('#')->value());
@@ -109,7 +109,7 @@ class DayController extends Controller
 
         $read = collect(StudyPlan::days())
             ->takeUntil(fn (array $d): bool => [$d['week'], $d['day']] > [$day['week'], $day['day']])
-            ->flatMap(fn (array $d): array => [...$d['lessons'], ...($d['php']['lessons'] ?? [])]);
+            ->flatMap(StudyPlan::lessonSlugs(...));
 
         // По кругу из каждой темы, чтобы первая тема не вытеснила остальные.
         $byTopic = $theory->only(['', ...$read])->flatten(1)

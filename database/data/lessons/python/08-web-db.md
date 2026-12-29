@@ -45,6 +45,27 @@ def show(order_id: int) -> OrderOut:
 
 Обычный `def` FastAPI выполняет в пуле потоков, `async def` — прямо в цикле событий. Синхронный драйвер базы внутри `async def` остановит весь сервер. Не уверены — пишите `def`.
 
+## Depends
+
+`Depends(func)` говорит: вызови функцию и подставь результат. Её собственные параметры тоже берутся из запроса или других зависимостей, получается дерево.
+
+```python
+def get_db():
+    session = SessionLocal()
+    try:
+        yield session
+    finally:
+        session.close()
+
+Db = Annotated[Session, Depends(get_db)]
+```
+
+- После `yield` — уборка, она выполнится и при ошибке.
+- В пределах запроса функция вызывается **один раз**, даже если результат нужен в трёх местах.
+- В тестах её подменяют: `app.dependency_overrides[get_db] = fake_db`.
+
+В контейнере Laravel объект может жить весь процесс, а зависимость FastAPI живёт один запрос. Общие объекты создают в `lifespan`.
+
 ## База данных
 
 ```python
@@ -73,3 +94,4 @@ with closing(sqlite3.connect(":memory:")) as db:
 - [FastAPI: первые шаги](https://fastapi.tiangolo.com/tutorial/first-steps/)
 - [FastAPI: async и def](https://fastapi.tiangolo.com/async/)
 - [sqlite3](https://docs.python.org/3/library/sqlite3.html)
+- [FastAPI: зависимости](https://fastapi.tiangolo.com/tutorial/dependencies/)

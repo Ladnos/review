@@ -46,6 +46,7 @@ class TaskBank
             'level' => $task['level'],
             'minutes' => $task['minutes'],
             'source' => $task['source'],
+            'lesson' => $task['lesson'] ?? null,
             'origin' => QuestionBank::origin($task['origin'] ?? null),
             'hints' => $task['hints'] ?? [],
             'rubric' => array_map(fn (array $point): array => ['level' => $point[0], 'text' => $point[1]], $task['rubric'] ?? []),

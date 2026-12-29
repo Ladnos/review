@@ -8,6 +8,7 @@ return [
             'level' => 'junior',
             'q' => 'Какие виды JOIN бывают?',
             'source' => 'https://www.postgresql.org/docs/current/queries-table-expressions.html',
+            'lesson' => 'db/01-select#JOIN',
             'a' => <<<'MD'
 - `INNER JOIN` — только строки, у которых есть совпадение в обеих таблицах.
 - `LEFT JOIN` — все строки левой таблицы + совпадения справа (иначе `NULL`).
@@ -29,6 +30,7 @@ MD,
             'level' => 'junior',
             'q' => 'Чем WHERE отличается от HAVING?',
             'source' => 'https://www.postgresql.org/docs/current/queries-table-expressions.html',
+            'lesson' => 'db/01-select#GROUP BY и HAVING',
             'a' => <<<'MD'
 - `WHERE` фильтрует **строки до группировки**, нельзя использовать агрегатные функции.
 - `HAVING` фильтрует **группы после** `GROUP BY`, можно использовать агрегаты.
@@ -48,6 +50,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как работают индексы? Что такое B-Tree индекс?',
             'source' => 'https://use-the-index-luke.com/sql/anatomy',
+            'lesson' => 'db/03-indexes#Что такое B-tree',
             'a' => <<<'MD'
 Индекс — отдельная структура данных, которая позволяет найти строки без полного сканирования таблицы. Цена: место на диске и замедление `INSERT/UPDATE/DELETE`.
 
@@ -64,6 +67,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое составной индекс и правило самого левого префикса?',
             'source' => 'https://www.postgresql.org/docs/current/indexes-multicolumn.html',
+            'lesson' => 'db/03-indexes#Составной индекс',
             'a' => <<<'MD'
 Составной индекс строится по нескольким колонкам: `INDEX (a, b, c)`. Данные сортируются сначала по `a`, внутри — по `b`, затем по `c`.
 
@@ -87,6 +91,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как анализировать медленный запрос? Что показывает EXPLAIN?',
             'source' => 'https://www.postgresql.org/docs/current/using-explain.html',
+            'lesson' => 'db/03-indexes#EXPLAIN',
             'a' => <<<'MD'
 1. Найти медленные запросы: slow query log в MySQL, `pg_stat_statements` в PostgreSQL, Telescope/Debugbar/APM.
 2. Выполнить `EXPLAIN` (или `EXPLAIN ANALYZE` — с реальным выполнением).
@@ -106,6 +111,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое ACID?',
             'source' => 'https://www.postgresql.org/docs/current/tutorial-transactions.html',
+            'lesson' => 'db/04-transactions#ACID',
             'a' => <<<'MD'
 Свойства транзакций:
 
@@ -121,6 +127,7 @@ MD,
             'level' => 'senior',
             'q' => 'Какие уровни изоляции транзакций существуют и какие аномалии они предотвращают?',
             'source' => 'https://www.postgresql.org/docs/current/transaction-iso.html',
+            'lesson' => 'db/04-transactions#Уровни изоляции',
             'a' => <<<'MD'
 **Аномалии:**
 - **Dirty read** — чтение незакоммиченных данных другой транзакции.
@@ -144,6 +151,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое нормализация? Назовите нормальные формы.',
             'source' => 'https://en.wikipedia.org/wiki/Database_normalization',
+            'lesson' => 'db/05-design-scale#Нормализация',
             'a' => <<<'MD'
 Нормализация — устранение избыточности и аномалий при вставке/обновлении/удалении.
 
@@ -159,6 +167,7 @@ MD,
             'level' => 'middle',
             'q' => 'Чем MySQL отличается от PostgreSQL?',
             'source' => 'https://dev.mysql.com/doc/refman/8.4/en/innodb-introduction.html',
+            'lesson' => 'db/05-design-scale#MySQL или PostgreSQL',
             'a' => <<<'MD'
 **PostgreSQL:**
 - строже к стандарту SQL и типам;
@@ -182,6 +191,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое оконные функции? Приведите пример.',
             'source' => 'https://www.postgresql.org/docs/current/tutorial-window.html',
+            'lesson' => 'db/02-windows-cte#Окно',
             'a' => <<<'MD'
 Оконные функции считают значения по набору строк, **не схлопывая их** в одну (в отличие от `GROUP BY`).
 
@@ -209,6 +219,7 @@ MD,
             'level' => 'senior',
             'q' => 'Как масштабировать базу данных? Репликация, шардинг, партиционирование.',
             'source' => 'https://www.postgresql.org/docs/current/high-availability.html',
+            'lesson' => 'db/05-design-scale#Масштабирование по порядку',
             'a' => <<<'MD'
 Сначала — оптимизация: индексы, запросы, кеш (Redis), пул соединений.
 
@@ -223,6 +234,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое deadlock и как с ним бороться?',
             'source' => 'https://www.postgresql.org/docs/current/explicit-locking.html',
+            'lesson' => 'db/04-transactions#Deadlock',
             'a' => <<<'MD'
 Deadlock — две транзакции ждут друг друга: T1 заблокировала строку A и ждёт B, T2 заблокировала B и ждёт A. СУБД обнаруживает цикл и откатывает одну из транзакций (ошибка 1213 в MySQL, 40P01 в PostgreSQL).
 
@@ -239,6 +251,7 @@ MD,
             'level' => 'middle',
             'q' => 'Почему OFFSET-пагинация медленная и что такое keyset (cursor) пагинация?',
             'source' => 'https://use-the-index-luke.com/no-offset',
+            'lesson' => 'db/03-indexes#Почему OFFSET медленный',
             'a' => <<<'MD'
 `LIMIT 20 OFFSET 100000` заставляет БД **прочитать и выбросить** 100 000 строк. Чем дальше страница, тем медленнее. К тому же при вставке новых записей строки «съезжают» между страницами.
 
@@ -260,6 +273,7 @@ MD,
             'level' => 'middle',
             'q' => 'Зачем нужен Redis в веб-приложении?',
             'source' => 'https://redis.io/docs/latest/develop/data-types/',
+            'lesson' => 'db/06-redis#Что это',
             'a' => <<<'MD'
 Redis — in-memory хранилище ключ-значение со структурами данных: строки, хеши, списки, множества, sorted sets, streams, HyperLogLog.
 
@@ -280,6 +294,7 @@ MD,
             'level' => 'middle',
             'q' => 'Почему LEFT JOIN иногда ведёт себя как INNER JOIN?',
             'source' => 'https://www.postgresql.org/docs/current/queries-table-expressions.html',
+            'lesson' => 'db/01-select#JOIN',
             'origin' => ['Код: задачи по SQL для собеседования', 'https://thecode.media/zadachi-po-sql-dlya-sobesedovaniya/'],
             'a' => <<<'MD'
 Потому что условие на **правую** таблицу поставили в `WHERE`, а не в `ON`.
@@ -307,6 +322,7 @@ MD,
             'level' => 'middle',
             'q' => 'Почему NOT IN с подзапросом может вернуть пустой результат?',
             'source' => 'https://www.postgresql.org/docs/current/functions-subquery.html',
+            'lesson' => 'db/01-select#NULL',
             'origin' => ['Код: задачи по SQL для собеседования', 'https://thecode.media/zadachi-po-sql-dlya-sobesedovaniya/'],
             'a' => <<<'MD'
 Если подзапрос вернул хотя бы один `NULL`, `NOT IN` не вернёт **ни одной** строки.
@@ -329,6 +345,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что вернёт SUM(a - b), если в одной из колонок есть NULL?',
             'source' => 'https://www.postgresql.org/docs/current/functions-aggregate.html',
+            'lesson' => 'db/01-select#NULL',
             'origin' => ['По мотивам твоего прошлого собеса', ''],
             'a' => <<<'MD'
 `a - b` с `NULL` даёт `NULL`, а `SUM` такие строки **пропускает**. Запрос не упадёт, но **молча** посчитает неверно: доставка, за которую курьер заплатил комиссию 100 и ничего не заработал (`earned_cents IS NULL`), просто исчезнет из прибыли, хотя это минус 100.
@@ -348,6 +365,7 @@ MD,
             'level' => 'middle',
             'q' => 'Чем отличаются DELETE, TRUNCATE и DROP?',
             'source' => 'https://www.postgresql.org/docs/current/sql-truncate.html',
+            'lesson' => 'db/01-select#DELETE, TRUNCATE, DROP',
             'a' => <<<'MD'
 - `DELETE` — удаляет **строки** (можно с `WHERE`), срабатывают построчные триггеры. На больших таблицах медленно; в PostgreSQL место освободит `VACUUM`.
 - `TRUNCATE` — очищает **всю таблицу** сразу, не перебирая строки. Берёт эксклюзивную блокировку. В PostgreSQL его **можно откатить** в транзакции, в MySQL он делает неявный commit.

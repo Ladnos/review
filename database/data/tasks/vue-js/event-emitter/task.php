@@ -6,6 +6,7 @@ return [
     'language' => 'javascript',
     'minutes' => 25,
     'source' => 'https://nodejs.org/api/events.html',
+    'lesson' => 'vue-js/01-javascript#Замыкание и var',
     'origin' => ['Хабр: задачи с реальных собеседований (Т-Банк)', 'https://habr.com/ru/articles/995600/'],
     'q' => <<<'MD'
 Напишите класс `EventEmitter`:

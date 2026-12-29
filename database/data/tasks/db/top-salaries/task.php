@@ -5,6 +5,7 @@ return [
     'level' => 'middle',
     'minutes' => 15,
     'source' => 'https://www.postgresql.org/docs/current/tutorial-window.html',
+    'lesson' => 'db/02-windows-cte#Три ранга',
     'origin' => ['thecode.media: задачи на оконные функции', 'https://thecode.media/zadachi-sql-okonnye-funkcii/'],
     'q' => 'Выведите сотрудников, чья зарплата входит в три самые высокие **различные** зарплаты отдела: `department`, `employee`, `salary`, `place`. Сотрудников без отдела не показывать. Сортировка: `departments.id`, место, `employees.id`.',
     'hints' => ['Это «топ-N в группе»: `GROUP BY` здесь не поможет.', 'Сколько строк вернёт `ROW_NUMBER`, если двое делят второе место?'],

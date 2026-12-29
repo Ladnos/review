@@ -8,6 +8,7 @@ return [
             'level' => 'junior',
             'q' => 'Из чего состоит RabbitMQ: producer, exchange, queue, binding, consumer?',
             'source' => 'https://www.rabbitmq.com/tutorials/amqp-concepts',
+            'lesson' => 'rabbitmq/01-basics#Путь сообщения',
             'a' => <<<'MD'
 Путь сообщения: **producer → exchange → (binding) → queue → consumer**.
 
@@ -26,6 +27,7 @@ MD,
             'level' => 'junior',
             'q' => 'Какие типы exchange есть в RabbitMQ?',
             'source' => 'https://www.rabbitmq.com/docs/exchanges',
+            'lesson' => 'rabbitmq/01-basics#Путь сообщения',
             'a' => <<<'MD'
 - **direct** — точное совпадение routing key. Пример: `email`, `sms`.
 - **fanout** — всем привязанным очередям, ключ игнорируется. Пример: сбросить кеш во всех сервисах.
@@ -39,6 +41,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как RabbitMQ гарантирует, что сообщение не потеряется?',
             'source' => 'https://www.rabbitmq.com/docs/reliability',
+            'lesson' => 'rabbitmq/01-basics#Чтобы не потерять',
             'a' => <<<'MD'
 Надёжность складывается из трёх участков, и пропуск любого ломает цепочку:
 
@@ -55,6 +58,7 @@ MD,
             'level' => 'middle',
             'q' => 'Чем отличаются ack, nack и reject? Что будет, если забыть ack?',
             'source' => 'https://www.rabbitmq.com/docs/confirms',
+            'lesson' => 'rabbitmq/01-basics#Потребитель',
             'a' => <<<'MD'
 - `basic.ack` — обработано, сообщение можно удалить.
 - `basic.reject` — отказ от **одного** сообщения.
@@ -73,6 +77,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое prefetch (QoS) и как выбрать значение?',
             'source' => 'https://www.rabbitmq.com/docs/consumer-prefetch',
+            'lesson' => 'rabbitmq/01-basics#Потребитель',
             'a' => <<<'MD'
 `prefetch` ограничивает, сколько **неподтверждённых** сообщений брокер отдаст consumer заранее. Значение `0` — без ограничения.
 
@@ -89,6 +94,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое Dead Letter Exchange и как сделать повторные попытки с задержкой?',
             'source' => 'https://www.rabbitmq.com/docs/dlx',
+            'lesson' => 'rabbitmq/02-reliability#Повтор с паузой',
             'a' => <<<'MD'
 **DLX** — обменник, куда попадают «мёртвые» сообщения. Причины:
 - `reject` / `nack` с `requeue = false`;
@@ -110,6 +116,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как сделать обработчик сообщений идемпотентным?',
             'source' => 'https://microservices.io/patterns/communication-style/idempotent-consumer.html',
+            'lesson' => 'rabbitmq/02-reliability#Доставка «хотя бы один раз»',
             'a' => <<<'MD'
 Доставка at-least-once означает, что одно сообщение может прийти дважды. Повторная обработка не должна ничего испортить.
 
@@ -138,6 +145,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как сохранить порядок сообщений в RabbitMQ?',
             'source' => 'https://www.rabbitmq.com/docs/queues#message-ordering',
+            'lesson' => 'rabbitmq/02-reliability#Порядок',
             'a' => <<<'MD'
 Очередь — FIFO, но порядок **обработки** легко теряется:
 - несколько consumer на одной очереди: второе сообщение может закончиться раньше первого;
@@ -156,6 +164,7 @@ MD,
             'level' => 'middle',
             'q' => 'Чем quorum queue отличается от classic queue?',
             'source' => 'https://www.rabbitmq.com/docs/quorum-queues',
+            'lesson' => 'rabbitmq/01-basics#Чтобы не потерять',
             'a' => <<<'MD'
 **Classic queue** живёт на одном узле кластера: узел упал — очередь недоступна. Раньше их зеркалировали (mirrored queues), но в RabbitMQ 4.0 зеркалирование **удалили**.
 
@@ -173,6 +182,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как использовать RabbitMQ в Laravel? Чем это отличается от очередей на Redis?',
             'source' => 'https://laravel.com/docs/13.x/queues',
+            'lesson' => 'rabbitmq/01-basics#RabbitMQ в Laravel',
             'a' => <<<'MD'
 В ядре Laravel драйвера RabbitMQ **нет** (есть database, redis, sqs, beanstalkd). Варианты:
 

@@ -7,6 +7,7 @@ return [
     'language' => 'go',
     'minutes' => 600,
     'source' => 'https://go.dev/doc/tutorial/web-service-gin',
+    'lesson' => 'architecture/07-cases#Сокращатель ссылок',
     'origin' => ['По типу тестовых заданий из подборки Hexlet', 'https://github.com/hexlet/ru-test-assignments'],
     'q' => <<<'MD'
 Проект на 2–3 дня, который можно показать на собеседовании.

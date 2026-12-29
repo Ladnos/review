@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 #[IsReadOnly]
 #[Name('next_question')]
 #[Title('Следующий вопрос')]
-#[Description('Следующий вопрос тренировки: сначала то, что пора повторить, потом новое по темам дня. Ответа в результате нет. Для заданий укажите type.')]
+#[Description('Следующий вопрос тренировки: сначала то, что пора повторить, потом новое по урокам, которые уже пройдены по плану. В поле theory — раздел урока, где это объяснено. Ответа в результате нет. Для заданий укажите type.')]
 class NextQuestionTool extends Tool
 {
     public function handle(Request $request, Trainer $trainer): ResponseFactory|Response
@@ -37,7 +37,7 @@ class NextQuestionTool extends Tool
 
         return $question
             ? Response::structured(QuestionPresenter::withoutAnswer($question))
-            : Response::text('Под эти условия вопросов не осталось: всё новое пройдено, а срок повторения ещё не подошёл.');
+            : Response::text('Под эти условия вопросов не осталось: по пройденным урокам всё спрошено, а срок повторения ещё не подошёл. Предложите отметить день и прочитать следующий урок или выбрать тему явно.');
     }
 
     /**

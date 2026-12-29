@@ -5,6 +5,7 @@ return [
     'level' => 'junior',
     'minutes' => 15,
     'source' => 'https://www.postgresql.org/docs/current/sql-expressions.html#SYNTAX-AGGREGATES',
+    'lesson' => 'db/01-select#GROUP BY и HAVING',
     'origin' => ['thecode.media: задачи по SQL для собеседования', 'https://thecode.media/zadachi-po-sql-dlya-sobesedovaniya/'],
     'q' => <<<'MD'
 Для каждого месяца, в котором были заказы, выведите:

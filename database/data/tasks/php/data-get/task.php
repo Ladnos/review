@@ -5,6 +5,7 @@ return [
     'level' => 'junior',
     'minutes' => 20,
     'source' => 'https://laravel.com/docs/13.x/helpers#method-data-get',
+    'lesson' => 'php/01-modern#Что использовать каждый день',
     'q' => <<<'MD'
 Напишите упрощённый `data_get` из Laravel:
 

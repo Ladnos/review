@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 7,
     'source' => 'https://www.postgresql.org/docs/current/functions-aggregate.html',
+    'lesson' => 'db/01-select#NULL',
     'q' => <<<'MD'
 Продажи пишет в базу внешняя касса. Комиссию `fee` она иногда присылает позже, до этого там `NULL`. Прибыль в отчёте меньше настоящей, а у нового магазина отчёт падает.
 

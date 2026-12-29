@@ -8,6 +8,7 @@ return [
             'level' => 'junior',
             'q' => 'Чем отличаются == и === в PHP?',
             'source' => 'https://www.php.net/manual/en/types.comparisons.php',
+            'lesson' => 'php/01-modern#Строгие типы',
             'a' => <<<'MD'
 `==` сравнивает значения **с приведением типов**, `===` сравнивает значение **и тип** без приведения.
 
@@ -28,6 +29,7 @@ MD,
             'level' => 'junior',
             'q' => 'Какие типы данных есть в PHP?',
             'source' => 'https://www.php.net/manual/en/language.types.php',
+            'lesson' => 'php/04-functions-memory#Какие типы есть в PHP',
             'a' => <<<'MD'
 **Скалярные:** `bool`, `int`, `float`, `string`.
 **Составные:** `array`, `object`, `callable`, `iterable`.
@@ -42,6 +44,7 @@ MD,
             'level' => 'junior',
             'q' => 'Что такое strict_types и на что он влияет?',
             'source' => 'https://www.php.net/manual/en/language.types.declarations.php',
+            'lesson' => 'php/01-modern#Строгие типы',
             'a' => <<<'MD'
 `declare(strict_types=1);` включает строгий режим проверки скалярных типов **для вызовов, сделанных из этого файла**.
 
@@ -55,6 +58,7 @@ MD,
             'level' => 'junior',
             'q' => 'Разница между include, require, include_once, require_once?',
             'source' => 'https://www.php.net/manual/en/function.require-once.php',
+            'lesson' => 'php/02-runtime#Подключение файлов без Composer',
             'a' => <<<'MD'
 - `include` — при отсутствии файла выдаёт **warning**, скрипт продолжает работу.
 - `require` — при отсутствии файла **фатальная ошибка**, скрипт останавливается.
@@ -67,6 +71,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что нового появилось в PHP 8.x?',
             'source' => 'https://www.php.net/releases/8.6/index.php',
+            'lesson' => 'php/04-functions-memory#Что добавили версии PHP 8',
             'a' => <<<'MD'
 **8.0:** JIT, именованные аргументы, атрибуты `#[...]`, constructor property promotion, union types, `match`, nullsafe `?->`, `mixed`, `static` return type, `str_contains/str_starts_with`, `WeakMap`, исключения как выражения (`throw`).
 
@@ -89,6 +94,7 @@ MD,
             'level' => 'junior',
             'q' => 'Что такое Composer и автозагрузка PSR-4?',
             'source' => 'https://getcomposer.org/doc/04-schema.md#psr-4',
+            'lesson' => 'php/02-runtime#Composer',
             'a' => <<<'MD'
 **Composer** — менеджер зависимостей PHP. `composer.json` описывает зависимости и их диапазоны версий, `composer.lock` фиксирует точные версии (его коммитят в репозиторий приложения).
 
@@ -109,6 +115,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое PSR и какие стандарты важно знать?',
             'source' => 'https://www.php-fig.org/psr/',
+            'lesson' => 'php/02-runtime#Стандарты PSR',
             'a' => <<<'MD'
 PSR (PHP Standards Recommendations) — стандарты группы PHP-FIG для совместимости библиотек.
 
@@ -129,6 +136,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как работают замыкания (Closure) и стрелочные функции в PHP?',
             'source' => 'https://www.php.net/manual/en/functions.anonymous.php',
+            'lesson' => 'php/04-functions-memory#Замыкания и стрелочные функции',
             'a' => <<<'MD'
 Анонимная функция — объект класса `Closure`. Внешние переменные захватываются **явно** через `use`, по значению (по ссылке — `use (&$x)`):
 
@@ -150,6 +158,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое генераторы (yield) и зачем они нужны?',
             'source' => 'https://www.php.net/manual/en/language.generators.overview.php',
+            'lesson' => 'php/04-functions-memory#Генераторы',
             'a' => <<<'MD'
 Генератор — функция с `yield`, которая возвращает объект `Generator` и отдаёт значения **по одному, лениво**, сохраняя своё состояние между итерациями.
 
@@ -173,6 +182,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как PHP управляет памятью? Что такое сборщик мусора?',
             'source' => 'https://www.php.net/manual/en/features.gc.php',
+            'lesson' => 'php/04-functions-memory#Как PHP освобождает память',
             'a' => <<<'MD'
 Основной механизм — **подсчёт ссылок** (refcount). У каждого значения (zval) есть счётчик; когда он падает до нуля, память освобождается сразу.
 
@@ -187,6 +197,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как обрабатываются ошибки и исключения в PHP? Чем Error отличается от Exception?',
             'source' => 'https://www.php.net/manual/en/language.errors.php7.php',
+            'lesson' => 'php/01-modern#Ошибки',
             'a' => <<<'MD'
 Иерархия начинается с интерфейса `Throwable`, от него две ветки:
 
@@ -212,6 +223,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое enum в PHP 8.1 и чем backed enum отличается от pure?',
             'source' => 'https://www.php.net/manual/en/language.enumerations.php',
+            'lesson' => 'php/01-modern#Что использовать каждый день',
             'a' => <<<'MD'
 Enum — тип с фиксированным набором значений.
 
@@ -240,6 +252,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое readonly свойства и классы?',
             'source' => 'https://www.php.net/manual/en/language.oop5.properties.php',
+            'lesson' => 'php/01-modern#Что использовать каждый день',
             'a' => <<<'MD'
 `readonly` свойство можно инициализировать **один раз и только изнутри класса** (с 8.4 запись доступна и классам-наследникам: `readonly` по умолчанию означает `protected(set)`). Повторная запись — `Error`. Свойство обязательно типизировано.
 
@@ -263,6 +276,7 @@ MD,
             'level' => 'senior',
             'q' => 'Как работает PHP-FPM и OPcache? Что такое JIT?',
             'source' => 'https://www.php.net/manual/en/install.fpm.php',
+            'lesson' => 'php/02-runtime#OPcache',
             'a' => <<<'MD'
 **PHP-FPM** — менеджер процессов FastCGI. Веб-сервер (nginx) передаёт запрос по FastCGI, FPM отдаёт его свободному воркеру из пула. Режимы пула: `static`, `dynamic` (`pm.max_children`, `pm.start_servers`, `pm.min/max_spare_servers`), `ondemand`. `pm.max_requests` перезапускает воркер после N запросов (защита от утечек). Каждый запрос начинается «с чистого листа» (shared-nothing).
 
@@ -277,6 +291,7 @@ MD,
             'level' => 'middle',
             'q' => 'Что такое трейты и какие у них проблемы?',
             'source' => 'https://www.php.net/manual/en/language.oop5.traits.php',
+            'lesson' => 'php/05-class-mechanics#Трейты',
             'a' => <<<'MD'
 Трейт — механизм горизонтального переиспользования кода: методы и свойства «копируются» в класс при компиляции.
 
@@ -296,6 +311,7 @@ MD,
             'level' => 'junior',
             'q' => 'Что такое магические методы? Назовите основные.',
             'source' => 'https://www.php.net/manual/en/language.oop5.magic.php',
+            'lesson' => 'php/05-class-mechanics#Магические методы',
             'a' => <<<'MD'
 Методы, которые PHP вызывает автоматически в определённых ситуациях:
 
@@ -315,6 +331,7 @@ MD,
             'level' => 'junior',
             'q' => 'Чем static отличается от self? Что такое позднее статическое связывание?',
             'source' => 'https://www.php.net/manual/en/language.oop5.late-static-bindings.php',
+            'lesson' => 'php/05-class-mechanics#self, static и parent',
             'a' => <<<'MD'
 `self` указывает на класс, **в котором написан код**. `static` — на класс, **у которого фактически вызван метод** (позднее статическое связывание, LSB).
 
@@ -336,6 +353,7 @@ MD,
             'level' => 'middle',
             'q' => 'Как сделать несколько HTTP-запросов параллельно в PHP и Laravel?',
             'source' => 'https://laravel.com/docs/13.x/http-client#concurrent-requests',
+            'lesson' => 'php/02-runtime#Несколько запросов сразу',
             'origin' => ['По мотивам твоего прошлого собеса', ''],
             'a' => <<<'MD'
 Последовательные запросы складывают задержки: 2 с + 3 с = 5 с. Параллельно — столько, сколько самый медленный.

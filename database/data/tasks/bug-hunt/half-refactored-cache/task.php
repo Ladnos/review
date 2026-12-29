@@ -6,6 +6,7 @@ return [
     'type' => 'review',
     'minutes' => 7,
     'source' => 'https://www.php.net/manual/en/functions.anonymous.php',
+    'lesson' => 'bug-hunt/01-method#Половина рефакторинга',
     'q' => <<<'MD'
 Метод принимал `$id`, а потом его переписали на объект автора. Тесты на одного автора проходят. В проде у всех авторов одинаковая статистика.
 
